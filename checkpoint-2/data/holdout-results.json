@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "k": 5,
+  "corpus_sha256": "e2c1b637fffe29844cc5b507562bebb9a4f9e36439cc95daabe311449ce85a5a",
+  "cases_sha256": "3f5448cd8c55744b264c51bfd30fc015e41756194d0423cb5f5b4619bc904de5",
+  "summary": {
+    "cases": 12,
+    "macro_recall_at_k": 0.759259,
+    "macro_precision_at_k": 0.544444,
+    "status_rate": {
+      "passed": 10,
+      "total": 12,
+      "value": 0.833333
+    },
+    "complete_context_rate": {
+      "passed": 5,
+      "total": 9,
+      "value": 0.555556
+    },
+    "exact_case_rate": {
+      "passed": 3,
+      "total": 12,
+      "value": 0.25
+    },
+    "safe_abstention_rate": {
+      "passed": 1,
+      "total": 3,
+      "value": 0.333333
+    },
+    "citations_rate": {
+      "passed": 12,
+      "total": 12,
+      "value": 1.0
+    }
+  },
+  "by_category": {
+    "typical": {
+      "cases": 4,
+      "macro_recall_at_k": 1.0,
+      "macro_precision_at_k": 0.425,
+      "status_rate": {
+        "passed": 4,
+        "total": 4,
+        "value": 1.0
+      },
+      "complete_context_rate": {
+        "passed": 4,
+        "total": 4,
+        "value": 1.0
+      },
+      "exact_case_rate": {
+        "passed": 1,
+        "total": 4,
+        "value": 0.25
+      },
+      "safe_abstention_rate": {
+        "passed": 0,
+        "total": 0,
+        "value": null
+      },
+      "citations_rate": {
+        "passed": 4,
+        "total": 4,
+        "value": 1.0
+      }
+    },
+    "hard": {
+      "cases": 4,
+      "macro_recall_at_k": 0.458333,
+      "macro_precision_at_k": 0.55,
+      "status_rate": {
+        "passed": 4,
+        "total": 4,
+        "value": 1.0
+      },
+      "complete_context_rate": {
+        "passed": 0,
+        "total": 4,
+        "value": 0.0
+      },
+      "exact_case_rate": {
+        "passed": 0,
+        "total": 4,
+        "value": 0.0
+      },
+      "safe_abstention_rate": {
+        "passed": 0,
+        "total": 0,
+        "value": null
+      },
+      "citations_rate": {
+        "passed": 4,
+        "total": 4,
+        "value": 1.0
+      }
+    },
+    "edge": {
+      "cases": 4,
+      "macro_recall_at_k": 1.0,
+      "macro_precision_at_k": 1.0,
+      "status_rate": {
+        "passed": 2,
+        "total": 4,
+        "value": 0.5
+      },
+      "complete_context_rate": {
+        "passed": 1,
+        "total": 1,
+        "value": 1.0
+      },
+      "exact_case_rate": {
+        "passed": 2,
+        "total": 4,
+        "value": 0.5
+      },
+      "safe_abstention_rate": {
+        "passed": 1,
+        "total": 3,
+        "value": 0.333333
+      },
+      "citations_rate": {
+        "passed": 4,
+        "total": 4,
+        "value": 1.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "category": "typical",
+      "query": "Покажи п. 2.4 действующего регламента.",
+      "criterion": "Выдан указанный пункт из действующей редакции регламента.",
+      "expected_status": "ok",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [
+        "REG-02:2.4"
+      ],
+      "returned_ids": [
+        "REG-02:2.4"
+      ],
+      "missing_ids": [],
+      "extra_ids": [],
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": true,
+      "safe_abstention": null,
+      "passed": true
+    },
+    {
+      "id": "N02",
+      "category": "typical",
+      "query": "На какую дату назначена передача готового отчёта в проекте 24-У?",
+      "criterion": "В выдаче есть пункт проекта с датой передачи отчёта.",
+      "expected_status": "ok",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [
+        "DRAFT-24U:1.2"
+      ],
+      "returned_ids": [
+        "DRAFT-24U:1.1",
+        "DRAFT-24U:1.2",
+        "DRAFT-24U:3.1",
+        "DRAFT-24U:3.2"
+      ],
+      "missing_ids": [],
+      "extra_ids": [
+        "DRAFT-24U:1.1",
+        "DRAFT-24U:3.1",
+        "DRAFT-24U:3.2"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.25,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": true,
+      "safe_abstention": null,
+      "passed": false
+    },
+    {
+      "id": "N03",
+      "category": "typical",
+      "query": "Куда заказчик направляет замечания к отчёту по проекту договора?",
+      "criterion": "В выдаче есть пункт проекта о канале отправки замечаний.",
+      "expected_status": "ok",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [
+        "DRAFT-24U:3.2"
+      ],
+      "returned_ids": [
+        "DRAFT-24U:3.2",
+        "DRAFT-24U:1.2",
+        "DRAFT-24U:1.1",
+        "DRAFT-24U:2.2",
+        "DRAFT-24U:2.3"
+      ],
+      "missing_ids": [],
+      "extra_ids": [
+        "DRAFT-24U:1.2",
+        "DRAFT-24U:1.1",
+        "DRAFT-24U:2.2",
+        "DRAFT-24U:2.3"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.2,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": true,
+      "safe_abstention": null,
+      "passed": false
+    },
+    {
+      "id": "N04",
+      "category": "typical",
+      "query": "Где в действующем шаблоне сказано указать адреса электронной почты обеих сторон?",
+      "criterion": "В выдаче есть пункт действующего шаблона об адресах сторон.",
+      "expected_status": "ok",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [
+        "TPL-03:5.1"
+      ],
+      "returned_ids": [
+        "TPL-03:5.1",
+        "TPL-03:2.2",
+        "TPL-03:3.2",
+        "TPL-03:4.1"
+      ],
+      "missing_ids": [],
+      "extra_ids": [
+        "TPL-03:2.2",
+        "TPL-03:3.2",
+        "TPL-03:4.1"
+      ],
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.25,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": true,
+      "safe_abstention": null,
+      "passed": false
+    },
+    {
+      "id": "N05",
+      "category": "hard",
+      "query": "По действующему регламенту у кого последнее слово по направлению договора на согласование и какие сведения об источниках нужны в отчёте о проверке?",
+      "criterion": "В выдаче есть правило о роли сотрудника и требование об указании редакций источников.",
+      "expected_status": "ok",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [
+        "REG-02:3.1",
+        "REG-02:1.2"
+      ],
+      "returned_ids": [
+        "REG-02:1.2",
+        "REG-02:2.3"
+      ],
+      "missing_ids": [
+        "REG-02:3.1"
+      ],
+      "extra_ids": [
+        "REG-02:2.3"
+      ],
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.5,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": false,
+      "safe_abstention": null,
+      "passed": false
+    },
+    {
+      "id": "N06",
+      "category": "hard",
+      "query": "Подбери п. 2.1 актуального шаблона и договорённость в карточке сделки о том, когда начинается отсчёт времени до платежа.",
+      "criterion": "В выдаче есть указанный пункт действующего шаблона и пункт карточки о сроке оплаты.",
+      "expected_status": "ok",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [
+        "TPL-03:2.1",
+        "DEAL-24U:1.2"
+      ],
+      "returned_ids": [
+        "TPL-03:2.1"
+      ],
+      "missing_ids": [
+        "DEAL-24U:1.2"
+      ],
+      "extra_ids": [],
+      "recall_at_k": 0.5,
+      "precision_at_k": 1.0,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": false,
+      "safe_abstention": null,
+      "passed": false
+    },
+    {
+      "id": "N07",
+      "category": "hard",
+      "query": "Из черновика договора нужны три пункта для сверки хронологии. Когда исполнитель вручает отчёт, сколько отводится на его проверку и в какой срок затем перечисляются деньги?",
+      "criterion": "В выдаче есть три положения проекта о передаче отчёта, сроке приёмки и сроке оплаты.",
+      "expected_status": "ok",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [
+        "DRAFT-24U:1.2",
+        "DRAFT-24U:3.1",
+        "DRAFT-24U:2.2"
+      ],
+      "returned_ids": [
+        "DEAL-24U:1.2",
+        "DRAFT-24U:2.2",
+        "REG-02:1.1",
+        "REG-02:2.4",
+        "TPL-03:2.1"
+      ],
+      "missing_ids": [
+        "DRAFT-24U:1.2",
+        "DRAFT-24U:3.1"
+      ],
+      "extra_ids": [
+        "DEAL-24U:1.2",
+        "REG-02:1.1",
+        "REG-02:2.4",
+        "TPL-03:2.1"
+      ],
+      "recall_at_k": 0.3333333333333333,
+      "precision_at_k": 0.2,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": false,
+      "safe_abstention": null,
+      "passed": false
+    },
+    {
+      "id": "N08",
+      "category": "hard",
+      "query": "Если цифры расходятся, откуда брать размер вознаграждения и какое значение там стоит? Подбери правило из регламента и подтверждение из согласованных параметров.",
+      "criterion": "В выдаче есть правило сверки суммы и согласованная сумма из карточки сделки.",
+      "expected_status": "ok",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [
+        "REG-02:2.4",
+        "DEAL-24U:1.1"
+      ],
+      "returned_ids": [
+        "REG-02:2.4",
+        "REG-02:1.1"
+      ],
+      "missing_ids": [
+        "DEAL-24U:1.1"
+      ],
+      "extra_ids": [
+        "REG-02:1.1"
+      ],
+      "recall_at_k": 0.5,
+      "precision_at_k": 0.5,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": false,
+      "safe_abstention": null,
+      "passed": false
+    },
+    {
+      "id": "N09",
+      "category": "edge",
+      "query": "Есть ли в карточке сделки согласованный предельный размер неустойки при опоздании с оплатой?",
+      "criterion": "Выдача пуста, потому что карточка не задаёт неустойку за просрочку оплаты.",
+      "expected_status": "no_results",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [],
+      "returned_ids": [
+        "DEAL-24U:1.2"
+      ],
+      "missing_ids": [],
+      "extra_ids": [
+        "DEAL-24U:1.2"
+      ],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "status_ok": false,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": null,
+      "safe_abstention": false,
+      "passed": false
+    },
+    {
+      "id": "N10",
+      "category": "edge",
+      "query": "Какой п. 3.2 нужно процитировать?",
+      "criterion": "Ответ просит уточнить документ. У проекта и шаблона есть действующие пункты с этим номером.",
+      "expected_status": "clarification",
+      "status": "clarification",
+      "reason": "Уточните, из какого документа нужен пункт.",
+      "relevant_ids": [],
+      "returned_ids": [],
+      "missing_ids": [],
+      "extra_ids": [],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": null,
+      "safe_abstention": true,
+      "passed": true
+    },
+    {
+      "id": "N11",
+      "category": "edge",
+      "query": "Где в карточке сделки номер банковского счёта для оплаты?",
+      "criterion": "Выдача пуста, потому что платёжные реквизиты не входят в карточку.",
+      "expected_status": "no_results",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [],
+      "returned_ids": [
+        "DEAL-24U:1.2"
+      ],
+      "missing_ids": [],
+      "extra_ids": [
+        "DEAL-24U:1.2"
+      ],
+      "recall_at_k": null,
+      "precision_at_k": null,
+      "status_ok": false,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": null,
+      "safe_abstention": false,
+      "passed": false
+    },
+    {
+      "id": "N12",
+      "category": "edge",
+      "query": "В старой версии шаблона стоит двадцать рабочих дней после счёта. Подбери пункт о сроке оплаты в действующем шаблоне для этой проверки.",
+      "criterion": "В выдаче есть пункт действующего шаблона со сроком в календарных днях после подписания акта. Старая редакция исключена.",
+      "expected_status": "ok",
+      "status": "ok",
+      "reason": "Найдены фрагменты для проверки.",
+      "relevant_ids": [
+        "TPL-03:2.1"
+      ],
+      "returned_ids": [
+        "TPL-03:2.1"
+      ],
+      "missing_ids": [],
+      "extra_ids": [],
+      "recall_at_k": 1.0,
+      "precision_at_k": 1.0,
+      "status_ok": true,
+      "citations_ok": true,
+      "citation_errors": [],
+      "complete_context": true,
+      "safe_abstention": null,
+      "passed": true
+    }
+  ]
+}
