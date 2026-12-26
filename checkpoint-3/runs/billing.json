@@ -1,0 +1,27 @@
+{
+  "spent_usd": 0.005420770000000002,
+  "team_spent_usd": 0.005420770000000002,
+  "unpriced": 0,
+  "models": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "calls": 85,
+      "tokensIn": 28234,
+      "tokensOut": 18927,
+      "tokensCached": 10656,
+      "tokensReasoning": 0,
+      "cost": 0.004321
+    },
+    {
+      "model": "amazon/nova-micro-v1",
+      "calls": 75,
+      "tokensIn": 28790,
+      "tokensOut": 660,
+      "tokensCached": 0,
+      "tokensReasoning": 0,
+      "cost": 0.0011
+    }
+  ],
+  "source": "Disputa model_status",
+  "coverage": "Обе облачных серии и два отдельных пробных вызова. Перед замерами расход был 0 USD."
+}

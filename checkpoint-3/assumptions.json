@@ -1,0 +1,24 @@
+{
+  "currency": "USD",
+  "contracts_per_month": 120,
+  "requests_per_contract": 1,
+  "api_fixed": 0,
+  "remaining_services": 0,
+  "server": {
+    "gpu": 429,
+    "base_pc": 570,
+    "months": 36,
+    "placement": 10,
+    "maintenance": 25,
+    "w_idle": 55,
+    "w_active": 200,
+    "usd_kwh": 0.1341,
+    "days": 22,
+    "hours": 8,
+    "target_utilization": 0.55,
+    "peak_factor": 2.5,
+    "prompt_tps": 2500,
+    "completion_tps": 85,
+    "overhead_seconds": 0.3
+  }
+}
