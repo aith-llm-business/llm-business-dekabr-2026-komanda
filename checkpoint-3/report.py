@@ -86,7 +86,8 @@ def model(cloud,cfg):
     fapi=cfg["api_fixed"]
     slopes=[r["unit"]+residual if r["unit"] is not None else None for r in cloud]
     crossing=[(fixed-fapi)/(u-variable) if u is not None and u>variable and fixed>fapi else None for u in slopes]
-    return dict(N=cfg["contracts_per_month"]*cfg["requests_per_contract"],cap=cap,amort=amort,idle=idle,
+    return dict(N=cfg["contracts_per_month"]*cfg["requests_per_contract"],contracts=cfg["contracts_per_month"],
+                cap=cap,amort=amort,idle=idle,
                 fixed=fixed,variable=variable,fapi=fapi,slopes=slopes,crossing=crossing,calls=calls,pi=pi,po=po,sec=sec,rate=rate)
 
 
@@ -115,8 +116,10 @@ def plot(path, cloud, p):
     def curve(a,b,k,v,color,width,dash=False):
         scale=log1p(b/120)-log1p(a/120)
         grid=[120*expm1(log1p(a/120)+scale*i/100) for i in range(101)]
-        for q,r in zip(grid,grid[1:]):
-            line(x(q),y(k+q*v),x(r),y(k+r*v),color,width,dash)
+        # На логарифмических шкалах прямая в долларах превращается в кривую.
+        points=" ".join(f"{x(q):.2f},{y(k+q*v):.2f}" for q in grid)
+        style=' stroke-dasharray="4 5"' if dash else ""
+        svg.append(f'<polyline points="{points}" stroke="{color}" stroke-width="{width}" fill="none"{style}/>')
     line(x(0),y(0),x(0),y(Y),"#8093a8")
     line(x(0),y(0),x(X),y(0),"#8093a8")
     label(550,456,"Решённых задач в месяц",14,"middle")
@@ -130,7 +133,7 @@ def plot(path, cloud, p):
         if c is not None:
             z=fixed+c*var
             if c>cap:
-                line(x(cap),y(fixed+cap*var),x(c),y(z),"#789196",1.3,True)
+                curve(cap,c,fixed,var,"#657c88",1.6,True)
             svg.append(f'<circle cx="{x(c):.2f}" cy="{y(z):.2f}" r="5" fill="#fff" stroke="{color}" stroke-width="2"/>')
             label(x(c),y(z)-11,format_number(c,0),13,"middle")
     curve(0,cap,fixed,var,"#15796a",3)
@@ -140,13 +143,20 @@ def plot(path, cloud, p):
     label(max(174,x(cap)),y(fixed+cap*var)-23,"Предел "+format_number(cap,0),13,"middle")
     line(x(p["N"]),y(0),x(p["N"]),y(fixed+p["N"]*var),"#425d75",1.2,True)
     label(x(p["N"])+6,y(fixed+p["N"]*var)+20,f'Пилот · {p["N"]} задач')
-    label(95,553,"Пунктир за пределом мощности показывает условное пересечение.")
+    label(95,553,"Пунктир за пределом мощности — экстраполяция. Один сервер такую нагрузку не выдержит.")
     (path/"cost.svg").write_text("\n".join(svg)+"\n</g></svg>\n","utf-8")
     with (path/"cost.csv").open("w",encoding="utf-8",newline="") as stream:
         writer=csv.writer(stream)
-        writer.writerow(["solved_per_month",*[r["model"] for r in cloud],"own_server_usd"])
-        for q in sorted({p["N"],cap,*[round(X*i/120) for i in range(121)],*[ceil(c) for c in p["crossing"] if c is not None]}):
-            writer.writerow([q,*[p["fapi"]+s*q if s is not None else "" for s in slopes],fixed+q*var if q<=cap else ""])
+        writer.writerow(["solved_per_month",*[r["model"] for r in cloud],"own_server_usd","extrapolation_only_usd"])
+        points={0,p["N"],p["contracts"],5*p["contracts"],cap}
+        points.update(round(120*expm1(log1p(X/120)*i/160)) for i in range(161))
+        crossings=[c for c in p["crossing"] if c is not None]
+        for c in crossings:
+            points.update([floor(c),ceil(c)])
+        for q in sorted(points):
+            estimate=fixed+q*var
+            writer.writerow([q,*[p["fapi"]+s*q if s is not None else "" for s in slopes],
+                             estimate if q<=cap else "",estimate if cap<q<=ceil(max(crossings,default=0)) else ""])
 
 
 def render(cloud,local,p):
@@ -178,8 +188,24 @@ def render(cloud,local,p):
             "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for row,s in zip(cloud,p["slopes"]):
         budget=p["fapi"]+s*p["N"] if s is not None else None
-        res.append(f'| {row["model"]} | {row["n"]} | {row["solved"]} | {fmt(row["cost"])} | {len(row["unknown"])} | '
-                   f'{fmt(row["unit"])} | {fmt(budget)} | {fmt(budget/p["N"] if budget is not None else None)} |')
+        res.append(f'| {row["model"]} | {row["n"]} | {row["solved"]} | {fmt(row["cost"],9)} | {len(row["unknown"])} | '
+                   f'{fmt(row["unit"],9)} | {fmt(budget,9)} | {fmt(budget/p["N"] if budget is not None else None,9)} |')
+    if all(not row["unknown"] for row in cloud):
+        res += ["",f'Суммарные расходы на все API в этой серии — **{fmt(sum(row["cost"] for row in cloud),9)} USD**. '
+                f'Всего запусков — {sum(row["n"] for row in cloud)}, вызовов API — {sum(row["attempts"] for row in cloud)}. '
+                'Для пилота выбираем одну модель, поэтому бюджеты вариантов не складываем.']
+    res += ["","### Как меняется бюджет при росте числа вопросов","",
+            f'Для {p["contracts"]} договоров в месяц сравним один и пять вопросов на договор. '
+            'Состав запросов и долю успешных решений считаем неизменными. Все суммы в USD.','',
+            '| Вариант | Решённых задач в месяц | За месяц | За решённую задачу |',
+            '| --- | ---: | ---: | ---: |']
+    for n in (p["contracts"],5*p["contracts"]):
+        for row,s in zip(cloud,p["slopes"]):
+            budget=p["fapi"]+n*s if s is not None else None
+            res.append(f'| {row["model"]} · API | {n} | {fmt(budget,9)} | {fmt(budget/n if budget is not None else None,9)} |')
+        if n<=p["cap"]:
+            budget=p["fixed"]+n*p["variable"]
+            res.append(f'| {OPEN} · свой сервер | {n} | {fmt(budget,6)} | {fmt(budget/n,9)} |')
     res += ["","### Пример расчёта по журналу",""]
     for row in cloud:
         if row["unknown"]:
@@ -195,7 +221,7 @@ def render(cloud,local,p):
             f'Амортизация {fmt(p["amort"],2)} $/мес, электричество в ожидании {fmt(p["idle"],2)} $/мес. Вместе с размещением '
             f'и обслуживанием фиксированная часть составляет **{fmt(p["fixed"],2)} $/мес**, переменная — {fmt(p["variable"],8)} $/задачу.',"",
             f'Плановый запуск использует {fmt(p["pi"],1)} входных и {fmt(p["po"],1)} выходных токенов по p95, '
-            f'в среднем {fmt(p["calls"],3)} вызова и {fmt(p["sec"],3)} с работы сервера. '
+            f'в среднем {fmt(p["calls"],3)} вызова. Расчётное время с запасом — {fmt(p["sec"],3)} с. '
             f'При переносе принята доля успеха {fmt(p["rate"]*100,1)}% по облачному gpt-oss-20b. '
             f'Расчётный предел **{fmt(p["cap"],0)} задач/мес**.',"",
             f'Пилот на своём сервере стоит **{fmt(p["fixed"]+p["N"]*p["variable"],2)} $/мес** '
