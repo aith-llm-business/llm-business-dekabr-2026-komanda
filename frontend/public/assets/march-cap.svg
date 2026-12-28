@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 32">
+  <path d="M20 31Q4 29 3 14Q16 14 20 31Z" fill="#258b65"/>
+  <path d="M19 31Q23 15 39 15Q37 29 19 31Z" fill="#37bd82"/>
+  <path d="M21 27Q16 19 21 9" stroke="#147d59" fill="none" stroke-width="3"/>
+  <path d="M7 3Q13 4 16 8L20 1 26 9 32 4Q33 22 19 22Q5 21 7 3Z" fill="#e3285d"/>
+  <path d="M7 3Q20 5 24 21Q6 24 7 3Z" fill="#ff7093"/>
+  <path d="M14 21Q21 9 32 4Q32 24 14 21Z" fill="#ff3d61"/>
+</svg>

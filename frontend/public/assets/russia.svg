@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 152">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#6ac2fb"/><stop offset="1" stop-color="#6abff8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#67bfdf"/><stop offset="1" stop-color="#388ac9"/>
+    </linearGradient>
+    <linearGradient id="fold">
+      <stop stop-color="#315ba4" stop-opacity=".16"/><stop offset=".23" stop-color="#fefeff" stop-opacity=".08"/>
+      <stop offset=".61" stop-color="#173a86" stop-opacity=".24"/><stop offset=".86" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#1b337e" stop-opacity=".11"/>
+    </linearGradient>
+    <pattern id="wall" width="13" height="35" patternUnits="userSpaceOnUse">
+      <path d="M0 6H2V1L6 3 10 1V6H13V35H0Z" fill="#d8533e"/>
+      <path d="M0 12H13M6 4V8" stroke="#fd8e64" stroke-width="2"/>
+      <path d="M2 32V22Q6 16 11 22V32Z" fill="#993c3a"/>
+    </pattern>
+    <g id="tree">
+      <circle r="16" cy="-7" fill="#228f83"/>
+      <circle r="14" cy="-12" cx="-4" fill="#49b692"/>
+      <path d="M0 12V-15M0 0-9-9M0 2 9-6" fill="none" stroke="#246977" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="dome">
+      <path d="M0-51V-34M-5-46H5" stroke="#d89729" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M-16 0C-34-21-5-23 0-40C6-22 34-21 16 0Z" />
+      <path d="M0-40C3-21-13-24-10 0H-16C-34-21-5-23 0-40Z" fill="#fff3ba" opacity=".53"/>
+      <path d="M0-40C6-22 34-21 16 0H9C20-18 3-19 0-40Z" fill="#391c6e" opacity=".19"/>
+      <path d="M-17 0H17V42H-17Z" fill="#fff1d2"/>
+      <path d="M-18 0H18M-17 28H17" stroke="#c64734" stroke-width="4"/>
+      <path d="M-11 23V13Q-7 6-4 13V23ZM4 23V13Q8 6 11 13V23Z" fill="#375386"/>
+      <path d="M-17 5H17M0 9V24" stroke="#ed875b" stroke-width="3"/>
+    </g>
+    <path id="flag" d="M0 0C54-22 87 27 143 1V70C87 96 54 47 0 69Z"/>
+  </defs>
+  <ellipse cx="288" cy="79" rx="277" ry="76" fill="url(#sky)"/>
+  <circle cx="426" cy="63" r="44" fill="#ffe397" opacity=".87"/>
+  <path class="russia-clouds" d="M39 59Q53 49 72 51Q81 28 103 41Q138 36 137 59ZM454 48Q460 39 477 39Q495 16 512 37Q536 36 547 48Z" fill="#f3fdff" opacity=".9"/>
+  <path fill="#84b4de" d="M0 115 56 94V81H69V68H89V100H99V84H129V108H195V89H207V71H218V94H256V82H287V104H332V89H367V109H464V76H481V55L495 42V105H514V72H529V99L600 119V146H0Z"/>
+  <path fill="#4284bc" d="M0 129Q116 101 203 112T363 99Q471 82 600 117V152H0Z"/>
+  <path fill="url(#wall)" d="M76 104H184V134H76ZM184 104H367V132H184Z"/>
+  <g transform="translate(166)">
+    <path d="M-22 132V72H-15V51H15V72H22V132Z" fill="#bb3f3c"/>
+    <path d="M-22 132V72H0V132Z" fill="#e86346"/>
+    <path d="M-18 57-10 42 0 11 10 42 18 57Z" fill="#008076"/>
+    <path d="M0 11V54H-17L-8 43Z" fill="#46b08b"/>
+    <path d="M0 3 3 9 10 9 5 14 6 20 0 17-6 20-5 14-10 9-3 9Z" fill="#e22c49"/>
+    <path d="M-25 73H25M-19 55H19M-25 106H25M-16 68H16" stroke="#ffedc3" stroke-width="4"/>
+    <path d="M-11 57V67M0 57V67M11 57V67" stroke="#6e3539" stroke-width="5"/>
+    <circle r="12" cy="89" fill="#22366b" stroke="#ffdf87" stroke-width="3"/>
+    <path d="M-7 85 0 89 6 83" fill="none" stroke="#ffeca6" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M-10 129V119Q0 102 10 119V129Z" fill="#872e3a"/>
+  </g>
+  <use xlink:href="#dome" transform="translate(423 68) scale(1.11)" fill="#f7ad28"/>
+  <use xlink:href="#dome" transform="translate(382 88) scale(.93)" fill="#02867a"/>
+  <use xlink:href="#dome" transform="translate(462 88) scale(.83)" fill="#3e73ca"/>
+  <use xlink:href="#dome" transform="translate(421 98) scale(.85)" fill="#d94848"/>
+  <path d="M405 91Q414 91 424 73M413 98Q426 95 433 81M368 85Q385 71 383 61M381 87Q394 77 395 73M447 79Q461 71 464 61M456 86Q470 82 474 70" fill="none" stroke="#ffefcd" stroke-width="4.3"/>
+  <path d="M0 121Q61 104 118 121T276 123Q364 118 442 122T600 109V152H0Z" fill="#327e77"/>
+  <use xlink:href="#tree" transform="translate(75 119) scale(1.3)"/>
+  <use xlink:href="#tree" transform="translate(104 124) scale(.81)"/>
+  <use xlink:href="#tree" transform="translate(204 119) scale(.88)"/>
+  <use xlink:href="#tree" transform="translate(350 124) scale(.7)"/>
+  <use xlink:href="#tree" transform="translate(487 115) scale(1.2)"/>
+  <use xlink:href="#tree" transform="translate(514 117) scale(.77)"/>
+  <g transform="translate(227 22)">
+    <path d="M0-4V111" stroke="#304474" stroke-width="5" stroke-linecap="round"/>
+    <circle cy="-7" r="5" fill="#df9e32"/>
+    <g class="russia-flag">
+      <use xlink:href="#flag" fill="#fff" stroke="#89a5d6" stroke-width="1.5"/>
+      <path d="M0 23C54 1 87 50 143 24V70C87 96 54 47 0 69Z" fill="#1452c4"/>
+      <path d="M0 46C54 24 87 73 143 47V70C87 96 54 47 0 69Z" fill="#e42d3f"/>
+      <use class="russia-silk" xlink:href="#flag" fill="url(#fold)"/>
+    </g>
+  </g>
+  <path d="M0 142Q120 118 285 128T600 119V152H0Z" fill="url(#water)"/>
+  <path class="russia-waves" d="M123 136H156M241 137H317M264 144H364M417 139H455M498 134H518" stroke="#bce9fc" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,89 @@
+.approval-panel {
+  margin-bottom: 20px;
+  padding: clamp(14px, 1.8vw, 22px);
+  display: grid;
+  gap: 12px;
+}
+.approval-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.approval-head h2 {font-size: 19px; margin: 0 0 3px}
+.approval-head p, .approval-step {overflow-wrap: anywhere}
+.approval-sign {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--blue);
+  background: var(--soft);
+}
+.approval-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: var(--muted);
+  background: var(--soft);
+  font-size: 13px;
+}
+.approval-date.overdue, .approval-unavailable, .approval-late {color: var(--negative)}
+.approval-actions {gap: 8px 18px}
+.approval-actions .text-button {padding-block: 8px}
+.approval-entry {gap: 8px 14px; align-items: center}
+.approval-timeline, .approval-builder {list-style: none; margin: 0; padding: 0}
+.approval-timeline li {
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+}
+.approval-timeline li:last-child {padding-bottom: 0}
+.approval-position {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border-radius: 50%;
+  color: var(--muted);
+  background: var(--soft);
+  font-size: 14px;
+}
+.approval-position.active {color: var(--blue)}
+.approval-position.approved {color: var(--positive)}
+.approval-step h3, .approval-builder h3 {font-size: 15px}
+.approval-stage-status, .approval-unavailable {font-size: 13px}
+.approval-stage-status {color: var(--muted)}
+.approval-step p {margin-top: 2px}
+.approval-step .text-button {margin-top: 6px}
+.approval-note {white-space: pre-wrap; padding: 8px 10px; background: var(--soft); border-radius: 8px}
+.approval-builder {display: grid; gap: 12px}
+.approval-builder li {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.approval-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(145px, .75fr);
+  gap: 12px;
+}
+.approval-fields :is(input, select) {width: 100%; min-width: 0}
+.approval-fields input[type=date] {color: var(--text)}
+.approval-builder .icon-btn {width: 34px; height: 34px; min-height: 34px}
+@media (max-width: 560px) {
+  .approval-head {grid-template-columns: auto minmax(0, 1fr)}
+  .approval-date {grid-column: 2}
+  .approval-panel .approval-actions .btn {white-space: normal}
+}
+@media (max-width: 420px) {
+  .approval-fields {grid-template-columns: minmax(0, 1fr)}
+  .approval-actions .btn {width: 100%}
+}

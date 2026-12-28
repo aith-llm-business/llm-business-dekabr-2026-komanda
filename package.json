@@ -1,0 +1,7 @@
+{
+  "name": "sverka-local",
+  "private": true,
+  "dependencies": {
+    "node-llama-cpp": "3.22.4"
+  }
+}

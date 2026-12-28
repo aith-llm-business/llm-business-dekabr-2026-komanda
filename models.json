@@ -1,0 +1,6 @@
+{
+  "qwen3-1.7b": {"name":"Qwen3-1.7B","size":1107409472,"sha256":"b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897"},
+  "qwen3.5-4b": {"name":"Qwen3.5-4B","size":2740937888,"sha256":"00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"},
+  "qwen3.5-9b": {"name":"Qwen3.5-9B","size":5680522464,"sha256":"03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"},
+  "gemma4-e4b": {"name":"gemma-4-E4B-it","size":4977171584,"sha256":"85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87"}
+}

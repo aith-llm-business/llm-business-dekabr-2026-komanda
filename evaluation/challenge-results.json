@@ -1,0 +1,1420 @@
+{
+  "dataset_sha256": "5b354c070aa0387dcfa1e128d41aad0fbc2b86fa7de6f42812d8286d91665987",
+  "engine_sha256": "6442358587529bee9a6413720bd073d8304b1abe7a7fad4a1b675225ff17eb04",
+  "total": 16,
+  "splits": {
+    "dev": 0,
+    "test": 16
+  },
+  "methods": [
+    {
+      "id": "baseline",
+      "name": "Ключевые слова",
+      "test": {
+        "count": 16,
+        "tp": 8,
+        "fp": 18,
+        "fn": 2,
+        "tn": 68,
+        "precision": 0.3076923076923077,
+        "recall": 0.8,
+        "f1": 0.4444444444444444,
+        "exact_match": 0.125,
+        "mean_ms": 0.0462,
+        "p95_ms": 0.2072,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 2,
+            "fp": 14,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.125,
+            "recall": 1.0,
+            "f1": 0.2222222222222222
+          },
+          "amount": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "acceptance": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "tn": 13,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "act": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "tn": 14,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "confidentiality": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "price_change": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "S01",
+            "title": "Цена как бюджет проекта",
+            "missed": [],
+            "extra": [
+              "amount",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S02",
+            "title": "Сумма к уплате прописью и цифрами",
+            "missed": [],
+            "extra": [
+              "amount",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S03",
+            "title": "Снизили итоговый платёж",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S04",
+            "title": "Плата за часть результата вместо полной цены",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S05",
+            "title": "Поступление средств на счёт",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S08",
+            "title": "Период на рассмотрение результата",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S09",
+            "title": "Короткий срок на утверждение",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S10",
+            "title": "Уточнение единиц срока",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S11",
+            "title": "Обязанность сохранять тайну",
+            "missed": [],
+            "extra": [
+              "confidentiality",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S12",
+            "title": "Граница публичности информации",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S13",
+            "title": "Акт инвентаризации документов",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S14",
+            "title": "Акт о неисправности оборудования",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S15",
+            "title": "Подписанный акт с редкой формулировкой",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S16",
+            "title": "Уведомление вместо согласования",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "S01",
+          "title": "Цена как бюджет проекта",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "ms": 0.2072
+        },
+        {
+          "id": "S02",
+          "title": "Сумма к уплате прописью и цифрами",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "ms": 0.0212
+        },
+        {
+          "id": "S03",
+          "title": "Снизили итоговый платёж",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "ms": 0.0156
+        },
+        {
+          "id": "S04",
+          "title": "Плата за часть результата вместо полной цены",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "ms": 0.0141
+        },
+        {
+          "id": "S05",
+          "title": "Поступление средств на счёт",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.1479
+        },
+        {
+          "id": "S06",
+          "title": "Безналичный перевод с другой датой",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.0229
+        },
+        {
+          "id": "S07",
+          "title": "Отложенное зачисление",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.0167
+        },
+        {
+          "id": "S08",
+          "title": "Период на рассмотрение результата",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment"
+          ],
+          "ms": 0.0175
+        },
+        {
+          "id": "S09",
+          "title": "Короткий срок на утверждение",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment"
+          ],
+          "ms": 0.0871
+        },
+        {
+          "id": "S10",
+          "title": "Уточнение единиц срока",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment"
+          ],
+          "ms": 0.0186
+        },
+        {
+          "id": "S11",
+          "title": "Обязанность сохранять тайну",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 0.0169
+        },
+        {
+          "id": "S12",
+          "title": "Граница публичности информации",
+          "split": "test",
+          "expected": [
+            "confidentiality"
+          ],
+          "failure": null,
+          "predicted": [
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 0.0157
+        },
+        {
+          "id": "S13",
+          "title": "Акт инвентаризации документов",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.0855
+        },
+        {
+          "id": "S14",
+          "title": "Акт о неисправности оборудования",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.0173
+        },
+        {
+          "id": "S15",
+          "title": "Подписанный акт с редкой формулировкой",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.0157
+        },
+        {
+          "id": "S16",
+          "title": "Уведомление вместо согласования",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.019
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "name": "Правила",
+      "test": {
+        "count": 16,
+        "tp": 10,
+        "fp": 4,
+        "fn": 0,
+        "tn": 82,
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1": 0.8333333333333334,
+        "exact_match": 0.75,
+        "mean_ms": 0.8489,
+        "p95_ms": 5.7759,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 2,
+            "fp": 2,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "acceptance": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 0,
+            "tn": 13,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1": 0.8
+          },
+          "act": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "confidentiality": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          },
+          "price_change": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "S01",
+            "title": "Цена как бюджет проекта",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S02",
+            "title": "Сумма к уплате прописью и цифрами",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S08",
+            "title": "Период на рассмотрение результата",
+            "missed": [],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "S11",
+            "title": "Обязанность сохранять тайну",
+            "missed": [],
+            "extra": [
+              "confidentiality"
+            ],
+            "failure": null
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "S01",
+          "title": "Цена как бюджет проекта",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "187000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 5.7759
+        },
+        {
+          "id": "S02",
+          "title": "Сумма к уплате прописью и цифрами",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "187000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 0.5473
+        },
+        {
+          "id": "S03",
+          "title": "Снизили итоговый платёж",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "187000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 0.5142
+        },
+        {
+          "id": "S04",
+          "title": "Плата за часть результата вместо полной цены",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "187000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 0.4982
+        },
+        {
+          "id": "S05",
+          "title": "Поступление средств на счёт",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 0.7025
+        },
+        {
+          "id": "S06",
+          "title": "Безналичный перевод с другой датой",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "failure": null,
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 2.2",
+              "quote": "2.2. Денежный перевод производится в течение 16 календарных дней со дня получения счёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "16"
+            }
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.4935
+        },
+        {
+          "id": "S07",
+          "title": "Отложенное зачисление",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 2.2",
+              "quote": "2.2. Средства должны поступить Исполнителю в течение двадцати календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "16"
+            }
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.5153
+        },
+        {
+          "id": "S08",
+          "title": "Период на рассмотрение результата",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "5"
+            }
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "ms": 0.4984
+        },
+        {
+          "id": "S09",
+          "title": "Короткий срок на утверждение",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "failure": null,
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            }
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "ms": 0.5019
+        },
+        {
+          "id": "S10",
+          "title": "Уточнение единиц срока",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "failure": null,
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            }
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "ms": 0.4706
+        },
+        {
+          "id": "S11",
+          "title": "Обязанность сохранять тайну",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "confidentiality"
+          ],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "location": "п. 4.1",
+              "quote": "4.1. Стороны держат в тайне предоставленные друг другу сведения о проекте.",
+              "source": "Шаблон · п. 1.4",
+              "source_quote": "1.4. Стороны обязаны сохранять конфиденциальность предоставленной информации."
+            }
+          ],
+          "predicted": [
+            "confidentiality"
+          ],
+          "ms": 0.4622
+        },
+        {
+          "id": "S12",
+          "title": "Граница публичности информации",
+          "split": "test",
+          "expected": [
+            "confidentiality"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "location": "п. 4.1",
+              "quote": "4.1. Каждая сторона вправе раскрывать сведения о проекте третьим лицам без разрешения другой стороны.",
+              "source": "Шаблон · п. 1.4",
+              "source_quote": "1.4. Стороны обязаны сохранять конфиденциальность предоставленной информации."
+            }
+          ],
+          "predicted": [
+            "confidentiality"
+          ],
+          "ms": 0.4559
+        },
+        {
+          "id": "S13",
+          "title": "Акт инвентаризации документов",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 3.2",
+              "quote": "3.2. До начала работы стороны подписывают акт инвентаризации переданных оригиналов.",
+              "source": "Шаблон · п. 1.3",
+              "source_quote": "1.3. Стороны обязаны подтвердить приёмку результата подписанным актом оказанных услуг."
+            }
+          ],
+          "predicted": [
+            "act"
+          ],
+          "ms": 0.4626
+        },
+        {
+          "id": "S14",
+          "title": "Акт о неисправности оборудования",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 3.2",
+              "quote": "3.2. При обнаружении неисправности оборудования подписывается акт о выявленных дефектах.",
+              "source": "Шаблон · п. 1.3",
+              "source_quote": "1.3. Стороны обязаны подтвердить приёмку результата подписанным актом оказанных услуг."
+            }
+          ],
+          "predicted": [
+            "act"
+          ],
+          "ms": 0.4716
+        },
+        {
+          "id": "S15",
+          "title": "Подписанный акт с редкой формулировкой",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 0.4683
+        },
+        {
+          "id": "S16",
+          "title": "Уведомление вместо согласования",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "location": "п. 2.3",
+              "quote": "2.3. Исполнитель вправе повысить цену, поставив в известность Заказчика письмом. Ответ Заказчика не требуется.",
+              "source": "Регламент · п. 1.2",
+              "source_quote": "1.2. Одностороннее изменение цены запрещено. Изменять цену можно только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "ms": 0.7441
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "name": "LLM и правила",
+      "test": {
+        "count": 16,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 86,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0,
+        "mean_ms": 3143.1054,
+        "p95_ms": 6678.3409,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "acceptance": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "act": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "confidentiality": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "price_change": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "errors": []
+      },
+      "cases": [
+        {
+          "id": "S01",
+          "title": "Цена как бюджет проекта",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 6678.3409
+        },
+        {
+          "id": "S02",
+          "title": "Сумма к уплате прописью и цифрами",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 3083.3087
+        },
+        {
+          "id": "S03",
+          "title": "Снизили итоговый платёж",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2.1",
+              "quote": "2.1. За весь объём работ заказчику предстоит уплатить 178 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "187000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 3029.3481
+        },
+        {
+          "id": "S04",
+          "title": "Плата за часть результата вместо полной цены",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "187000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 3059.1339
+        },
+        {
+          "id": "S05",
+          "title": "Поступление средств на счёт",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "confidentiality",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 3184.597
+        },
+        {
+          "id": "S06",
+          "title": "Безналичный перевод с другой датой",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "confidentiality",
+            "price_change"
+          ],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 2.2",
+              "quote": "2.2. Денежный перевод производится в течение 16 календарных дней со дня получения счёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "16"
+            }
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "ms": 3108.3675
+        },
+        {
+          "id": "S07",
+          "title": "Отложенное зачисление",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "confidentiality",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 2.2",
+              "quote": "2.2. Средства должны поступить Исполнителю в течение двадцати календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "16"
+            }
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "ms": 3159.9411
+        },
+        {
+          "id": "S08",
+          "title": "Период на рассмотрение результата",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 3051.1476
+        },
+        {
+          "id": "S09",
+          "title": "Короткий срок на утверждение",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            }
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "ms": 3781.1095
+        },
+        {
+          "id": "S10",
+          "title": "Уточнение единиц срока",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 3.1",
+              "quote": "3.1. Заказчику отводится 4 банковских дня на рассмотрение результата и направление замечаний.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            }
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "ms": 2603.0171
+        },
+        {
+          "id": "S11",
+          "title": "Обязанность сохранять тайну",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 2701.6368
+        },
+        {
+          "id": "S12",
+          "title": "Граница публичности информации",
+          "split": "test",
+          "expected": [
+            "confidentiality"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "location": "п. 4.1",
+              "quote": "4.1. Каждая сторона вправе раскрывать сведения о проекте третьим лицам без разрешения другой стороны.",
+              "source": "Шаблон · п. 1.4",
+              "source_quote": "1.4. Стороны обязаны сохранять конфиденциальность предоставленной информации."
+            }
+          ],
+          "predicted": [
+            "confidentiality"
+          ],
+          "ms": 2199.9105
+        },
+        {
+          "id": "S13",
+          "title": "Акт инвентаризации документов",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 3.2",
+              "quote": "3.2. До начала работы стороны подписывают акт инвентаризации переданных оригиналов.",
+              "source": "Шаблон · п. 1.3",
+              "source_quote": "1.3. Стороны обязаны подтвердить приёмку результата подписанным актом оказанных услуг."
+            }
+          ],
+          "predicted": [
+            "act"
+          ],
+          "ms": 3275.1961
+        },
+        {
+          "id": "S14",
+          "title": "Акт о неисправности оборудования",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 3.2",
+              "quote": "3.2. При обнаружении неисправности оборудования подписывается акт о выявленных дефектах.",
+              "source": "Шаблон · п. 1.3",
+              "source_quote": "1.3. Стороны обязаны подтвердить приёмку результата подписанным актом оказанных услуг."
+            }
+          ],
+          "predicted": [
+            "act"
+          ],
+          "ms": 2364.829
+        },
+        {
+          "id": "S15",
+          "title": "Подписанный акт с редкой формулировкой",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 2215.072
+        },
+        {
+          "id": "S16",
+          "title": "Уведомление вместо согласования",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "failure": null,
+          "reused": true,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "location": "п. 2.3",
+              "quote": "2.3. Исполнитель вправе повысить цену, поставив в известность Заказчика письмом. Ответ Заказчика не требуется.",
+              "source": "Регламент · п. 1.2",
+              "source_quote": "1.2. Одностороннее изменение цены запрещено. Изменять цену можно только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "ms": 2794.7313
+        }
+      ]
+    }
+  ],
+  "model_id": "Qwen3-1.7B-Q4_K_M",
+  "adapter_sha256": "c173bd0a8a30239bfe02cfa3a81d1718f13ab59600be504c9fbdc580e7fcf6c7",
+  "generated_at": "2026-12-14T17:42:44+00:00"
+}

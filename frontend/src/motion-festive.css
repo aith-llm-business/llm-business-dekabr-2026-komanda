@@ -1,0 +1,165 @@
+/* Локальные оси SVG сохраняют наклон ракеты, колпака и отдельных деталей. */
+.holiday-live[data-holiday="maslenitsa"] .maslenitsa-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: maslenitsa-sun 8s ease-in-out infinite;
+}
+.holiday-live[data-holiday="maslenitsa"] .maslenitsa-steam {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: maslenitsa-breeze 2.9s ease-in-out infinite;
+}
+.holiday-live[data-holiday="maslenitsa"] .maslenitsa-honey {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: maslenitsa-drip 4.2s ease-in-out infinite;
+}
+@keyframes maslenitsa-sun {
+  0%, 100% { transform: rotate(0); }
+  32% { transform: rotate(13deg); }
+  78% { transform: rotate(-9deg); }
+}
+@keyframes maslenitsa-breeze {
+  0%, 100% { transform: none; opacity: 1; }
+  32% { transform: skewX(12deg) scaleY(1.05); opacity: .63; }
+  72% { transform: skewX(-5deg) scaleY(.86); opacity: .83; }
+}
+@keyframes maslenitsa-drip {
+  0%, 100% { transform: none; }
+  65% { transform: scaleY(1.095); }
+}
+
+.holiday-live[data-holiday="april"] .april-cap {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: april-nod 3s ease-in-out infinite;
+}
+.holiday-live[data-holiday="april"] .april-bell {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: april-swing 1.5s ease-in-out infinite;
+}
+.holiday-live[data-holiday="april"] .april-bell-right {
+  animation-direction: reverse;
+}
+.holiday-live[data-holiday="april"] .april-ribbon {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: april-swing 2.7s ease-in-out infinite;
+}
+.holiday-live[data-holiday="april"] .april-ribbon-right {
+  animation-duration: 2.2s;
+  animation-direction: reverse;
+}
+.holiday-live[data-holiday="april"] .april-confetti {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: april-dance 3.9s ease-in-out infinite;
+}
+.holiday-live[data-holiday="april"] .april-confetti-high {
+  animation-duration: 3.3s;
+  animation-direction: reverse;
+}
+@keyframes april-nod {
+  0%, 100% { transform: none; }
+  22% { transform: translateY(-4px) rotate(3.2deg); }
+  48% { transform: translateY(1px); }
+  76% { transform: translateY(-2px) rotate(-2.2deg); }
+}
+@keyframes april-swing {
+  0%, 100% { transform: none; }
+  28% { transform: rotate(-10deg); }
+  72% { transform: rotate(7deg); }
+}
+@keyframes april-dance {
+  0%, 100% { transform: none; }
+  30% { transform: translate(4px, -7px) skewX(7deg); }
+  65% { transform: translate(-3px, 5px) skewX(-5deg); }
+}
+
+.holiday-live[data-holiday="space"] .space-saturn {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: space-orbit 6.8s ease-in-out infinite;
+}
+.holiday-live[data-holiday="space"] .space-rocket {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: space-flight 4.4s ease-in-out infinite;
+}
+.holiday-live[data-holiday="space"] .space-exhaust,
+.holiday-live[data-holiday="space"] .space-core {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: space-flame .65s ease-in-out infinite;
+}
+.holiday-live[data-holiday="space"] .space-core {
+  animation-duration: .43s;
+}
+.holiday-live[data-holiday="space"] .space-wind {
+  animation: space-wind 7.5s ease-in-out infinite;
+}
+@keyframes space-orbit {
+  0%, 100% { transform: none; }
+  50% { transform: translate(-4px, -5px) rotate(5deg); }
+}
+@keyframes space-flight {
+  0%, 100% { transform: none; }
+  36% { transform: translate(6px, -5px) rotate(1.2deg); }
+  73% { transform: translate(-2px, 2px) rotate(-1.3deg); }
+}
+@keyframes space-flame {
+  0%, 100% { transform: none; }
+  28% { transform: scale(.95, 1.12); }
+  73% { transform: scale(1.03, .92); }
+}
+@keyframes space-wind {
+  0%, 100% { transform: none; }
+  53% { transform: translateX(-19px); }
+}
+
+.holiday-live[data-holiday="halloween"] .halloween-bat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: halloween-glide 4.1s ease-in-out infinite;
+}
+.holiday-live[data-holiday="halloween"] .halloween-bat-moon {
+  animation-duration: 3.4s;
+  animation-direction: reverse;
+}
+.holiday-live[data-holiday="halloween"] .halloween-bat-tower {
+  animation-duration: 3.8s;
+}
+.holiday-live[data-holiday="halloween"] .halloween-bat-east {
+  animation-duration: 4.8s;
+  animation-direction: reverse;
+}
+.holiday-live[data-holiday="halloween"] .halloween-window {
+  animation: halloween-candle 3.3s ease-in-out infinite;
+}
+.holiday-live[data-holiday="halloween"] .halloween-window-left {
+  animation-duration: 4.1s;
+}
+.holiday-live[data-holiday="halloween"] .halloween-window-right {
+  animation-duration: 2.7s;
+  animation-direction: reverse;
+}
+.holiday-live[data-holiday="halloween"] .halloween-cloud {
+  animation: halloween-mist 9s ease-in-out infinite;
+}
+@keyframes halloween-glide {
+  0%, 100% { transform: none; }
+  22% { transform: translate(7px, -7px) rotate(9deg); }
+  54% { transform: translate(14px, 1px) rotate(-6deg); }
+  80% { transform: translate(4px, 5px) rotate(-10deg); }
+}
+@keyframes halloween-candle {
+  0%, 100% { opacity: 1; }
+  30% { opacity: .62; }
+  48% { opacity: .84; }
+  72% { opacity: .46; }
+}
+@keyframes halloween-mist {
+  0%, 100% { transform: none; }
+  55% { transform: translateX(14px); }
+}

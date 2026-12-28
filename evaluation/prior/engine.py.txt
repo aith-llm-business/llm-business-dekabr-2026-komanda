@@ -1,0 +1,421 @@
+"""Сверка шести условий договора с параметрами сделки и внутренними документами."""
+
+import re
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import Optional
+
+
+@dataclass(frozen=True)
+class Clause:
+    text: str
+    location: str
+
+    @property
+    def normalized(self) -> str:
+        return self.text.lower().replace("ё", "е")
+
+
+def _clauses(document: str) -> list[Clause]:
+    """Сохраняем исходную строку для показа и подсветки в документе."""
+    rows = []
+    section = "Текст договора"
+    line_break = r"\r?\n|(?<=[.!?;])\s+(?=\d+(?:\.\d+)+\.?\s+[А-ЯЁ])"
+    for line in re.split(line_break, document):
+        line = line.strip()
+        if not line:
+            continue
+        match = re.match(r"^(?:п\.\s*)?(\d+(?:\.\d+)*)[.)]?\s+(.+)", line)
+        if match:
+            number, body = match.groups()
+            if "." not in number and len(body) < 70 and not re.search(r"[.!?;]$|\d", body):
+                section = f"Раздел {number}. {body}"
+                continue
+            location = f"п. {number}"
+        else:
+            location = section if section != "Текст договора" else f"Строка {len(rows) + 1}"
+        rows.append(Clause(line, location))
+    return rows
+
+
+def _missing_location(text: str, code: str) -> str:
+    subject = {
+        "payment": "оплат|расчет", "amount": "стоимост|цен", "price_change": "стоимост|цен",
+        "acceptance": "приемк|сдач", "act": "приемк|сдач", "confidentiality": "конфиденц|тайн",
+    }[code]
+    for row in text.splitlines():
+        heading = re.match(r"^\s*(\d+)[.)]\s+([^.!?;]{2,65})$", row.strip())
+        if heading and re.search(subject, heading[2].lower().replace("ё", "е")):
+            return f"Раздел {heading[1]}. {heading[2]}"
+    return "Весь договор"
+
+
+def _hint(rows: list[Clause], hints: dict, code: str) -> Optional[Clause]:
+    # Предложение модели служит только указателем. Извлекаем данные из самого договора.
+    quote = hints.get(code)
+    if not isinstance(quote, str) or len(quote.strip()) < 12:
+        return None
+    matches = [row for row in rows if quote.strip() in row.text]
+    return matches[0] if len(matches) == 1 else None
+
+
+def _finding(data, code, severity, title, row, source, source_quote, reason, suggestion):
+    return {
+        "code": code, "severity": severity, "title": title,
+        "quote": row.text if row else "",
+        "location": row.location if row else _missing_location(data["contract"], code),
+        "source": source, "source_quote": source_quote,
+        "reason": reason, "suggestion": suggestion,
+    }
+
+
+# Числительные в простых сроках и в записи «30 (тридцать) календарных дней».
+_NUMBERS = {
+    "один": 1, "одного": 1, "два": 2, "двух": 2, "три": 3, "трех": 3,
+    "четыре": 4, "четырех": 4, "пять": 5, "пяти": 5, "шесть": 6, "шести": 6,
+    "семь": 7, "семи": 7, "восемь": 8, "восьми": 8, "девять": 9, "девяти": 9,
+    "десять": 10, "десяти": 10, "одиннадцать": 11, "одиннадцати": 11,
+    "двенадцать": 12, "двенадцати": 12, "тринадцать": 13, "тринадцати": 13,
+    "четырнадцать": 14, "четырнадцати": 14, "пятнадцать": 15, "пятнадцати": 15,
+    "шестнадцать": 16, "шестнадцати": 16, "семнадцать": 17, "семнадцати": 17,
+    "восемнадцать": 18, "восемнадцати": 18, "девятнадцать": 19, "девятнадцати": 19,
+    "двадцать": 20, "двадцати": 20, "тридцать": 30, "тридцати": 30,
+    "сорок": 40, "сорока": 40, "пятьдесят": 50, "пятидесяти": 50,
+    "шестьдесят": 60, "шестидесяти": 60, "девяносто": 90, "девяноста": 90,
+}
+_WORD = "(?:" + "|".join(sorted(_NUMBERS, key=len, reverse=True)) + ")"
+_DAY = re.compile(
+    rf"(?<![\w.,])(?P<number>\d{{1,5}}|{_WORD}(?:\s+{_WORD})?)"
+    rf"(?:\s*\((?P<words>{_WORD}(?:\s+{_WORD})?)\))?"
+    r"\s*(?P<unit>календарн\w*|рабоч\w*|банковск\w*)?\s*(?:день|дня|дней|дн\.?|суток|сутки)\b"
+)
+_MONEY = re.compile(
+    r"(?<![\d.,])(\d{1,3}(?:[ \u00a0\u202f]\d{3})+|\d{1,15})(?:[,.](\d{1,2}))?"
+    r"(?:\s*\([а-я\s-]{3,160}\))?\s*(тыс\.?|млн\.?)?\s*(?:руб\w*|₽|rur\b|rub\b)"
+)
+_AMOUNT_WORDS = r"стоимост|цен[аыуеой]|вознагражден|сумм[ауы]\s+(?:договора|сделки)|плата за услуги"
+_PAYMENT_WORDS = (
+    r"оплат|оплач|платеж|перечисл|выплат|погаш\w*.{0,30}(?:долг|задолжен)|"
+    r"(?<!взаимных )расчет[аыу]?\b|денежн\w* перевод|"
+    r"(?:деньги|средств|вознагражден).{0,50}(?:зачисл|поступ|перевод)|"
+    r"(?:поступ|зачисл).{0,45}(?:счет|средств|вознагражден)"
+)
+_ACT = re.compile(r"\bакт(?:а|ом|у|е|ы|ов)?\b")
+
+
+def _other_act(text: str) -> bool:
+    """Различать подтверждение услуги и оформление других событий."""
+    if not _ACT.search(text):
+        return False
+    if re.search(r"акт\w* (?:приемки |сдачи[- ]приемки )?(?:оказанных |выполненных )?(?:услуг|работ)\b", text):
+        return False
+    return bool(re.search(
+        r"инвентаризац|сверк[аиу]|дефект|неисправност|поломк|недостач|списани|"
+        r"оборудовани|ключ[аией]|носител|имуществ|передач\w* (?:доступа|документ|архив)|"
+        r"возврат\w* (?:материал|документ|техник)|авари[ияю]", text,
+    ))
+
+_ACCEPT_WORDS = r"приемк|принять|принимает|проверя|проверк|мотивированн\w+ отказ|подпис\w*\s+акт"
+_NUMERIC = {
+    "payment": ("payment_days", "Срок оплаты", "high"),
+    "amount": ("amount", "Стоимость услуг", "high"),
+    "acceptance": ("acceptance_days", "Срок приёмки", "medium"),
+}
+
+
+def _as_days(value: str) -> int:
+    if value.isdigit():
+        return int(value)
+    words = [_NUMBERS[word] for word in value.split()]
+    return sum(words) if len(words) == 1 or (words[0] >= 20 and words[1] < 10) else -1
+
+
+def _is_numeric_clause(code: str, text: str) -> bool:
+    if code == "amount":
+        return bool(re.search(_AMOUNT_WORDS, text) and re.search(r"\d\s*(?:[а-я(].{0,120})?(?:руб|₽|тыс|млн|rub)|евро|доллар|у\.е\.", text))
+    if not re.search(r"\b(?:дн\w*|день|сут\w*|недел\w*|месяц\w*)\b", text):
+        return False
+    if _other_act(text) and code == "acceptance":
+        return False
+    if code == "payment":
+        return bool(re.search(_PAYMENT_WORDS, text))
+    return bool(re.search(_ACCEPT_WORDS, text) and not re.search(_PAYMENT_WORDS, text))
+
+
+def _extract_number(code: str, text: str) -> tuple[Optional[Decimal], str]:
+    if re.search(r"\d\s*(?:[–—/-]|или|либо|до)\s*\d|\bот\s+\d+.{0,30}\bдо\s+\d|в зависимости", text):
+        return None, "В пункте указан диапазон или несколько вариантов."
+    if code == "amount":
+        amounts = list(_MONEY.finditer(text))
+        if len(amounts) != 1 or re.search(r"\b(около|примерно|аванс|не более|не менее|за (?:день|месяц|час))\b", text):
+            return None, "Нельзя однозначно определить полную цену в рублях."
+        integer, decimals, multiplier = amounts[0].groups()
+        amount = Decimal(re.sub(r"\s", "", integer) + "." + (decimals or "0"))
+        if multiplier:
+            amount *= 1000 if multiplier.startswith("тыс") else 1_000_000
+        return amount, ""
+    days = list(_DAY.finditer(text))
+    if len(days) != 1:
+        return None, "Не удалось выделить один срок в днях."
+    day = days[0]
+    value = _as_days(day["number"])
+    if value < 0 or day["words"] and value != _as_days(day["words"]):
+        return None, "Срок цифрами и прописью различается или записан неоднозначно."
+    if not day["unit"] or not day["unit"].startswith("календарн"):
+        return None, "Для сравнения нужны календарные дни. Единица в договоре отличается или пропущена."
+    return Decimal(value), ""
+
+
+def _display(value: Decimal, code: str) -> str:
+    if code == "amount":
+        numeric = f"{value:,.2f}".replace(",", " ").replace(".", ",").removesuffix(",00")
+        return f"{numeric} ₽"
+    days = int(value)
+    if days % 10 == 1 and days % 100 != 11:
+        unit = "календарный день"
+    elif days % 10 in (2, 3, 4) and days % 100 not in (12, 13, 14):
+        unit = "календарных дня"
+    else:
+        unit = "календарных дней"
+    return f"{days} {unit}"
+
+
+def _after_act(text: str) -> bool:
+    """Одного слова «акт» недостаточно для проверки начала срока оплаты."""
+    return not _other_act(text) and bool(re.search(
+        r"\b(?:после|со? (?:дня|даты|момента))\s+"
+        r"(?:подписания|оформления)\s+(?:\w+\s+){0,4}акта\b", text,
+    ))
+
+
+def _numeric_finding(data, code, rows, references, hint):
+    field, title, severity = _NUMERIC[code]
+    target = data["deal"].get(field)
+    source = f"Параметры сделки · {title.lower()}"
+    if code == "payment":
+        source += " после подписания акта, в календарных днях"
+    else:
+        source += ", ₽" if code == "amount" else ", в календарных днях"
+    candidates = [row for row in rows if _is_numeric_clause(code, row.normalized)]
+    if not candidates and hint:
+        # Для перефразированного условия модель выбирает пункт. Чужой срок
+        # (например, срок действия договора) по одному указателю не принимаем.
+        pattern = {
+            "payment": r"денежн|оплат|средств|банк|счет|кредитов|перевод|вознагражден|поступ",
+            "amount": r"обойд|затрат|итого|выплат|бюджет|итог|уплат|сумм",
+            "acceptance": r"результат|замечан|отчет|возражен|утвержд|подпис|рассмотр",
+        }[code]
+        unrelated = code == "acceptance" and (
+            re.search(_PAYMENT_WORDS, hint.normalized) or _other_act(hint.normalized)
+        )
+        if not unrelated and re.search(pattern, hint.normalized):
+            candidates.append(hint)
+    row = candidates[0] if candidates else None
+
+    def question(reason, suggestion, evidence=row):
+        return _finding(data, code, "clarify", f"{title} · нужно уточнить", evidence, source,
+                        "" if target is None else str(target), reason, suggestion)
+
+    if type(target) is not int or target < 0:
+        return question("Отсутствует однозначное значение в параметрах сделки.",
+                        "Сверьте карточку сделки и внесите согласованное значение.")
+    expected = _display(Decimal(target), code)
+    for name, reference in references:
+        if _is_numeric_clause(code, reference.normalized):
+            limit, _ = _extract_number(code, reference.normalized)
+            if limit is not None and limit != target:
+                return _finding(data, code, "clarify", f"{title} · источники расходятся", row,
+                                f"{name} · {reference.location}", reference.text,
+                                f"В параметрах сделки указано {expected}. Условие источника отличается.",
+                                "Уточните применимую редакцию и допустимость отклонения.")
+    if not row:
+        return question("В тексте не удалось найти однозначное условие для сравнения.",
+                        f"Уточните, где в договоре зафиксировано значение {expected}.")
+    measurements = []
+    for candidate in candidates:
+        value, error = _extract_number(code, candidate.normalized)
+        if error:
+            return question(error, f"Проверьте формулировку по карточке сделки ({expected}).", candidate)
+        measurements.append(value)
+    if len(set(measurements)) > 1:
+        positions = ", ".join(candidate.location for candidate in candidates[:4])
+        return question(f"Условия в договоре расходятся ({positions}).",
+                        f"Согласуйте одно значение с учётом карточки сделки ({expected}).")
+    actual = measurements[0]
+    if actual != target:
+        correction = {
+            "payment": f"Срок оплаты услуг составляет {expected} со дня подписания акта.",
+            "acceptance": f"Срок приёмки результата составляет {expected}.",
+            "amount": f"Общая стоимость услуг составляет {expected}.",
+        }[code]
+        return _finding(data, code, severity, f"{title} отличается", row, source, str(target),
+                        f"В проекте — {_display(actual, code)}, по сделке — {expected}.", correction)
+    if code == "payment":
+        for candidate in candidates:
+            if not _after_act(candidate.normalized):
+                return question("Не подтверждён отсчёт срока оплаты от подписания акта.",
+                                "Уточните, с какого события начинается срок оплаты.", candidate)
+    return None
+
+
+@dataclass(frozen=True)
+class Requirement:
+    title: str
+    missing: str
+    severity: str
+    recommendation: str
+
+
+_CONDITIONS = {
+    "act": Requirement(
+        "Оформление приёмки актом", "Нет условия об акте приёмки", "medium",
+        "Стороны оформляют приёмку актом оказанных услуг.",
+    ),
+    "confidentiality": Requirement(
+        "Конфиденциальность", "Нет условия о конфиденциальности", "medium",
+        "Стороны обязуются сохранять конфиденциальность переданных сведений.",
+    ),
+    "price_change": Requirement(
+        "Одностороннее изменение цены", "Нет ограничения на изменение цены", "high",
+        "Изменение цены допускается только по соглашению сторон.",
+    ),
+}
+
+
+def _position(code: str, text: str, hinted: bool = False) -> str:
+    """Распознанная позиция источника или договора по качественному условию."""
+    if code == "act":
+        if not _ACT.search(text) or _other_act(text):
+            return "absent"
+        if re.search(r"без .{0,35}акт\w*.{0,18}(?:не допуска|запре)|не допуска.{0,50}без .{0,15}акт", text):
+            return "required"
+        if re.search(
+            r"без (?:\w+ ){0,4}акт\w*|не (?:оформля|подписыв|предусмотр|требу)|по желанию|"
+            r"не ?обязател|не явля\w* обязательн|не обязан\w* (?:подпис|оформ|состав)", text,
+        ):
+            return "waived"
+        # Ссылка на акт в сроке платежа ещё не устанавливает порядок приёмки.
+        if re.search(_PAYMENT_WORDS, text) and not re.search(r"стороны (?:подписывают|оформляют)", text):
+            return "absent"
+        if re.search(r"вправе|может|могут|при необходимости|если |по запросу", text):
+            return "uncertain"
+        if re.search(r"оформ|подпис|составл|подтвержд|фиксир|обязател|требу|составить|заверя", text):
+            return "required"
+        if hinted and re.search(r"заверш|удостовер|приемк", text):
+            return "required"
+    elif code == "confidentiality":
+        if not re.search(r"конфиденц|разглаш|раскрыв|раскрыт|тайн\w*|неразглаш|третьим лицам", text):
+            return "absent"
+        if re.search(r"не вправе (?:разгла|переда|раскры)", text):
+            return "required"
+        if re.search(
+            r"не обяз\w* (?:соблюд|сохран|хран)|не требу|отсутству|не являют|не счита|"
+            r"(?:вправе|обязан\w*|обязу\w*) (?:разгла|переда|раскры)|"
+            r"(?:разглаш|раскрыт)\w* (?:допуска|разреш)|не распространя", text,
+        ):
+            return "waived"
+        if re.search(r"обяз|не разглаш|не раскры|не переда|запре|не допуска|не подлеж|не вправе|сохран|соблюд|не могут|не разгла|не подлежа|неразглашен", text):
+            return "required"
+        if hinted and re.search(r"защищ|остаются между|охраня|держат в тайне", text):
+            return "required"
+    else:
+        if not re.search(r"цен[аыуеой]|стоимост|тариф|вознагражден", text):
+            return "absent"
+        if not re.search(r"измен|меня|поменя|повыс|повыш|пересм|увелич|фиксирован|корректир|индексир|пересчит|поднят", text):
+            return "absent"
+        if re.search(
+            r"не (?:вправе|может|допуска|подлеж|меня|измен)|нельзя|запре|неизмен|фиксирован|исключен|"
+            r"(?:только|исключительно) (?:при |с |по |после )(?:\w+\s+){0,3}(?:согла|одобр|подпис)|"
+            r"(?:по |с )(?:\w+\s+){0,3}(?:соглашению|согласия|согласованию) (?:обеих )?сторон", text,
+        ):
+            return "required"
+        if re.search(r"односторонн|без (?:\w+ ){0,3}согла|самостоятельно|по (?:своему|собственному) усмотрению", text):
+            return "waived"
+        if hinted and re.search(r"уведомив|поставив в известность|сообщив", text):
+            return "waived"
+    return "uncertain"
+
+
+def _condition_finding(data, code, rows, references, hint):
+    condition = _CONDITIONS[code]
+    rules = [(name, row, _position(code, row.normalized)) for name, row in references]
+    rules = [item for item in rules if item[2] != "absent"]
+    positions = [(row, _position(code, row.normalized, row == hint)) for row in rows]
+    positions = [(row, state) for row, state in positions if state != "absent"]
+    first = positions[0][0] if positions else None
+    if not rules:
+        return _finding(data, code, "clarify", f"{condition.title} · нет основания", first,
+                        "Шаблон и регламент", "",
+                        "Не удалось установить требование по предоставленным материалам.",
+                        "Проверьте, действует ли это требование для данной сделки.")
+    name, rule, state = rules[0]
+    source = f"{name} · {rule.location}"
+    states = {position for _, _, position in rules}
+    if "required" in states and "waived" in states:
+        other_name, other, _ = next(item for item in rules if item[2] != state)
+        return _finding(data, code, "clarify", f"{condition.title} · источники расходятся",
+                        first, source, rule.text,
+                        f"Есть другое условие ({other_name}, {other.location}) — «{other.text}».",
+                        "Уточните приоритет документов и применимое условие у ответственного сотрудника.")
+    if "uncertain" in states and len(states) == 1:
+        return _finding(data, code, "clarify", f"{condition.title} · нужно уточнить", first,
+                        source, rule.text, "Формулировка источника допускает разные трактовки.",
+                        "Уточните, обязательно ли это условие для данной сделки.")
+    if "required" not in states:
+        return None
+    name, rule, _ = next(item for item in rules if item[2] == "required")
+    source = f"{name} · {rule.location}"
+    suggestion = condition.recommendation
+    if code == "act" and "двусторонн" in rule.normalized:
+        suggestion = "Стороны оформляют приёмку двусторонним актом оказанных услуг."
+    if code == "price_change" and "письменн" in rule.normalized:
+        suggestion = "Изменение цены допускается только по письменному соглашению сторон."
+    if not positions:
+        if code == "act":
+            unrelated = next((r for r in rows if _other_act(r.normalized)), None)
+            if unrelated:
+                return _finding(data, code, condition.severity, condition.missing, unrelated,
+                                source, rule.text, "Упомянутый акт относится к другому событию. "
+                                "Не найдено требование оформить акт приёмки услуг.", suggestion)
+        return _finding(data, code, condition.severity, condition.missing, None, source, rule.text,
+                        "В договоре не найдено условие, которое требует источник.",
+                        suggestion)
+    present = {state for _, state in positions}
+    if "required" in present and "waived" in present:
+        locations = ", ".join(row.location for row, _ in positions[:4])
+        return _finding(data, code, "clarify", f"{condition.title} · противоречие", first,
+                        source, rule.text, f"В договоре найдены разные условия ({locations}).",
+                        "Уточните, какое условие должно действовать, и согласуйте редакцию.")
+    if "waived" in present:
+        row = next(row for row, state in positions if state == "waived")
+        explanation = {
+            "price_change": "Проект позволяет одной стороне менять цену без согласования с другой.",
+            "confidentiality": "Договор допускает раскрытие сведений, подлежащих защите.",
+            "act": "Проект допускает приёмку без обязательного акта.",
+        }[code]
+        return _finding(data, code, condition.severity, condition.title, row, source, rule.text,
+                        explanation, suggestion)
+    if "required" not in present:
+        return _finding(data, code, "clarify", f"{condition.title} · нужно уточнить", first,
+                        source, rule.text, "В пункте не удалось однозначно подтвердить требование.",
+                        "Сверьте формулировку с источником и уточните обязательства сторон.")
+    return None
+
+
+def analyze(data: dict, hints: dict | None = None) -> list[dict]:
+    """По одному замечанию на условие. Результат всегда требует решения сотрудника."""
+    rows = _clauses(data["contract"])
+    hints = hints if isinstance(hints, dict) else {}
+    references = [
+        (name, row)
+        for key, name in (("template", "Шаблон"), ("policy", "Регламент"))
+        for row in _clauses(data[key])
+    ]
+    findings = []
+    for code in (*_NUMERIC, *_CONDITIONS):
+        check = _numeric_finding if code in _NUMERIC else _condition_finding
+        finding = check(data, code, rows, references, _hint(rows, hints, code))
+        if finding:
+            findings.append(finding)
+    priority = {"high": 0, "medium": 1, "clarify": 2}
+    return sorted(findings, key=lambda finding: priority[finding["severity"]])

@@ -1,0 +1,1937 @@
+{
+  "dataset_sha256": "d49dbbea95ca71cb294e0e17d3b742ffc12bd83583deaebe1c47b5a86228d037",
+  "engine_sha256": "6442358587529bee9a6413720bd073d8304b1abe7a7fad4a1b675225ff17eb04",
+  "total": 18,
+  "splits": {
+    "dev": 0,
+    "test": 18
+  },
+  "methods": [
+    {
+      "id": "baseline",
+      "name": "Ключевые слова",
+      "test": {
+        "count": 18,
+        "tp": 14,
+        "fp": 28,
+        "fn": 6,
+        "tn": 60,
+        "precision": 0.3333333333333333,
+        "recall": 0.7,
+        "f1": 0.45161290322580644,
+        "exact_match": 0.05555555555555555,
+        "mean_ms": 0.0791,
+        "p95_ms": 0.3127,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 4,
+            "fp": 10,
+            "fn": 0,
+            "tn": 4,
+            "precision": 0.2857142857142857,
+            "recall": 1.0,
+            "f1": 0.4444444444444444
+          },
+          "amount": {
+            "tp": 3,
+            "fp": 5,
+            "fn": 1,
+            "tn": 9,
+            "precision": 0.375,
+            "recall": 0.75,
+            "f1": 0.5
+          },
+          "acceptance": {
+            "tp": 2,
+            "fp": 5,
+            "fn": 1,
+            "tn": 10,
+            "precision": 0.2857142857142857,
+            "recall": 0.6666666666666666,
+            "f1": 0.4
+          },
+          "act": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "tn": 15,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "confidentiality": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 1,
+            "tn": 12,
+            "precision": 0.4,
+            "recall": 0.6666666666666666,
+            "f1": 0.5
+          },
+          "price_change": {
+            "tp": 3,
+            "fp": 5,
+            "fn": 0,
+            "tn": 10,
+            "precision": 0.375,
+            "recall": 1.0,
+            "f1": 0.5454545454545454
+          }
+        },
+        "errors": [
+          {
+            "id": "H01",
+            "title": "Оцифровка архива",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H02",
+            "title": "Подготовка макетов упаковки",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H03",
+            "title": "Инвентаризация оборудования",
+            "missed": [],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H04",
+            "title": "Предметная фотосъёмка",
+            "missed": [],
+            "extra": [
+              "amount",
+              "confidentiality",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H05",
+            "title": "Обследование помещений",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H06",
+            "title": "Обработка заявок на участие в выставке",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "H07",
+            "title": "Подготовка субтитров",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H08",
+            "title": "Перенос справочников в новую систему",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "amount",
+              "confidentiality",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H09",
+            "title": "Техническая поддержка прямого эфира",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H10",
+            "title": "Расшифровка интервью",
+            "missed": [],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H11",
+            "title": "Вёрстка каталога запасных частей",
+            "missed": [],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H12",
+            "title": "Размещение рекламных объявлений",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H13",
+            "title": "Составление схемы навигации",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H15",
+            "title": "Подготовка базы знаний",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H16",
+            "title": "Проверка клиентских анкет",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [
+              "acceptance",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H17",
+            "title": "Подбор площадки для конференции",
+            "missed": [],
+            "extra": [
+              "amount",
+              "confidentiality",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H18",
+            "title": "Подготовка электронной рассылки",
+            "missed": [
+              "act",
+              "amount"
+            ],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "title": "Оцифровка архива",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.3127
+        },
+        {
+          "id": "H02",
+          "title": "Подготовка макетов упаковки",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "ms": 0.0638
+        },
+        {
+          "id": "H03",
+          "title": "Инвентаризация оборудования",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality"
+          ],
+          "ms": 0.1302
+        },
+        {
+          "id": "H04",
+          "title": "Предметная фотосъёмка",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "confidentiality",
+            "price_change"
+          ],
+          "ms": 0.0542
+        },
+        {
+          "id": "H05",
+          "title": "Обследование помещений",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.0953
+        },
+        {
+          "id": "H06",
+          "title": "Обработка заявок на участие в выставке",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "payment"
+          ],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.0614
+        },
+        {
+          "id": "H07",
+          "title": "Подготовка субтитров",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0603
+        },
+        {
+          "id": "H08",
+          "title": "Перенос справочников в новую систему",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0274
+        },
+        {
+          "id": "H09",
+          "title": "Техническая поддержка прямого эфира",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "ms": 0.0658
+        },
+        {
+          "id": "H10",
+          "title": "Расшифровка интервью",
+          "split": "test",
+          "expected": [
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.1212
+        },
+        {
+          "id": "H11",
+          "title": "Вёрстка каталога запасных частей",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "ms": 0.0534
+        },
+        {
+          "id": "H12",
+          "title": "Размещение рекламных объявлений",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality",
+            "payment"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 0.0632
+        },
+        {
+          "id": "H13",
+          "title": "Составление схемы навигации",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment"
+          ],
+          "ms": 0.0609
+        },
+        {
+          "id": "H14",
+          "title": "Сопровождение переезда офиса",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [],
+          "ms": 0.0608
+        },
+        {
+          "id": "H15",
+          "title": "Подготовка базы знаний",
+          "split": "test",
+          "expected": [
+            "amount",
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0525
+        },
+        {
+          "id": "H16",
+          "title": "Проверка клиентских анкет",
+          "split": "test",
+          "expected": [
+            "confidentiality"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0584
+        },
+        {
+          "id": "H17",
+          "title": "Подбор площадки для конференции",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0229
+        },
+        {
+          "id": "H18",
+          "title": "Подготовка электронной рассылки",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount"
+          ],
+          "failure": null,
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.0594
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "name": "Правила",
+      "test": {
+        "count": 18,
+        "tp": 17,
+        "fp": 8,
+        "fn": 3,
+        "tn": 80,
+        "precision": 0.68,
+        "recall": 0.85,
+        "f1": 0.7555555555555555,
+        "exact_match": 0.5555555555555556,
+        "mean_ms": 0.9666,
+        "p95_ms": 6.0317,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 3,
+            "fp": 3,
+            "fn": 1,
+            "tn": 11,
+            "precision": 0.5,
+            "recall": 0.75,
+            "f1": 0.6
+          },
+          "acceptance": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571
+          },
+          "act": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "confidentiality": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "tn": 14,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "price_change": {
+            "tp": 3,
+            "fp": 3,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          }
+        },
+        "errors": [
+          {
+            "id": "H04",
+            "title": "Предметная фотосъёмка",
+            "missed": [],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H05",
+            "title": "Обследование помещений",
+            "missed": [
+              "act"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "H08",
+            "title": "Перенос справочников в новую систему",
+            "missed": [],
+            "extra": [
+              "confidentiality"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H11",
+            "title": "Вёрстка каталога запасных частей",
+            "missed": [],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H14",
+            "title": "Сопровождение переезда офиса",
+            "missed": [],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H16",
+            "title": "Проверка клиентских анкет",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "H17",
+            "title": "Подбор площадки для конференции",
+            "missed": [],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H18",
+            "title": "Подготовка электронной рассылки",
+            "missed": [
+              "amount"
+            ],
+            "extra": [],
+            "failure": null
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "title": "Оцифровка архива",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 6.0317
+        },
+        {
+          "id": "H02",
+          "title": "Подготовка макетов упаковки",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "failure": null,
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик перечисляет всю сумму в течение 20 календарных дней после получения счёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            }
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "ms": 0.6775
+        },
+        {
+          "id": "H03",
+          "title": "Инвентаризация оборудования",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 3.1",
+              "quote": "3.1. Общая стоимость услуг по договору составляет 327 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "372000"
+            },
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.4",
+              "source_quote": "1.4. Обе стороны обязаны сохранять конфиденциальность переданных материалов и сведений о проекте."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality"
+          ],
+          "ms": 0.7707
+        },
+        {
+          "id": "H04",
+          "title": "Предметная фотосъёмка",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "amount",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2.1",
+              "quote": "2.1. Общая цена услуг составляет 128 000 рублей, в том числе 8 000 рублей за доставку образцов.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "128000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 2.2",
+              "quote": "2.2. Любая корректировка цены требует письменного соглашения обеих сторон.",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "ms": 0.9891
+        },
+        {
+          "id": "H05",
+          "title": "Обследование помещений",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 0.6823
+        },
+        {
+          "id": "H06",
+          "title": "Обработка заявок на участие в выставке",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "payment"
+          ],
+          "failure": null,
+          "clarifications": [
+            "acceptance",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 2.3",
+              "quote": "2.3. Расчёт с Исполнителем производится в течение 12 рабочих дней после подписания акта оказанных услуг обеими сторонами.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "12"
+            },
+            {
+              "code": "acceptance",
+              "location": "п. 3.1",
+              "quote": "3.1. На приёмку реестра Заказчику предоставляется 4 рабочих дня с даты его получения.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "payment"
+          ],
+          "ms": 0.6182
+        },
+        {
+          "id": "H07",
+          "title": "Подготовка субтитров",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 2.1",
+              "quote": "2.1. Заказчик принимает результат в течение 8 календарных дней со дня получения файлов.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "5"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 3.2",
+              "quote": "3.2. При повышении тарифов студии Исполнитель вправе сам пересмотреть цену услуг. Новая цена действует со дня направления Заказчику уведомления.",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "price_change"
+          ],
+          "ms": 0.709
+        },
+        {
+          "id": "H08",
+          "title": "Перенос справочников в новую систему",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.4",
+              "source_quote": "1.4. Обе стороны обязаны сохранять конфиденциальность переданных материалов и сведений о проекте."
+            }
+          ],
+          "predicted": [
+            "confidentiality"
+          ],
+          "ms": 0.6823
+        },
+        {
+          "id": "H09",
+          "title": "Техническая поддержка прямого эфира",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2.1",
+              "quote": "2.1. Стоимость услуг составляет 7 000 рублей за час работы. Общее число часов определяется по журналу трансляции по окончании эфира.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "84000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 0.6255
+        },
+        {
+          "id": "H10",
+          "title": "Расшифровка интервью",
+          "split": "test",
+          "expected": [
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 3.2",
+              "quote": "3.2. Заказчик перечисляет Исполнителю оплату в течение 25 календарных дней после подписания акта оказанных услуг обеими сторонами.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "15"
+            },
+            {
+              "code": "price_change",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.5914
+        },
+        {
+          "id": "H11",
+          "title": "Вёрстка каталога запасных частей",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "amount",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "309000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 3.2",
+              "quote": "3.2. Стороны вправе изменить цену только путём заключения письменного соглашения.",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "ms": 0.6403
+        },
+        {
+          "id": "H12",
+          "title": "Размещение рекламных объявлений",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality",
+            "payment"
+          ],
+          "failure": null,
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 3.2",
+              "quote": "3.2. Достаточным подтверждением приёмки служит ответ Заказчика по электронной почте. Подписывать акт оказанных услуг не требуется.",
+              "source": "Шаблон · п. 1.3",
+              "source_quote": "1.3. Стороны обязаны оформить приёмку двусторонним актом оказанных услуг."
+            },
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.4",
+              "source_quote": "1.4. Обе стороны обязаны сохранять конфиденциальность переданных материалов и сведений о проекте."
+            },
+            {
+              "code": "payment",
+              "location": "п. 2.3",
+              "quote": "2.3. Заказчик оплачивает услуги в течение 20 календарных дней с даты получения отчёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            }
+          ],
+          "predicted": [
+            "act",
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 0.5861
+        },
+        {
+          "id": "H13",
+          "title": "Составление схемы навигации",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "failure": null,
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 2.1",
+              "quote": "2.1. Заказчик обязан принять схему либо направить замечания в течение 4 календарных дней со дня получения схемы.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            }
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "ms": 0.653
+        },
+        {
+          "id": "H14",
+          "title": "Сопровождение переезда офиса",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 1.2",
+              "quote": "1.2. Заказчик и Исполнитель обязаны подписать акт передачи пропусков в день допуска на объект.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "ms": 0.7158
+        },
+        {
+          "id": "H15",
+          "title": "Подготовка базы знаний",
+          "split": "test",
+          "expected": [
+            "amount",
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2.1",
+              "quote": "2.1. Цена за весь объём услуг составляет 504 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "540000"
+            },
+            {
+              "code": "price_change",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "ms": 0.6269
+        },
+        {
+          "id": "H16",
+          "title": "Проверка клиентских анкет",
+          "split": "test",
+          "expected": [
+            "confidentiality"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 0.6037
+        },
+        {
+          "id": "H17",
+          "title": "Подбор площадки для конференции",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "amount",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "105000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 2.2",
+              "quote": "2.2. Чтобы изменить цену услуг, Заказчик и Исполнитель должны подписать письменное соглашение.",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "ms": 0.6131
+        },
+        {
+          "id": "H18",
+          "title": "Подготовка электронной рассылки",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 3.2",
+              "quote": "3.2. Приёмка подтверждается письмом Заказчика. По желанию обеих сторон дополнительно составляется акт оказанных услуг.",
+              "source": "Шаблон · п. 1.3",
+              "source_quote": "1.3. Стороны обязаны оформить приёмку двусторонним актом оказанных услуг."
+            }
+          ],
+          "predicted": [
+            "act"
+          ],
+          "ms": 0.5817
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "name": "LLM и правила",
+      "test": {
+        "count": 18,
+        "tp": 17,
+        "fp": 8,
+        "fn": 3,
+        "tn": 80,
+        "precision": 0.68,
+        "recall": 0.85,
+        "f1": 0.7555555555555555,
+        "exact_match": 0.5555555555555556,
+        "mean_ms": 4222.9254,
+        "p95_ms": 7026.4092,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 3,
+            "fp": 3,
+            "fn": 1,
+            "tn": 11,
+            "precision": 0.5,
+            "recall": 0.75,
+            "f1": 0.6
+          },
+          "acceptance": {
+            "tp": 3,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571
+          },
+          "act": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 1,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "confidentiality": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "tn": 14,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "price_change": {
+            "tp": 3,
+            "fp": 3,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6666666666666666
+          }
+        },
+        "errors": [
+          {
+            "id": "H04",
+            "title": "Предметная фотосъёмка",
+            "missed": [],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H05",
+            "title": "Обследование помещений",
+            "missed": [
+              "act"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "H08",
+            "title": "Перенос справочников в новую систему",
+            "missed": [],
+            "extra": [
+              "confidentiality"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H11",
+            "title": "Вёрстка каталога запасных частей",
+            "missed": [],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H14",
+            "title": "Сопровождение переезда офиса",
+            "missed": [],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H16",
+            "title": "Проверка клиентских анкет",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "H17",
+            "title": "Подбор площадки для конференции",
+            "missed": [],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "H18",
+            "title": "Подготовка электронной рассылки",
+            "missed": [
+              "amount"
+            ],
+            "extra": [],
+            "failure": null
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "H01",
+          "title": "Оцифровка архива",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 7026.4092
+        },
+        {
+          "id": "H02",
+          "title": "Подготовка макетов упаковки",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "confidentiality"
+          ],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик перечисляет всю сумму в течение 20 календарных дней после получения счёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            }
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "ms": 3765.077
+        },
+        {
+          "id": "H03",
+          "title": "Инвентаризация оборудования",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 3.1",
+              "quote": "3.1. Общая стоимость услуг по договору составляет 327 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "372000"
+            },
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.4",
+              "source_quote": "1.4. Обе стороны обязаны сохранять конфиденциальность переданных материалов и сведений о проекте."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality"
+          ],
+          "ms": 3835.8728
+        },
+        {
+          "id": "H04",
+          "title": "Предметная фотосъёмка",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "amount",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2.1",
+              "quote": "2.1. Общая цена услуг составляет 128 000 рублей, в том числе 8 000 рублей за доставку образцов.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "128000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 2.2",
+              "quote": "2.2. Любая корректировка цены требует письменного соглашения обеих сторон.",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "ms": 3964.5224
+        },
+        {
+          "id": "H05",
+          "title": "Обследование помещений",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "confidentiality",
+            "payment"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 3720.2796
+        },
+        {
+          "id": "H06",
+          "title": "Обработка заявок на участие в выставке",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "payment"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "acceptance",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 2.3",
+              "quote": "2.3. Расчёт с Исполнителем производится в течение 12 рабочих дней после подписания акта оказанных услуг обеими сторонами.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "12"
+            },
+            {
+              "code": "acceptance",
+              "location": "п. 3.1",
+              "quote": "3.1. На приёмку реестра Заказчику предоставляется 4 рабочих дня с даты его получения.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "payment"
+          ],
+          "ms": 3551.9569
+        },
+        {
+          "id": "H07",
+          "title": "Подготовка субтитров",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "price_change"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "act",
+            "confidentiality",
+            "price_change"
+          ],
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 2.1",
+              "quote": "2.1. Заказчик принимает результат в течение 8 календарных дней со дня получения файлов.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "5"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 3.2",
+              "quote": "3.2. При повышении тарифов студии Исполнитель вправе сам пересмотреть цену услуг. Новая цена действует со дня направления Заказчику уведомления.",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "price_change"
+          ],
+          "ms": 4150.3609
+        },
+        {
+          "id": "H08",
+          "title": "Перенос справочников в новую систему",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.4",
+              "source_quote": "1.4. Обе стороны обязаны сохранять конфиденциальность переданных материалов и сведений о проекте."
+            }
+          ],
+          "predicted": [
+            "confidentiality"
+          ],
+          "ms": 4192.5743
+        },
+        {
+          "id": "H09",
+          "title": "Техническая поддержка прямого эфира",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2.1",
+              "quote": "2.1. Стоимость услуг составляет 7 000 рублей за час работы. Общее число часов определяется по журналу трансляции по окончании эфира.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "84000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 4215.6994
+        },
+        {
+          "id": "H10",
+          "title": "Расшифровка интервью",
+          "split": "test",
+          "expected": [
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 3.2",
+              "quote": "3.2. Заказчик перечисляет Исполнителю оплату в течение 25 календарных дней после подписания акта оказанных услуг обеими сторонами.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "15"
+            },
+            {
+              "code": "price_change",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "payment",
+            "price_change"
+          ],
+          "ms": 3986.2225
+        },
+        {
+          "id": "H11",
+          "title": "Вёрстка каталога запасных частей",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "confidentiality"
+          ],
+          "clarifications": [
+            "amount",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "309000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 3.2",
+              "quote": "3.2. Стороны вправе изменить цену только путём заключения письменного соглашения.",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "ms": 4428.6968
+        },
+        {
+          "id": "H12",
+          "title": "Размещение рекламных объявлений",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality",
+            "payment"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 3.2",
+              "quote": "3.2. Достаточным подтверждением приёмки служит ответ Заказчика по электронной почте. Подписывать акт оказанных услуг не требуется.",
+              "source": "Шаблон · п. 1.3",
+              "source_quote": "1.3. Стороны обязаны оформить приёмку двусторонним актом оказанных услуг."
+            },
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.4",
+              "source_quote": "1.4. Обе стороны обязаны сохранять конфиденциальность переданных материалов и сведений о проекте."
+            },
+            {
+              "code": "payment",
+              "location": "п. 2.3",
+              "quote": "2.3. Заказчик оплачивает услуги в течение 20 календарных дней с даты получения отчёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            }
+          ],
+          "predicted": [
+            "act",
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 3795.1921
+        },
+        {
+          "id": "H13",
+          "title": "Составление схемы навигации",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 2.1",
+              "quote": "2.1. Заказчик обязан принять схему либо направить замечания в течение 4 календарных дней со дня получения схемы.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            }
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "ms": 4083.6149
+        },
+        {
+          "id": "H14",
+          "title": "Сопровождение переезда офиса",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 1.2",
+              "quote": "1.2. Заказчик и Исполнитель обязаны подписать акт передачи пропусков в день допуска на объект.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "ms": 4326.4407
+        },
+        {
+          "id": "H15",
+          "title": "Подготовка базы знаний",
+          "split": "test",
+          "expected": [
+            "amount",
+            "price_change"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2.1",
+              "quote": "2.1. Цена за весь объём услуг составляет 504 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "540000"
+            },
+            {
+              "code": "price_change",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "ms": 4943.4354
+        },
+        {
+          "id": "H16",
+          "title": "Проверка клиентских анкет",
+          "split": "test",
+          "expected": [
+            "confidentiality"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "confidentiality",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 4279.1538
+        },
+        {
+          "id": "H17",
+          "title": "Подбор площадки для конференции",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "amount",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "105000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 2.2",
+              "quote": "2.2. Чтобы изменить цену услуг, Заказчик и Исполнитель должны подписать письменное соглашение.",
+              "source": "Шаблон · п. 1.2",
+              "source_quote": "1.2. Изменение цены допускается только по письменному соглашению сторон."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "ms": 4237.8396
+        },
+        {
+          "id": "H18",
+          "title": "Подготовка электронной рассылки",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 3.2",
+              "quote": "3.2. Приёмка подтверждается письмом Заказчика. По желанию обеих сторон дополнительно составляется акт оказанных услуг.",
+              "source": "Шаблон · п. 1.3",
+              "source_quote": "1.3. Стороны обязаны оформить приёмку двусторонним актом оказанных услуг."
+            }
+          ],
+          "predicted": [
+            "act"
+          ],
+          "ms": 3509.3094
+        }
+      ]
+    }
+  ],
+  "model_id": "Qwen3-1.7B-Q4_K_M",
+  "adapter_sha256": "c173bd0a8a30239bfe02cfa3a81d1718f13ab59600be504c9fbdc580e7fcf6c7",
+  "generated_at": "2026-12-14T17:46:26+00:00"
+}

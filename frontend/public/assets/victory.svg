@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 152">
+  <defs>
+    <radialGradient id="light"><stop stop-color="#ffe9a7"/><stop offset="1" stop-color="#ffd896" stop-opacity="0"/></radialGradient>
+    <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#637286"/><stop offset="1" stop-color="#2b384e"/></linearGradient>
+    <linearGradient id="fire" x2=".12" y2="1"><stop stop-color="#e44121"/><stop offset=".58" stop-color="#ff9138"/><stop offset="1" stop-color="#ff540e"/></linearGradient>
+    <g id="crane">
+      <path d="M-25 3-10-1-20-15-6-10 1-3 6-14 21-23 11-9 10-2 26 1 11 2 0 5-10 2Z" fill="#72859c" opacity=".8"/>
+      <path d="M-25 2-10-2-20-16-6-11 1-4 6-15 21-24 11-10 10-3 26 0 11 1 0 4-10 1Z" fill="#fffdf1"/>
+    </g>
+    <g id="flower">
+      <path d="M0 3-12-10-8-19H8L12-10Z" fill="#1e5d53"/>
+      <path d="M-9-6Q-22-12-24-25L-20-24-21-32-14-31-13-37-8-34-5-40 1-37 5-41 10-35 16-37 16-31 22-33 21-25 26-26Q22-12 9-6Z" fill="#df283e"/>
+      <path d="M-21-31-13-31-13-37-8-34-5-40 1-37 5-41 10-35 16-37 16-31 22-33 18-21 12-29 6-26 0-31-5-26-12-30-14-22Z" fill="#ff655e"/>
+      <path d="M-21-22-13-15-16-27-7-21-4-25 1-18 6-25 9-21 16-26 13-16 23-22Q14-5 5-7H-8Z" fill="#ab1535"/>
+      <path d="M-10-19-2-16 3-20 8-16 14-21 7-10-1-8Z" fill="#f54045"/>
+    </g>
+    <g id="bouquet">
+      <g fill="none" stroke="#326254" stroke-width="4" stroke-linecap="round">
+        <path d="M259 133Q180 123 161 89M246 132Q214 126 210 66M240 136Q166 117 126 119"/>
+      </g>
+      <path d="M225 138Q159 123 149 140Q177 139 225 138M194 124Q164 108 114 99Q129 114 194 124M199 123Q176 93 183 74Q193 90 199 123M221 120Q218 98 239 77Q226 112 221 120" fill="#538b6c"/>
+      <path d="M216 136Q174 109 173 83Q187 108 216 136M233 134Q251 115 277 129Q260 135 233 134" fill="#85afa0"/>
+      <use xlink:href="#flower" transform="translate(162 90) rotate(-35) scale(1.05)"/>
+      <use xlink:href="#flower" transform="translate(210 68) rotate(-10) scale(.92)"/>
+      <use xlink:href="#flower" transform="translate(127 119) rotate(-73) scale(.84)"/>
+    </g>
+  </defs>
+  <ellipse class="victory-halo" cx="300" cy="79" rx="283" ry="78" fill="url(#light)"/>
+  <circle cx="300" cy="79" r="67" fill="#ffdc90" opacity=".29"/>
+  <circle cx="300" cy="79" r="51" fill="#fff8d9"/>
+  <g class="victory-left-flock">
+    <use xlink:href="#crane" transform="translate(141 33) scale(.7)"/>
+    <use xlink:href="#crane" transform="translate(180 20) scale(.64)"/>
+  </g>
+  <g class="victory-lead-crane">
+    <use xlink:href="#crane" transform="translate(364 31) scale(1.04)"/>
+  </g>
+  <g class="victory-right-flock">
+    <use xlink:href="#crane" transform="translate(444 21) scale(.67)"/>
+    <use xlink:href="#crane" transform="translate(485 46) scale(.54)"/>
+  </g>
+  <path d="M0 115Q100 61 197 84T370 90T600 105V152H0Z" fill="#9ab6b8" opacity=".6"/>
+  <path d="M0 106Q77 76 139 96T316 93Q439 61 600 120V152H0Z" fill="#738f9e"/>
+  <path d="M0 129Q144 83 293 104T600 113V152H0Z" fill="#4a667b"/>
+  <path d="M0 132Q320 81 600 132V152H0Z" fill="url(#stone)"/>
+  <path d="M50 145Q300 108 550 145L275 130Z" fill="#202c43" opacity=".55"/>
+  <use xlink:href="#bouquet"/>
+  <use xlink:href="#bouquet" transform="translate(600) scale(-1 1)"/>
+  <path d="M194 107 267 101 300 88 334 101 406 107V113L352 120 368 139V146L300 130 232 146V139L247 119 194 113Z" fill="#774129"/>
+  <path d="M194 107 267 101 300 88 334 101 406 107 352 115 368 139 300 124 232 139 247 115Z" fill="#d58d44"/>
+  <path d="M194 107 300 108 247 115ZM232 139 247 115 300 108ZM300 108 406 107 352 115ZM300 108 368 139 300 124Z" fill="#ffdc88"/>
+  <path d="M300 88V108L267 101ZM300 108 352 115 368 139Z" fill="#b35c34"/>
+  <ellipse cx="300" cy="105" rx="30" ry="7" fill="#693629" stroke="#ffcd69" stroke-width="2"/>
+  <path class="victory-flame" d="M300 107C270 107 260 82 276 59Q274 76 285 77C270 49 308 40 295 7C331 28 301 63 319 68Q323 63 321 48C355 90 317 111 300 107" fill="url(#fire)"/>
+  <path class="victory-ember" d="M298 106Q275 102 281 79L289 88C286 70 308 55 306 40C321 65 297 75 318 85L323 70Q331 102 298 106" fill="#ffca37"/>
+  <path class="victory-core" d="M302 106Q283 102 302 74C300 88 324 100 302 106" fill="#fffde1"/>
+</svg>

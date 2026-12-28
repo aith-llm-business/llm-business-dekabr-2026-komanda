@@ -1,0 +1,143 @@
+@import "./motion.css";
+@import "./motion-history.css";
+@import "./motion-flowers.css";
+@import "./motion-festive.css";
+
+.brand-icon {position:relative;display:flex;flex:none}
+.season-cap,.season-landscape,.season-scene {display:none;pointer-events:none;user-select:none}
+
+/* Изображения загружаются с этого устройства только в свой сезон. */
+:root[data-season=winter] {
+  --holiday-cap:url("/assets/winter-cap.svg");--holiday-scene:url("/assets/winter.svg");
+  --day-top:#cedfff;--day-base:#edf6ff;--night-top:#11213e;--night-base:#264981;
+  --folder:linear-gradient(115deg,#81adff,#305fec);--glint:#b5dcff;
+}
+:root[data-season=valentine] {
+  --holiday-cap:url("/assets/valentine-cap.svg");--holiday-scene:url("/assets/valentine.svg");
+  --day-top:#ffdbe8;--day-base:#fff2ea;--night-top:#371d35;--night-base:#693451;
+  --folder:linear-gradient(115deg,#fe94af,#c43871);--glint:#ffbdce;
+}
+:root[data-season=defender] {
+  --holiday-cap:url("/assets/defender-cap.svg");--holiday-scene:url("/assets/defender.svg");
+  --day-top:#bddcff;--day-base:#ffe9cf;--night-top:#0c1a40;--night-base:#7e6384;
+  --folder:linear-gradient(115deg,#77adff,#2a4ead);--glint:#d7eaff;
+}
+:root[data-season=maslenitsa] {
+  --holiday-cap:url("/assets/maslenitsa-cap.svg");--holiday-scene:url("/assets/maslenitsa.svg");
+  --day-top:#ffe5a8;--day-base:#fff4de;--night-top:#382336;--night-base:#803f32;
+  --folder:linear-gradient(115deg,#ffba50,#d65722);--glint:#ffca6a;
+}
+:root[data-season=march] {
+  --holiday-cap:url("/assets/march-cap.svg");--holiday-scene:url("/assets/march.svg");
+  --day-top:#ffe0e8;--day-base:#fff6db;--night-top:#361f3d;--night-base:#693553;
+  --folder:linear-gradient(115deg,#ff9db2,#d04469);--glint:#ffb5d0;
+}
+:root[data-season=april] {
+  --holiday-cap:url("/assets/april-cap.svg");--holiday-scene:url("/assets/april.svg");
+  --day-top:#e2daff;--day-base:#fff2cf;--night-top:#211e4f;--night-base:#514491;
+  --folder:linear-gradient(115deg,#af90ff,#5e46d9);--glint:#ffe19d;
+}
+:root[data-season=space] {
+  --holiday-cap:url("/assets/space-cap.svg");--holiday-scene:url("/assets/space.svg");
+  --day-top:#bfd4ff;--day-base:#e7dffe;--night-top:#090f2c;--night-base:#302768;
+  --folder:linear-gradient(115deg,#9581ff,#374be0);--glint:#b4d9ff;
+}
+:root[data-season=easter] {
+  --holiday-cap:url("/assets/easter-cap.svg");--holiday-scene:url("/assets/easter.svg");
+  --day-top:#d2f3e8;--day-base:#fff5d0;--night-top:#172b39;--night-base:#285750;
+  --folder:linear-gradient(115deg,#66c8ac,#1b887d);--glint:#f9e0aa;
+}
+:root[data-season=victory] {
+  --holiday-cap:url("/assets/victory-cap.svg");--holiday-scene:url("/assets/victory.svg");
+  --day-top:#e3e7ed;--day-base:#fbf3e7;--night-top:#202731;--night-base:#42414b;
+  --folder:linear-gradient(115deg,#98a6bb,#50627e);--glint:#f3d8b8;
+}
+:root[data-season=russia] {
+  --holiday-cap:url("/assets/russia-cap.svg");--holiday-scene:url("/assets/russia.svg");
+  --day-top:#c7e4ff;--day-base:#fff4eb;--night-top:#122346;--night-base:#2e4371;
+  --folder:linear-gradient(115deg,#76acff,#264eae);--glint:#f7e3dd;
+}
+:root[data-season=knowledge] {
+  --holiday-cap:url("/assets/knowledge-cap.svg");--holiday-scene:url("/assets/knowledge.svg");
+  --day-top:#ffe6b7;--day-base:#fff7e9;--night-top:#28203c;--night-base:#5f3740;
+  --folder:linear-gradient(115deg,#fca24e,#d45f2d);--glint:#fbb776;
+}
+:root[data-season=halloween] {
+  --holiday-cap:url("/assets/halloween-cap.svg");--holiday-scene:url("/assets/halloween.svg");
+  --day-top:#e0d6fd;--day-base:#fff1dc;--night-top:#201938;--night-base:#57407b;
+  --folder:linear-gradient(115deg,#c59af2,#7058cd);--glint:#ffe299;
+}
+:root[data-season=unity] {
+  --holiday-cap:url("/assets/unity-cap.svg");--holiday-scene:url("/assets/unity.svg");
+  --day-top:#f7ddc6;--day-base:#fff3d8;--night-top:#221f3a;--night-base:#544060;
+  --folder:linear-gradient(115deg,#e9a461,#af5f39);--glint:#ffcb83;
+}
+
+:root[data-season] {--sky-top:var(--day-top);--sky-horizon:var(--day-base);--sparkle:#fff;--scene-ratio:calc(600 / 152)}
+:root[data-theme=dark][data-season] {
+  --sky-top:var(--night-top);--sky-horizon:var(--night-base);--sparkle:var(--glint);
+}
+:root:is([data-season=march],[data-season=valentine],[data-season=easter]) {--pattern:url("/assets/petals.svg")}
+:root:is([data-season=unity],[data-season=knowledge]) {--pattern:url("/assets/leaves.svg")}
+
+@media screen and (forced-colors:none) {
+  [data-season] .season-cap {
+    display:block;position:absolute;top:-35%;left:-24%;
+    width:94%;height:72%;background:var(--holiday-cap) center / contain no-repeat;
+    transform:rotate(-9deg);
+  }
+  [data-season] .auth-art {
+    position:relative;isolation:isolate;
+    background:
+      radial-gradient(ellipse at 50% 45%,#85aaff1e,transparent 58%),
+      linear-gradient(var(--sky-top),var(--sky-horizon));
+    padding-bottom:clamp(54px,12vw,21vh);
+  }
+  [data-season] .auth-art::before {
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+    background:var(--sparkle);
+    mask:var(--pattern,url("/assets/stars.svg")) center 6% / 100% auto no-repeat;opacity:.8;
+  }
+  [data-season] .season-landscape {
+    display:block;position:absolute;inset:auto 0 0;z-index:-1;
+    height:23vh;background:var(--holiday-scene) no-repeat center bottom / contain;
+    max-height:calc(50% - 122px);
+  }
+  [data-season] .art-stack {background:var(--folder)}
+  [data-season=victory] .auth-art::before {display:none}
+  [data-season]:not([data-season=winter],[data-season=halloween],[data-season=april]) .season-cap {
+    width:76%;height:59%;left:-20%;top:-25%;transform:rotate(-8deg);
+  }
+  [data-season] .season-sample {
+    position:relative;display:block;background:var(--holiday-scene) no-repeat center bottom / contain;
+    mask-image:linear-gradient(to right,transparent,#000 17% 83%,transparent);
+  }
+  [data-season=halloween] .doc-art::before,[data-season=halloween] .doc-art::after {border-color:#9c7cd055}
+}
+@media screen and (forced-colors:none) and (min-width:761px) and (max-height:700px) {
+  [data-season] .auth-art {padding-block:30px 105px}
+  [data-season] .season-landscape {
+    /* Края маски должны совпадать с краями рисунка размером 600 × 152. */
+    --scene-height:112px;
+    height:var(--scene-height);max-width:min(90vh,calc(var(--scene-height) * var(--scene-ratio)));
+  }
+}
+@media (min-aspect-ratio: 15/8), (max-height:700px) {
+  .season-landscape {
+    max-width:90vh;margin:auto;
+    /* Смягчаем боковые края, оставляя над панорамой место для свечения. */
+    mask-image:linear-gradient(to right,transparent,#000 20% 80%,transparent);
+    mask-clip:no-clip;mask-size:100% 200%;mask-position:bottom;mask-repeat:no-repeat;
+  }
+}
+@media screen and (forced-colors:none) and (max-width:760px) {
+  [data-season] .season-cap {width:83%;height:64%;top:-31%;left:-17%}
+  [data-season] .auth h1 {position:relative}
+  [data-season] .auth .season-scene {
+    --scene-height:40px;
+    position:absolute;bottom:0;right:0;display:block;height:var(--scene-height);
+    width:min(42%,100% - 176px,calc(var(--scene-height) * var(--scene-ratio)));
+    background:var(--holiday-scene) no-repeat center bottom / contain;
+    mask-image:linear-gradient(to right,transparent,#000 17% 83%,transparent);
+  }
+}

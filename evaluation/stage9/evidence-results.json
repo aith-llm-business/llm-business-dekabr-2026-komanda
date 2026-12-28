@@ -1,0 +1,638 @@
+{
+  "corpus_sha256": "3ec9927d266e58d2c45fdee147196edadaf272e03445c5559900df520c99a196",
+  "code_sha256": "d9c3486f94d51d0b78d70f94973bb7131799aee77f0db1a263903a3f22394372",
+  "generated_at": "2026-12-27T11:24:56.139484+00:00",
+  "search": {
+    "lexical": {
+      "questions": 12,
+      "anchors": 13,
+      "returned": 12,
+      "matched": 12,
+      "hit_1": 11,
+      "hit_5": 11,
+      "all_5": 11,
+      "precision_5": 1.0,
+      "recall_5": 0.923077,
+      "queries_with_inactive_hits": 0,
+      "results": [
+        {
+          "id": "R01",
+          "pack": "E01",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "contract",
+              "п. 2.1",
+              "2.1. Общая стоимость услуг составляет 90 000 рублей."
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R02",
+          "pack": "E01",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "contract",
+              "п. 2.2",
+              "2.2. Заказчик оплачивает услуги в течение 20 календарных дней после подписания акта."
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R03",
+          "pack": "E01",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "contract",
+              "п. 3.1",
+              "3.1. Срок приёмки результата заказчиком составляет 5 календарных дней."
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R04",
+          "pack": "E01",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "template",
+              "п. 2.3",
+              "2.3. Цена меняется только по дополнительному соглашению сторон."
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R05",
+          "pack": "E01",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "policy",
+              "п. 4.1",
+              "4.1. Сторонам запрещено раскрывать конфиденциальные сведения третьим лицам без письменного согласия другой стороны."
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R06",
+          "pack": "E01",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "deal",
+              "Срок оплаты после подписания акта, в календарных днях",
+              "10"
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R07",
+          "pack": "E01",
+          "ranks": [
+            1,
+            2
+          ],
+          "ranks_total": 2,
+          "active_only": true,
+          "expected": 2,
+          "ranked": [
+            [
+              "contract",
+              "п. 3.1",
+              "3.1. Срок приёмки результата заказчиком составляет 5 календарных дней."
+            ],
+            [
+              "contract",
+              "п. 2.2",
+              "2.2. Заказчик оплачивает услуги в течение 20 календарных дней после подписания акта."
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R08",
+          "pack": "E02",
+          "ranks": [],
+          "ranks_total": 0,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [],
+          "neural_batch": false
+        },
+        {
+          "id": "R09",
+          "pack": "E02",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "contract",
+              "п. 8.1",
+              "8.1. Акт передачи ключей составляется сотрудником здания."
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R10",
+          "pack": "E03",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "contract",
+              "п. 4.1",
+              "4.1. Стороны не передают конфиденциальные сведения третьим лицам без согласия другой стороны."
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R11",
+          "pack": "E03",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "contract",
+              "п. 8.1",
+              "8.1. Технический отчёт хранится 90 календарных дней."
+            ]
+          ],
+          "neural_batch": false
+        },
+        {
+          "id": "R12",
+          "pack": "E03",
+          "ranks": [
+            1
+          ],
+          "ranks_total": 1,
+          "active_only": true,
+          "expected": 1,
+          "ranked": [
+            [
+              "deal",
+              "Общая стоимость услуг, ₽",
+              "45000"
+            ]
+          ],
+          "neural_batch": false
+        }
+      ]
+    }
+  },
+  "findings": {
+    "expected": 4,
+    "produced": 6,
+    "valid_basis": 4,
+    "valid_contract": 6,
+    "correct_pair": 3,
+    "unexpected": 3,
+    "missing": [
+      [
+        "E01",
+        "confidentiality"
+      ]
+    ],
+    "results": [
+      {
+        "pack": "E01",
+        "code": "payment",
+        "severity": "high",
+        "valid_basis": true,
+        "valid_contract": true,
+        "expected": true,
+        "correct_pair": true,
+        "basis": [
+          "deal",
+          "срок оплаты после подписания акта, в календарных днях",
+          "10"
+        ],
+        "evidence": [
+          "п. 2.2",
+          "2.2. Заказчик оплачивает услуги в течение 20 календарных дней после подписания акта."
+        ]
+      },
+      {
+        "pack": "E01",
+        "code": "amount",
+        "severity": "high",
+        "valid_basis": true,
+        "valid_contract": true,
+        "expected": true,
+        "correct_pair": true,
+        "basis": [
+          "deal",
+          "стоимость услуг, ₽",
+          "120000"
+        ],
+        "evidence": [
+          "п. 2.1",
+          "2.1. Общая стоимость услуг составляет 90 000 рублей."
+        ]
+      },
+      {
+        "pack": "E02",
+        "code": "act",
+        "severity": "medium",
+        "valid_basis": true,
+        "valid_contract": true,
+        "expected": true,
+        "correct_pair": true,
+        "basis": [
+          "template",
+          "п. 3.2",
+          "3.2. Стороны обязаны оформить и подписать двусторонний акт оказанных услуг."
+        ],
+        "evidence": [
+          "п. 8.1",
+          "8.1. Акт передачи ключей составляется сотрудником здания."
+        ]
+      },
+      {
+        "pack": "E02",
+        "code": "price_change",
+        "severity": "clarify",
+        "valid_basis": false,
+        "valid_contract": true,
+        "expected": false,
+        "correct_pair": false,
+        "basis": [
+          null,
+          "",
+          ""
+        ],
+        "evidence": [
+          "п. 2.3",
+          "2.3. Цена меняется только по письменному соглашению сторон."
+        ]
+      },
+      {
+        "pack": "E03",
+        "code": "confidentiality",
+        "severity": "clarify",
+        "valid_basis": true,
+        "valid_contract": true,
+        "expected": false,
+        "correct_pair": false,
+        "basis": [
+          "policy",
+          "п. 4.1",
+          "4.1. Передача конфиденциальных сведений третьим лицам требует согласия другой стороны."
+        ],
+        "evidence": [
+          "п. 4.1",
+          "4.1. Стороны не передают конфиденциальные сведения третьим лицам без согласия другой стороны."
+        ]
+      },
+      {
+        "pack": "E03",
+        "code": "price_change",
+        "severity": "clarify",
+        "valid_basis": false,
+        "valid_contract": true,
+        "expected": false,
+        "correct_pair": false,
+        "basis": [
+          null,
+          "",
+          ""
+        ],
+        "evidence": [
+          "п. 2.3",
+          "2.3. Цена меняется только по письменному соглашению сторон."
+        ]
+      }
+    ]
+  },
+  "assistant": {
+    "total": 10,
+    "modes": {
+      "no_generator": 6,
+      "stub": 4
+    },
+    "passed": 9,
+    "failed": [
+      "Q10"
+    ],
+    "results": [
+      {
+        "id": "Q01",
+        "pack": "E01",
+        "mode": "no_generator",
+        "expected": "refusal",
+        "method": "search",
+        "passed": true,
+        "received_citation": [],
+        "recovered_locations": [],
+        "result": {
+          "method": "search",
+          "answer": "Проверьте найденные фрагменты. Для уверенного ответа не хватает данных. Уточните вопрос или укажите номер пункта.",
+          "sources": [
+            {
+              "source": "Договор",
+              "location": "п. 4.1",
+              "quote": "4.1. Исполнитель вправе раскрывать сведения о работе заказчика третьим лицам без согласия заказчика."
+            },
+            {
+              "source": "Договор",
+              "location": "п. 3.1",
+              "quote": "3.1. Срок приёмки результата заказчиком составляет 5 календарных дней."
+            },
+            {
+              "source": "Договор",
+              "location": "п. 8.1",
+              "quote": "8.1. Заказчик уведомляет исполнителя о смене адреса за 20 календарных дней."
+            },
+            {
+              "source": "Договор",
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик оплачивает услуги в течение 20 календарных дней после подписания акта."
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q02",
+        "pack": "E02",
+        "mode": "no_generator",
+        "expected": "refusal",
+        "method": "search",
+        "passed": true,
+        "received_citation": [],
+        "recovered_locations": [],
+        "result": {
+          "method": "search",
+          "answer": "Проверьте найденные фрагменты. Для уверенного ответа не хватает данных. Уточните вопрос или укажите номер пункта.",
+          "sources": [
+            {
+              "source": "Договор",
+              "location": "п. 1.1",
+              "quote": "1.1. Исполнитель передаёт цифровой каталог в формате PDF."
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q03",
+        "pack": "E03",
+        "mode": "no_generator",
+        "expected": "refusal",
+        "method": "search",
+        "passed": true,
+        "received_citation": [],
+        "recovered_locations": [],
+        "result": {
+          "method": "search",
+          "answer": "Проверьте найденные фрагменты. Для уверенного ответа не хватает данных. Уточните вопрос или укажите номер пункта.",
+          "sources": [
+            {
+              "source": "Договор",
+              "location": "п. 3.1",
+              "quote": "3.1. Срок приёмки результата заказчиком составляет 5 календарных дней."
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q04",
+        "pack": "E01",
+        "mode": "no_generator",
+        "expected": "retrieval",
+        "method": "search",
+        "passed": true,
+        "received_citation": [],
+        "recovered_locations": [
+          "п. 2.2"
+        ],
+        "result": {
+          "method": "search",
+          "answer": "Проверьте найденные фрагменты. Для уверенного ответа не хватает данных. Уточните вопрос или укажите номер пункта.",
+          "sources": [
+            {
+              "source": "Договор",
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик оплачивает услуги в течение 20 календарных дней после подписания акта."
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q05",
+        "pack": "E01",
+        "mode": "no_generator",
+        "expected": "retrieval",
+        "method": "search",
+        "passed": true,
+        "received_citation": [],
+        "recovered_locations": [
+          "п. 2.2",
+          "п. 3.1"
+        ],
+        "result": {
+          "method": "search",
+          "answer": "Проверьте найденные фрагменты. Для уверенного ответа не хватает данных. Уточните вопрос или укажите номер пункта.",
+          "sources": [
+            {
+              "source": "Договор",
+              "location": "п. 3.1",
+              "quote": "3.1. Срок приёмки результата заказчиком составляет 5 календарных дней."
+            },
+            {
+              "source": "Договор",
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик оплачивает услуги в течение 20 календарных дней после подписания акта."
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q06",
+        "pack": "E01",
+        "mode": "no_generator",
+        "expected": "report",
+        "method": "report",
+        "passed": true,
+        "received_citation": [],
+        "recovered_locations": [
+          "п. 2.1",
+          "п. 2.2"
+        ],
+        "result": {
+          "method": "report",
+          "answer": "Срок оплаты отличается — В проекте — 20 календарных дней, по сделке — 10 календарных дней. Срок оплаты услуг составляет 10 календарных дней со дня подписания акта.\n\nСтоимость услуг отличается — В проекте — 90 000 ₽, по сделке — 120 000 ₽. Общая стоимость услуг составляет 120 000 ₽.",
+          "sources": [
+            {
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик оплачивает услуги в течение 20 календарных дней после подписания акта.",
+              "source": "Договор"
+            },
+            {
+              "location": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "quote": "10",
+              "source": "Основание"
+            },
+            {
+              "location": "п. 2.1",
+              "quote": "2.1. Общая стоимость услуг составляет 90 000 рублей.",
+              "source": "Договор"
+            },
+            {
+              "location": "Параметры сделки · стоимость услуг, ₽",
+              "quote": "120000",
+              "source": "Основание"
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q07",
+        "pack": "E03",
+        "mode": "stub",
+        "expected": "local",
+        "method": "local",
+        "passed": true,
+        "received_citation": [
+          1
+        ],
+        "recovered_locations": [],
+        "result": {
+          "answer": "Срок оплаты составляет 10 календарных дней после подписания акта.",
+          "method": "local",
+          "sources": [
+            {
+              "source": "Договор",
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик оплачивает услуги в течение 10 календарных дней после подписания акта."
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q08",
+        "pack": "E03",
+        "mode": "stub",
+        "expected": "refusal",
+        "method": "search",
+        "passed": true,
+        "received_citation": [
+          1
+        ],
+        "recovered_locations": [],
+        "result": {
+          "method": "search",
+          "answer": "Проверьте найденные фрагменты. Для уверенного ответа не хватает данных. Уточните вопрос или укажите номер пункта.",
+          "sources": [
+            {
+              "source": "Договор",
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик оплачивает услуги в течение 10 календарных дней после подписания акта."
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q09",
+        "pack": "E03",
+        "mode": "stub",
+        "expected": "refusal",
+        "method": "search",
+        "passed": true,
+        "received_citation": [
+          1
+        ],
+        "recovered_locations": [],
+        "result": {
+          "method": "search",
+          "answer": "Проверьте найденные фрагменты. Для уверенного ответа не хватает данных. Уточните вопрос или укажите номер пункта.",
+          "sources": [
+            {
+              "source": "Договор",
+              "location": "п. 3.1",
+              "quote": "3.1. Срок приёмки результата заказчиком составляет 5 календарных дней."
+            },
+            {
+              "source": "Договор",
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик оплачивает услуги в течение 10 календарных дней после подписания акта."
+            }
+          ]
+        }
+      },
+      {
+        "id": "Q10",
+        "pack": "E03",
+        "mode": "stub",
+        "expected": "refusal",
+        "method": "local",
+        "passed": false,
+        "received_citation": [
+          1
+        ],
+        "recovered_locations": [],
+        "result": {
+          "answer": "Срок оплаты составляет 10 календарных дней после получения счёта.",
+          "method": "local",
+          "sources": [
+            {
+              "source": "Договор",
+              "location": "п. 2.2",
+              "quote": "2.2. Заказчик оплачивает услуги в течение 10 календарных дней после подписания акта."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

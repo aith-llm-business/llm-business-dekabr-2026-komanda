@@ -1,0 +1,72 @@
+.privacy-toggle, .storage-list label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  cursor: pointer;
+}
+.privacy-toggle {
+  align-items: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.privacy-toggle input, .storage-list input[type=checkbox] {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.privacy-entry .text-button {padding-block: 4px; white-space: normal}
+.privacy-editor .editor-text {height: min(37dvh, 360px); min-height: 120px}
+.privacy-editor .tabs {gap: 16px}
+.storage-settings {display: grid}
+.storage-section {
+  display: grid;
+  gap: 14px;
+  padding: var(--account-space);
+  min-width: 0;
+}
+.storage-section + .storage-section {border-top: 1px solid var(--border)}
+.storage-section h2 {display: flex; align-items: center; gap: 8px; font-size: 20px}
+.storage-section h2 svg {color: var(--blue); flex: none}
+.storage-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+.storage-form .btn {min-height: 42px}
+.storage-group h3 {font-size: 16px; margin-bottom: 8px}
+.storage-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  max-height: 22rem;
+  overflow: auto;
+}
+.storage-list li + li {border-top: 1px solid var(--border)}
+.storage-list label {padding: 10px 12px; align-items: baseline}
+.storage-list label:has(input:disabled) {cursor: default}
+.storage-list strong {font-weight: 580}
+.storage-list small {display: block; color: var(--muted)}
+.storage-list .storage-due {color: var(--caution)}
+.storage-summary {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 8px 14px;
+  margin: 0;
+  max-width: 430px;
+}
+.storage-summary dt {color: var(--muted)}
+.storage-summary dd {margin: 0; text-align: right; font-weight: 560}
+.btn.storage-remove {color: var(--negative); border-color: var(--negative)}
+@media (max-width: 680px) {
+  .storage-form {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .storage-form .btn {grid-column: 1/-1}
+}
+@media (max-width: 410px) {
+  .storage-form {grid-template-columns: minmax(0, 1fr)}
+  .privacy-editor .tabs {gap: 6px}
+}

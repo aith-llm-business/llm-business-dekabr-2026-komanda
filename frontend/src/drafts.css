@@ -1,0 +1,23 @@
+.desk-upload {display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:16px}
+.desk-upload .text-button {font-size:inherit;gap:5px}
+.workspace-intro [data-drop=true]::after {
+  content:"Отпустите файл договора";position:absolute;inset:8px;display:grid;place-items:center;
+  text-align:center;border:2px dashed var(--blue);border-radius:11px;z-index:2;
+  background:color-mix(in srgb,var(--surface) 96%,transparent);pointer-events:none;
+  color:var(--blue);font-size:18px;font-weight:600;
+}
+.draft-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:18px 24px 12px}
+.draft-heading h2 {font-size:19px}
+.draft-heading .count {font-size:14px}
+.draft-heading .text-button {font-size:13px}
+.draft-stack .draft-summary {border-top:1px solid var(--border);padding:15px 24px}
+.draft-stack .draft-summary p,.dashboard .list-title p {margin:5px 0 0;font-size:13px}
+.draft-notice {font-variant-numeric:tabular-nums;font-size:13px}
+.draft-question {min-width:0;flex:1 1 175px}
+.draft-question small {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);margin-top:4px}
+@media (max-width:740px) {
+  .desk-upload span{display:none}
+  .draft-stack .draft-summary,.draft-heading {padding:14px 16px}
+  .draft-stack .draft-summary div {flex:1 1 120px}
+  .dashboard .list-title {flex-wrap:wrap;gap:12px}
+}

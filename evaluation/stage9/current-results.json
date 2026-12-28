@@ -1,0 +1,3434 @@
+{
+  "generated_at": "2026-12-27T11:23:19+00:00",
+  "total": 20,
+  "splits": {
+    "test": 20
+  },
+  "configuration": {
+    "dataset_file": "first-pass.json",
+    "file_sha256": "8fc8e7866d158323ef82c302204f4a5e9fe6c5bd76a4940cc965f09d3bf1ea05",
+    "dataset_sha256": "6a8d6250666e2a086c9bec64513c70da85a7eac40f3cd95a0d907c99430d9314",
+    "code_sha256": "bd916785c508cfb62db9ebafdb668673c7be12976daecc5dcddd35753008776d",
+    "source_files": [
+      "review/server.py",
+      "review/engine.py",
+      "review/amounts.py",
+      "review/scope.py",
+      "review/retrieval.py",
+      "review/semantics.py",
+      "review/validation.py",
+      "review/llm.py",
+      "review/worker.mjs",
+      "models.json"
+    ],
+    "model_sha256": {
+      "qwen3-1.7b": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+      "qwen3.5-4b": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+    },
+    "python": "3.10.7",
+    "system": "Windows",
+    "machine": "AMD64",
+    "node": "v24.15.0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "threads": 6
+  },
+  "methods": [
+    {
+      "id": "baseline",
+      "name": "Поиск по ключевым словам",
+      "test": {
+        "count": 20,
+        "tp": 14,
+        "fp": 46,
+        "fn": 13,
+        "tn": 47,
+        "precision": 0.23333333333333334,
+        "recall": 0.5185185185185185,
+        "f1": 0.3218390804597701,
+        "exact_match": 0.0,
+        "mean_ms": 0.1245,
+        "p95_ms": 0.1769,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 2,
+            "fp": 9,
+            "fn": 3,
+            "tn": 6,
+            "precision": 0.18181818181818182,
+            "recall": 0.4,
+            "f1": 0.25
+          },
+          "amount": {
+            "tp": 4,
+            "fp": 10,
+            "fn": 1,
+            "tn": 5,
+            "precision": 0.2857142857142857,
+            "recall": 0.8,
+            "f1": 0.42105263157894735
+          },
+          "acceptance": {
+            "tp": 2,
+            "fp": 8,
+            "fn": 3,
+            "tn": 7,
+            "precision": 0.2,
+            "recall": 0.4,
+            "f1": 0.26666666666666666
+          },
+          "act": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "tn": 16,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "confidentiality": {
+            "tp": 2,
+            "fp": 6,
+            "fn": 2,
+            "tn": 10,
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1": 0.3333333333333333
+          },
+          "price_change": {
+            "tp": 4,
+            "fp": 13,
+            "fn": 0,
+            "tn": 3,
+            "precision": 0.23529411764705882,
+            "recall": 1.0,
+            "f1": 0.38095238095238093
+          }
+        },
+        "errors": [
+          {
+            "id": "X01",
+            "title": "Договор № ФК-51 · Оцифровка фотоколлекции",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "confidentiality",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X02",
+            "title": "Договор № ФК-52 · Оцифровка фотоколлекции",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "confidentiality",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X03",
+            "title": "Договор № ФК-53 · Оцифровка фотоколлекции",
+            "missed": [
+              "act",
+              "payment"
+            ],
+            "extra": [
+              "acceptance",
+              "confidentiality"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X04",
+            "title": "Договор № ФК-54 · Оцифровка фотоколлекции",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X05",
+            "title": "Договор № МТ-55 · Настройка макета терминала",
+            "missed": [],
+            "extra": [
+              "amount",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X06",
+            "title": "Договор № МТ-56 · Настройка макета терминала",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [
+              "amount",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X07",
+            "title": "Договор № МТ-57 · Настройка макета терминала",
+            "missed": [],
+            "extra": [
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X08",
+            "title": "Договор № МТ-58 · Настройка макета терминала",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X09",
+            "title": "Договор № КС-59 · Подготовка схемы маршрута",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X10",
+            "title": "Договор № КС-60 · Подготовка схемы маршрута",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X11",
+            "title": "Договор № КС-61 · Подготовка схемы маршрута",
+            "missed": [
+              "act",
+              "confidentiality"
+            ],
+            "extra": [
+              "acceptance",
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X12",
+            "title": "Договор № КС-62 · Подготовка схемы маршрута",
+            "missed": [
+              "acceptance",
+              "payment"
+            ],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X13",
+            "title": "Договор № МК-80 · Оцифровка каталогов",
+            "missed": [],
+            "extra": [
+              "confidentiality",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X14",
+            "title": "Договор № МК-81 · Подготовка карты объектов",
+            "missed": [
+              "payment"
+            ],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X15",
+            "title": "Договор № МК-82 · Вёрстка сборника",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [
+              "acceptance",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X16",
+            "title": "Договор № МК-83 · Инвентаризация условных фондов",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [
+              "amount",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X17",
+            "title": "Договор № МК-84 · Подготовка экранных макетов",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "confidentiality",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X18",
+            "title": "Договор № МК-85 · Распознавание каталожных шифров",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X19",
+            "title": "Договор № МК-86 · Запись показаний учебного макета",
+            "missed": [
+              "amount"
+            ],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X20",
+            "title": "Договор № МК-87 · Обновление макета витрины",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "amount",
+              "confidentiality",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          }
+        ],
+        "p50_ms": 0.1192,
+        "first_ms": 0.4175,
+        "typed_exact": null,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "X01",
+          "title": "Договор № ФК-51 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.4175
+        },
+        {
+          "id": "X02",
+          "title": "Договор № ФК-52 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.148
+        },
+        {
+          "id": "X03",
+          "title": "Договор № ФК-53 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.1222
+        },
+        {
+          "id": "X04",
+          "title": "Договор № ФК-54 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.13
+        },
+        {
+          "id": "X05",
+          "title": "Договор № МТ-55 · Настройка макета терминала",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.1038
+        },
+        {
+          "id": "X06",
+          "title": "Договор № МТ-56 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "predicted": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.0911
+        },
+        {
+          "id": "X07",
+          "title": "Договор № МТ-57 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.1358
+        },
+        {
+          "id": "X08",
+          "title": "Договор № МТ-58 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.1163
+        },
+        {
+          "id": "X09",
+          "title": "Договор № КС-59 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.0957
+        },
+        {
+          "id": "X10",
+          "title": "Договор № КС-60 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.0786
+        },
+        {
+          "id": "X11",
+          "title": "Договор № КС-61 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.0759
+        },
+        {
+          "id": "X12",
+          "title": "Договор № КС-62 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.0782
+        },
+        {
+          "id": "X13",
+          "title": "Договор № МК-80 · Оцифровка каталогов",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.0888
+        },
+        {
+          "id": "X14",
+          "title": "Договор № МК-81 · Подготовка карты объектов",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.1303
+        },
+        {
+          "id": "X15",
+          "title": "Договор № МК-82 · Вёрстка сборника",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.166
+        },
+        {
+          "id": "X16",
+          "title": "Договор № МК-83 · Инвентаризация условных фондов",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "price_change"
+          ],
+          "predicted": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.0359
+        },
+        {
+          "id": "X17",
+          "title": "Договор № МК-84 · Подготовка экранных макетов",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.1322
+        },
+        {
+          "id": "X18",
+          "title": "Договор № МК-85 · Распознавание каталожных шифров",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.127
+        },
+        {
+          "id": "X19",
+          "title": "Договор № МК-86 · Запись показаний учебного макета",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount"
+          ],
+          "predicted": [
+            "acceptance",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.1769
+        },
+        {
+          "id": "X20",
+          "title": "Договор № МК-87 · Обновление макета витрины",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 0.039
+        }
+      ],
+      "repeats": []
+    },
+    {
+      "id": "rules",
+      "name": "Только правила",
+      "test": {
+        "count": 20,
+        "tp": 25,
+        "fp": 1,
+        "fn": 2,
+        "tn": 92,
+        "precision": 0.9615384615384616,
+        "recall": 0.9259259259259259,
+        "f1": 0.9433962264150944,
+        "exact_match": 0.85,
+        "mean_ms": 8.9332,
+        "p95_ms": 9.2644,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "acceptance": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          },
+          "act": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "confidentiality": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "tn": 16,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "price_change": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 0,
+            "tn": 15,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888
+          }
+        },
+        "errors": [
+          {
+            "id": "X13",
+            "title": "Договор № МК-80 · Оцифровка каталогов",
+            "missed": [],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X15",
+            "title": "Договор № МК-82 · Вёрстка сборника",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "X16",
+            "title": "Договор № МК-83 · Инвентаризация условных фондов",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          }
+        ],
+        "p50_ms": 7.7127,
+        "first_ms": 28.5562,
+        "typed_exact": 13,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "X01",
+          "title": "Договор № ФК-51 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 28.5562
+        },
+        {
+          "id": "X02",
+          "title": "Договор № ФК-52 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 2",
+              "quote": "2. Общая стоимость услуг составляет 48 040 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "48400"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 8.2953
+        },
+        {
+          "id": "X03",
+          "title": "Договор № ФК-53 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment"
+          ],
+          "predicted": [
+            "act",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "п. 2",
+              "quote": "2. Носители передаются Исполнителю по акту передачи имущества.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Для приёмки нужен акт за подписями обеих сторон."
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Оплата производится в течение 20 календарных дней после получения счёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.5323
+        },
+        {
+          "id": "X04",
+          "title": "Договор № ФК-54 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Исполнитель вправе единолично увеличить цену при повреждении исходных плёнок.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Итоговая стоимость в рублях по сделке. Стоимость включает сканирование и опись. Для её изменения требуется согласие обеих сторон."
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки отличается",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. На проверку результата Заказчику отводится 12 календарных дней с получения архива.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "8"
+            },
+            {
+              "code": "confidentiality",
+              "title": "Нет условия о конфиденциальности",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Обе стороны обязаны сохранять полученные сведения в тайне."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 8.5944
+        },
+        {
+          "id": "X05",
+          "title": "Договор № МТ-55 · Настройка макета терминала",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.7203
+        },
+        {
+          "id": "X06",
+          "title": "Договор № МТ-56 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Заказчику даётся 7 рабочих дней на приёмку результата.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "7"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.536
+        },
+        {
+          "id": "X07",
+          "title": "Договор № МТ-57 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · обязательства сторон",
+              "severity": "medium",
+              "location": "п. 6",
+              "quote": "6. Исполнитель обязан хранить в тайне полученные данные, Заказчик от этой обязанности освобождён.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Обе стороны обязаны сохранять полученные сведения в тайне."
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Плановая стоимость услуг от 105 000 до 110 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "109000"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.8006
+        },
+        {
+          "id": "X08",
+          "title": "Договор № МТ-58 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты отличается",
+              "severity": "high",
+              "location": "п. 6",
+              "quote": "6. Оплата в течение 17 календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "12"
+            },
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. Акт приёмки подписывает только Исполнитель. Подпись Заказчика не требуется.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Для приёмки нужен акт за подписями обеих сторон."
+            },
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 8",
+              "quote": "8. Пересмотр цены регулируется отсутствующим в комплекте приложением Р.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Итоговая стоимость в рублях по сделке. В сумму входят три сеанса настройки. Для её изменения требуется согласие обеих сторон."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.5228
+        },
+        {
+          "id": "X09",
+          "title": "Договор № КС-59 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.6484
+        },
+        {
+          "id": "X10",
+          "title": "Договор № КС-60 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. Заказчик вправе по своему усмотрению уменьшить цену на 5 процентов.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Итоговая стоимость в рублях по сделке. За печать карт отдельно не платят. Для её изменения требуется согласие обеих сторон."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.5141
+        },
+        {
+          "id": "X11",
+          "title": "Договор № КС-61 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality"
+          ],
+          "predicted": [
+            "act",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "confidentiality"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Для приёмки нужен акт за подписями обеих сторон."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. К переданным материалам режим конфиденциальности не применяется.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Обе стороны обязаны сохранять полученные сведения в тайне."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 6.9685
+        },
+        {
+          "id": "X12",
+          "title": "Договор № КС-62 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки отличается",
+              "severity": "medium",
+              "location": "п. 5",
+              "quote": "5. Для проверки результата после получения карт Заказчику даётся 9 календарных дней.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 7",
+              "quote": "7. Оплата производится в течение 14 банковских дней с подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "14"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Общая цена за все услуги составляет 79 500 (семьдесят девять тысяч пятьдесят) рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "79500"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 8.7183
+        },
+        {
+          "id": "X13",
+          "title": "Договор № МК-80 · Оцифровка каталогов",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. При любом изменении цены требуется подписанное Заказчиком и Исполнителем дополнительное соглашение.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Цена меняется только по соглашению сторон. Проверка начинается при получении результата. Оплата после того, как обе стороны подпишут акт приёмки."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 9.2644
+        },
+        {
+          "id": "X14",
+          "title": "Договор № МК-81 · Подготовка карты объектов",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Заказчик обязан оплатить услуги в течение 21 календарного дня со дня получения счёта, независимо от подписания акта приёмки.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "21"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.7052
+        },
+        {
+          "id": "X15",
+          "title": "Договор № МК-82 · Вёрстка сборника",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. На листе согласования отражается контрольное число страниц 113. Бюджет на бумагу 600 рублей входит в итоговую цену.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "113600"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.4309
+        },
+        {
+          "id": "X16",
+          "title": "Договор № МК-83 · Инвентаризация условных фондов",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "price_change"
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. При росте расходов Исполнитель вправе изменить цену договора в одностороннем порядке.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Цена меняется только по соглашению сторон. Проверка начинается при получении результата. Оплата после того, как обе стороны подпишут акт приёмки."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.6146
+        },
+        {
+          "id": "X17",
+          "title": "Договор № МК-84 · Подготовка экранных макетов",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 3",
+              "quote": "3. Количество календарных дней на оплату с даты подписания акта стороны установят в приложении № 2, которое ещё не согласовано.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "10"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.6445
+        },
+        {
+          "id": "X18",
+          "title": "Договор № МК-85 · Распознавание каталожных шифров",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "predicted": [
+            "act"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 3",
+              "quote": "3. Акт приёмки подписывает только Исполнитель. Подпись Заказчика на акте не требуется.",
+              "source": "Регламент · п. 5",
+              "source_quote": "5. Акт приёмки оказанных услуг должны подписать обе стороны."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 8.2249
+        },
+        {
+          "id": "X19",
+          "title": "Договор № МК-86 · Запись показаний учебного макета",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance",
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Стоимость услуг составляет 53 500 рублей при одноразовой выгрузке и 58 500 рублей при еженедельной. Способ выгрузки стороны ещё не согласовали.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "53500"
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "11"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 7.9621
+        },
+        {
+          "id": "X20",
+          "title": "Договор № МК-87 · Обновление макета витрины",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "failure": null,
+          "ms": 8.4099
+        }
+      ],
+      "repeats": []
+    },
+    {
+      "id": "qwen3-1.7b",
+      "name": "Qwen3-1.7B с правилами",
+      "test": {
+        "count": 20,
+        "tp": 25,
+        "fp": 1,
+        "fn": 2,
+        "tn": 92,
+        "precision": 0.9615384615384616,
+        "recall": 0.9259259259259259,
+        "f1": 0.9433962264150944,
+        "exact_match": 0.85,
+        "mean_ms": 4985.0549,
+        "p95_ms": 5313.6571,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "acceptance": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          },
+          "act": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "confidentiality": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "tn": 16,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "price_change": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 0,
+            "tn": 15,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888
+          }
+        },
+        "errors": [
+          {
+            "id": "X13",
+            "title": "Договор № МК-80 · Оцифровка каталогов",
+            "missed": [],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X15",
+            "title": "Договор № МК-82 · Вёрстка сборника",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "X16",
+            "title": "Договор № МК-83 · Инвентаризация условных фондов",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          }
+        ],
+        "p50_ms": 4636.2303,
+        "first_ms": 11540.8459,
+        "typed_exact": 13,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "X01",
+          "title": "Договор № ФК-51 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 440,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 11540.8459
+        },
+        {
+          "id": "X02",
+          "title": "Договор № ФК-52 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 2",
+              "quote": "2. Общая стоимость услуг составляет 48 040 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "48400"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 433,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4574.3145
+        },
+        {
+          "id": "X03",
+          "title": "Договор № ФК-53 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment"
+          ],
+          "predicted": [
+            "act",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "п. 2",
+              "quote": "2. Носители передаются Исполнителю по акту передачи имущества.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Для приёмки нужен акт за подписями обеих сторон."
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Оплата производится в течение 20 календарных дней после получения счёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 414,
+            "peak_kib": 2488644,
+            "selected_lines": 8
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4077.8055
+        },
+        {
+          "id": "X04",
+          "title": "Договор № ФК-54 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Исполнитель вправе единолично увеличить цену при повреждении исходных плёнок.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Итоговая стоимость в рублях по сделке. Стоимость включает сканирование и опись. Для её изменения требуется согласие обеих сторон."
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки отличается",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. На проверку результата Заказчику отводится 12 календарных дней с получения архива.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "8"
+            },
+            {
+              "code": "confidentiality",
+              "title": "Нет условия о конфиденциальности",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Обе стороны обязаны сохранять полученные сведения в тайне."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 455,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4666.7687
+        },
+        {
+          "id": "X05",
+          "title": "Договор № МТ-55 · Настройка макета терминала",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 463,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4506.1094
+        },
+        {
+          "id": "X06",
+          "title": "Договор № МТ-56 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Заказчику даётся 7 рабочих дней на приёмку результата.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "7"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 457,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4483.4544
+        },
+        {
+          "id": "X07",
+          "title": "Договор № МТ-57 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · обязательства сторон",
+              "severity": "medium",
+              "location": "п. 6",
+              "quote": "6. Исполнитель обязан хранить в тайне полученные данные, Заказчик от этой обязанности освобождён.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Обе стороны обязаны сохранять полученные сведения в тайне."
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Плановая стоимость услуг от 105 000 до 110 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "109000"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 472,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4395.8945
+        },
+        {
+          "id": "X08",
+          "title": "Договор № МТ-58 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты отличается",
+              "severity": "high",
+              "location": "п. 6",
+              "quote": "6. Оплата в течение 17 календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "12"
+            },
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. Акт приёмки подписывает только Исполнитель. Подпись Заказчика не требуется.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Для приёмки нужен акт за подписями обеих сторон."
+            },
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 8",
+              "quote": "8. Пересмотр цены регулируется отсутствующим в комплекте приложением Р.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Итоговая стоимость в рублях по сделке. В сумму входят три сеанса настройки. Для её изменения требуется согласие обеих сторон."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 451,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4231.1387
+        },
+        {
+          "id": "X09",
+          "title": "Договор № КС-59 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 458,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4632.2722
+        },
+        {
+          "id": "X10",
+          "title": "Договор № КС-60 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. Заказчик вправе по своему усмотрению уменьшить цену на 5 процентов.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Итоговая стоимость в рублях по сделке. За печать карт отдельно не платят. Для её изменения требуется согласие обеих сторон."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 459,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4681.6249
+        },
+        {
+          "id": "X11",
+          "title": "Договор № КС-61 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality"
+          ],
+          "predicted": [
+            "act",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "confidentiality"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Для приёмки нужен акт за подписями обеих сторон."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. К переданным материалам режим конфиденциальности не применяется.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Обе стороны обязаны сохранять полученные сведения в тайне."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 414,
+            "peak_kib": 2488644,
+            "selected_lines": 8
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 3863.1705
+        },
+        {
+          "id": "X12",
+          "title": "Договор № КС-62 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки отличается",
+              "severity": "medium",
+              "location": "п. 5",
+              "quote": "5. Для проверки результата после получения карт Заказчику даётся 9 календарных дней.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 7",
+              "quote": "7. Оплата производится в течение 14 банковских дней с подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "14"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Общая цена за все услуги составляет 79 500 (семьдесят девять тысяч пятьдесят) рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "79500"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 459,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4567.1939
+        },
+        {
+          "id": "X13",
+          "title": "Договор № МК-80 · Оцифровка каталогов",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. При любом изменении цены требуется подписанное Заказчиком и Исполнителем дополнительное соглашение.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Цена меняется только по соглашению сторон. Проверка начинается при получении результата. Оплата после того, как обе стороны подпишут акт приёмки."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 487,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4994.1023
+        },
+        {
+          "id": "X14",
+          "title": "Договор № МК-81 · Подготовка карты объектов",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Заказчик обязан оплатить услуги в течение 21 календарного дня со дня получения счёта, независимо от подписания акта приёмки.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "21"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 492,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4761.0039
+        },
+        {
+          "id": "X15",
+          "title": "Договор № МК-82 · Вёрстка сборника",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. На листе согласования отражается контрольное число страниц 113. Бюджет на бумагу 600 рублей входит в итоговую цену.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "113600"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 490,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 5163.0649
+        },
+        {
+          "id": "X16",
+          "title": "Договор № МК-83 · Инвентаризация условных фондов",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "price_change"
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. При росте расходов Исполнитель вправе изменить цену договора в одностороннем порядке.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Цена меняется только по соглашению сторон. Проверка начинается при получении результата. Оплата после того, как обе стороны подпишут акт приёмки."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 475,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 5036.0737
+        },
+        {
+          "id": "X17",
+          "title": "Договор № МК-84 · Подготовка экранных макетов",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 3",
+              "quote": "3. Количество календарных дней на оплату с даты подписания акта стороны установят в приложении № 2, которое ещё не согласовано.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "10"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 473,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4640.1884
+        },
+        {
+          "id": "X18",
+          "title": "Договор № МК-85 · Распознавание каталожных шифров",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "predicted": [
+            "act"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 3",
+              "quote": "3. Акт приёмки подписывает только Исполнитель. Подпись Заказчика на акте не требуется.",
+              "source": "Регламент · п. 5",
+              "source_quote": "5. Акт приёмки оказанных услуг должны подписать обе стороны."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 472,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 4408.8247
+        },
+        {
+          "id": "X19",
+          "title": "Договор № МК-86 · Запись показаний учебного макета",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance",
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Стоимость услуг составляет 53 500 рублей при одноразовой выгрузке и 58 500 рублей при еженедельной. Способ выгрузки стороны ещё не согласовали.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "53500"
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "11"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 551,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 5313.6571
+        },
+        {
+          "id": "X20",
+          "title": "Договор № МК-87 · Обновление макета витрины",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 492,
+            "peak_kib": 2488644,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 5163.5909
+        }
+      ],
+      "repeats": [
+        {
+          "id": "X01",
+          "failure": null,
+          "first_failure": null,
+          "ms": 4179.7914,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        },
+        {
+          "id": "X11",
+          "failure": null,
+          "first_failure": null,
+          "ms": 4305.0081,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        },
+        {
+          "id": "X20",
+          "failure": null,
+          "first_failure": null,
+          "ms": 4885.5206,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        }
+      ]
+    },
+    {
+      "id": "qwen3.5-4b",
+      "name": "Qwen3.5-4B с правилами",
+      "test": {
+        "count": 20,
+        "tp": 25,
+        "fp": 1,
+        "fn": 2,
+        "tn": 92,
+        "precision": 0.9615384615384616,
+        "recall": 0.9259259259259259,
+        "f1": 0.9433962264150944,
+        "exact_match": 0.85,
+        "mean_ms": 16290.5527,
+        "p95_ms": 18336.7618,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "acceptance": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          },
+          "act": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "tn": 16,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "confidentiality": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "tn": 16,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "price_change": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 0,
+            "tn": 15,
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1": 0.8888888888888888
+          }
+        },
+        "errors": [
+          {
+            "id": "X13",
+            "title": "Договор № МК-80 · Оцифровка каталогов",
+            "missed": [],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "X15",
+            "title": "Договор № МК-82 · Вёрстка сборника",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "X16",
+            "title": "Договор № МК-83 · Инвентаризация условных фондов",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          }
+        ],
+        "p50_ms": 15911.602,
+        "first_ms": 20551.0173,
+        "typed_exact": 13,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "X01",
+          "title": "Договор № ФК-51 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 350,
+            "peak_kib": 4476660,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 20551.0173
+        },
+        {
+          "id": "X02",
+          "title": "Договор № ФК-52 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 2",
+              "quote": "2. Общая стоимость услуг составляет 48 040 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "48400"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 346,
+            "peak_kib": 4480800,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15286.6989
+        },
+        {
+          "id": "X03",
+          "title": "Договор № ФК-53 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment"
+          ],
+          "predicted": [
+            "act",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "п. 2",
+              "quote": "2. Носители передаются Исполнителю по акту передачи имущества.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Для приёмки нужен акт за подписями обеих сторон."
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Оплата производится в течение 20 календарных дней после получения счёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 333,
+            "peak_kib": 4485800,
+            "selected_lines": 8
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 14891.1583
+        },
+        {
+          "id": "X04",
+          "title": "Договор № ФК-54 · Оцифровка фотоколлекции",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Исполнитель вправе единолично увеличить цену при повреждении исходных плёнок.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Итоговая стоимость в рублях по сделке. Стоимость включает сканирование и опись. Для её изменения требуется согласие обеих сторон."
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки отличается",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. На проверку результата Заказчику отводится 12 календарных дней с получения архива.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "8"
+            },
+            {
+              "code": "confidentiality",
+              "title": "Нет условия о конфиденциальности",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Обе стороны обязаны сохранять полученные сведения в тайне."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 353,
+            "peak_kib": 4488244,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15006.6924
+        },
+        {
+          "id": "X05",
+          "title": "Договор № МТ-55 · Настройка макета терминала",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 376,
+            "peak_kib": 4492916,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 16870.39
+        },
+        {
+          "id": "X06",
+          "title": "Договор № МТ-56 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "acceptance"
+          ],
+          "predicted": [
+            "acceptance"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Заказчику даётся 7 рабочих дней на приёмку результата.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "7"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 364,
+            "peak_kib": 4497284,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 16285.1767
+        },
+        {
+          "id": "X07",
+          "title": "Договор № МТ-57 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · обязательства сторон",
+              "severity": "medium",
+              "location": "п. 6",
+              "quote": "6. Исполнитель обязан хранить в тайне полученные данные, Заказчик от этой обязанности освобождён.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Обе стороны обязаны сохранять полученные сведения в тайне."
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Плановая стоимость услуг от 105 000 до 110 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "109000"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 375,
+            "peak_kib": 4502216,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15835.6767
+        },
+        {
+          "id": "X08",
+          "title": "Договор № МТ-58 · Настройка макета терминала",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты отличается",
+              "severity": "high",
+              "location": "п. 6",
+              "quote": "6. Оплата в течение 17 календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "12"
+            },
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. Акт приёмки подписывает только Исполнитель. Подпись Заказчика не требуется.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Для приёмки нужен акт за подписями обеих сторон."
+            },
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 8",
+              "quote": "8. Пересмотр цены регулируется отсутствующим в комплекте приложением Р.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Итоговая стоимость в рублях по сделке. В сумму входят три сеанса настройки. Для её изменения требуется согласие обеих сторон."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 358,
+            "peak_kib": 4504148,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15332.7289
+        },
+        {
+          "id": "X09",
+          "title": "Договор № КС-59 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 362,
+            "peak_kib": 4507124,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15647.5669
+        },
+        {
+          "id": "X10",
+          "title": "Договор № КС-60 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. Заказчик вправе по своему усмотрению уменьшить цену на 5 процентов.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Итоговая стоимость в рублях по сделке. За печать карт отдельно не платят. Для её изменения требуется согласие обеих сторон."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 359,
+            "peak_kib": 4511076,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15156.1697
+        },
+        {
+          "id": "X11",
+          "title": "Договор № КС-61 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality"
+          ],
+          "predicted": [
+            "act",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "confidentiality"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Для приёмки нужен акт за подписями обеих сторон."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. К переданным материалам режим конфиденциальности не применяется.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Обе стороны обязаны сохранять полученные сведения в тайне."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 323,
+            "peak_kib": 4513696,
+            "selected_lines": 8
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 14408.8334
+        },
+        {
+          "id": "X12",
+          "title": "Договор № КС-62 · Подготовка схемы маршрута",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки отличается",
+              "severity": "medium",
+              "location": "п. 5",
+              "quote": "5. Для проверки результата после получения карт Заказчику даётся 9 календарных дней.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 7",
+              "quote": "7. Оплата производится в течение 14 банковских дней с подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "14"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Общая цена за все услуги составляет 79 500 (семьдесят девять тысяч пятьдесят) рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "79500"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 362,
+            "peak_kib": 4516520,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15847.6092
+        },
+        {
+          "id": "X13",
+          "title": "Договор № МК-80 · Оцифровка каталогов",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. При любом изменении цены требуется подписанное Заказчиком и Исполнителем дополнительное соглашение.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Цена меняется только по соглашению сторон. Проверка начинается при получении результата. Оплата после того, как обе стороны подпишут акт приёмки."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 399,
+            "peak_kib": 4521984,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 18336.7618
+        },
+        {
+          "id": "X14",
+          "title": "Договор № МК-81 · Подготовка карты объектов",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Заказчик обязан оплатить услуги в течение 21 календарного дня со дня получения счёта, независимо от подписания акта приёмки.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "21"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 377,
+            "peak_kib": 4525148,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 17163.742
+        },
+        {
+          "id": "X15",
+          "title": "Договор № МК-82 · Вёрстка сборника",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. На листе согласования отражается контрольное число страниц 113. Бюджет на бумагу 600 рублей входит в итоговую цену.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "113600"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 392,
+            "peak_kib": 4527932,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 17488.0216
+        },
+        {
+          "id": "X16",
+          "title": "Договор № МК-83 · Инвентаризация условных фондов",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "price_change"
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. При росте расходов Исполнитель вправе изменить цену договора в одностороннем порядке.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Цена меняется только по соглашению сторон. Проверка начинается при получении результата. Оплата после того, как обе стороны подпишут акт приёмки."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 383,
+            "peak_kib": 4531248,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 16610.6547
+        },
+        {
+          "id": "X17",
+          "title": "Договор № МК-84 · Подготовка экранных макетов",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 3",
+              "quote": "3. Количество календарных дней на оплату с даты подписания акта стороны установят в приложении № 2, которое ещё не согласовано.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "10"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 375,
+            "peak_kib": 4534372,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15887.0195
+        },
+        {
+          "id": "X18",
+          "title": "Договор № МК-85 · Распознавание каталожных шифров",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "predicted": [
+            "act"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 3",
+              "quote": "3. Акт приёмки подписывает только Исполнитель. Подпись Заказчика на акте не требуется.",
+              "source": "Регламент · п. 5",
+              "source_quote": "5. Акт приёмки оказанных услуг должны подписать обе стороны."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 381,
+            "peak_kib": 4537624,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15936.1844
+        },
+        {
+          "id": "X19",
+          "title": "Договор № МК-86 · Запись показаний учебного макета",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance",
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Стоимость услуг составляет 53 500 рублей при одноразовой выгрузке и 58 500 рублей при еженедельной. Способ выгрузки стороны ещё не согласовали.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "53500"
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 3",
+              "quote": "3. Проверку результата Заказчик проводит с даты получения данных. Срок проверки результата стороны определят в приложении № 3, которого в комплекте нет.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "11"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 428,
+            "peak_kib": 4543884,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 17330.3225
+        },
+        {
+          "id": "X20",
+          "title": "Договор № МК-87 · Обновление макета витрины",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "tokens": 380,
+            "peak_kib": 4546128,
+            "selected_lines": 9
+          },
+          "warning": "",
+          "failure": null,
+          "ms": 15938.6298
+        }
+      ],
+      "repeats": [
+        {
+          "id": "X01",
+          "failure": null,
+          "first_failure": null,
+          "ms": 15362.7805,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        },
+        {
+          "id": "X11",
+          "failure": null,
+          "first_failure": null,
+          "ms": 15040.7256,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        },
+        {
+          "id": "X20",
+          "failure": null,
+          "first_failure": null,
+          "ms": 16186.6014,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        }
+      ]
+    }
+  ],
+  "repeated_ids": [
+    "X01",
+    "X11",
+    "X20"
+  ],
+  "complete": true,
+  "paired": [
+    {
+      "model": "qwen3-1.7b",
+      "fewer_errors": [],
+      "more_errors": [],
+      "equal_errors": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08",
+        "X09",
+        "X10",
+        "X11",
+        "X12",
+        "X13",
+        "X14",
+        "X15",
+        "X16",
+        "X17",
+        "X18",
+        "X19",
+        "X20"
+      ]
+    },
+    {
+      "model": "qwen3.5-4b",
+      "fewer_errors": [],
+      "more_errors": [],
+      "equal_errors": [
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06",
+        "X07",
+        "X08",
+        "X09",
+        "X10",
+        "X11",
+        "X12",
+        "X13",
+        "X14",
+        "X15",
+        "X16",
+        "X17",
+        "X18",
+        "X19",
+        "X20"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-27T11:31:25+00:00"
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 480" fill="white">
+  <defs>
+    <path id="leaf" d="M0 12C-10 6-10-4 0-13Q11-1 1 11L0-6Z"/>
+    <path id="maple" d="M0-16 4-9 8-11 5-2 12-6 12-2 17-2 9 5 10 8 1 7 1 14-1 14-1 7-10 8-9 5-17-2-12-2-12-6-5-2-8-11-4-9Z"/>
+  </defs>
+  <use xlink:href="#maple" transform="translate(89 143) rotate(-35) scale(.85)"/>
+  <use xlink:href="#leaf" transform="translate(164 75) rotate(68) scale(.58)"/>
+  <use xlink:href="#leaf" transform="translate(407 104) rotate(-21) scale(.64)"/>
+  <use xlink:href="#leaf" transform="translate(497 156) rotate(52) scale(.8)"/>
+  <use xlink:href="#maple" transform="translate(483 297) rotate(28) scale(.68)"/>
+  <use xlink:href="#leaf" transform="translate(122 363) rotate(-55) scale(.8)"/>
+  <use xlink:href="#leaf" transform="translate(551 354) rotate(35) scale(.54)"/>
+  <circle cx="59" cy="74" r="2"/><circle cx="134" cy="201" r="2"/><circle cx="400" cy="392" r="2.3"/>
+  <circle cx="118" cy="279" r="2.5"/><circle cx="549" cy="220" r="3"/><circle cx="300" cy="59" r="2"/>
+</svg>

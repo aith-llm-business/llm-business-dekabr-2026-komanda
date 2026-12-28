@@ -1,0 +1,2383 @@
+{
+  "dataset_sha256": "683d455f8062d9601ea08614ab593792d4801d27adfc3f69f2992b8b5dd989c0",
+  "engine_sha256": "c74920eba82f474ab5a127604f56a33ba1d21a9a0ac898175a454754aff24a74",
+  "total": 20,
+  "splits": {
+    "dev": 0,
+    "test": 20
+  },
+  "methods": [
+    {
+      "id": "baseline",
+      "name": "Ключевые слова",
+      "test": {
+        "count": 20,
+        "tp": 28,
+        "fp": 38,
+        "fn": 8,
+        "tn": 46,
+        "precision": 0.42424242424242425,
+        "recall": 0.7777777777777778,
+        "f1": 0.5490196078431373,
+        "exact_match": 0.0,
+        "mean_ms": 0.0932,
+        "p95_ms": 0.1584,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 5,
+            "fp": 9,
+            "fn": 1,
+            "tn": 5,
+            "precision": 0.35714285714285715,
+            "recall": 0.8333333333333334,
+            "f1": 0.5
+          },
+          "amount": {
+            "tp": 6,
+            "fp": 5,
+            "fn": 0,
+            "tn": 9,
+            "precision": 0.5454545454545454,
+            "recall": 1.0,
+            "f1": 0.7058823529411765
+          },
+          "acceptance": {
+            "tp": 6,
+            "fp": 10,
+            "fn": 0,
+            "tn": 4,
+            "precision": 0.375,
+            "recall": 1.0,
+            "f1": 0.5454545454545454
+          },
+          "act": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 6,
+            "tn": 14,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "confidentiality": {
+            "tp": 5,
+            "fp": 4,
+            "fn": 1,
+            "tn": 10,
+            "precision": 0.5555555555555556,
+            "recall": 0.8333333333333334,
+            "f1": 0.6666666666666666
+          },
+          "price_change": {
+            "tp": 6,
+            "fp": 10,
+            "fn": 0,
+            "tn": 4,
+            "precision": 0.375,
+            "recall": 1.0,
+            "f1": 0.5454545454545454
+          }
+        },
+        "errors": [
+          {
+            "id": "W01",
+            "title": "Договор оказания услуг № 19-Л о подготовке звукового путеводителя",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W02",
+            "title": "Договор оказания услуг № 36-И об измерении освещённости павильонов",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W03",
+            "title": "Договор оказания услуг № КМ-14 о каталогизации театральных афиш",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "acceptance",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W04",
+            "title": "Договор оказания услуг № С-57 о составлении световой партитуры",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "acceptance",
+              "confidentiality"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W05",
+            "title": "Договор оказания услуг № ПР-41 о цветокоррекции видеолекций",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W06",
+            "title": "Договор оказания услуг № И-208 об обследовании акустики репетиционных залов",
+            "missed": [],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W07",
+            "title": "Договор оказания услуг № М-86 о систематизации механических игрушек",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "confidentiality"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W08",
+            "title": "Договор оказания услуг № 73-К о координации кукольного спектакля",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W09",
+            "title": "Договор оказания услуг № А-51 о подготовке субтитров для кинолетописи",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W10",
+            "title": "Договор оказания услуг № ФД-32 о проверке вентиляции в оранжерее",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W11",
+            "title": "Договор оказания услуг № К-124 о составлении каталога шрифтовых касс",
+            "missed": [],
+            "extra": [
+              "amount",
+              "confidentiality",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W12",
+            "title": "Договор оказания услуг № Б-61 о разработке эскизов бутафории",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W13",
+            "title": "Договор оказания услуг № 79-Р об очистке фонограмм радиопередач",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W14",
+            "title": "Договор оказания услуг № Т-214 о тепловизионной съёмке декораций",
+            "missed": [
+              "payment"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "W15",
+            "title": "Договор оказания услуг № КР-58 о подготовке каталога мозаичных панно",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W16",
+            "title": "Договор оказания услуг № СН-405 о подготовке звуковых эффектов спектакля",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "amount",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W17",
+            "title": "Договор оказания услуг № МХ-26 о монтаже цикла интервью",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W18",
+            "title": "Договор оказания услуг № Г-17 о замерах влажности бумажных рулонов",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W19",
+            "title": "Договор оказания услуг № ТК-205 о составлении каталога тканевых проб",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "amount",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W20",
+            "title": "Договор оказания услуг № ПК-381 о постановке пластических этюдов",
+            "missed": [],
+            "extra": [
+              "confidentiality",
+              "price_change"
+            ],
+            "failure": null
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "W01",
+          "title": "Договор оказания услуг № 19-Л о подготовке звукового путеводителя",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.3271
+        },
+        {
+          "id": "W02",
+          "title": "Договор оказания услуг № 36-И об измерении освещённости павильонов",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0792
+        },
+        {
+          "id": "W03",
+          "title": "Договор оказания услуг № КМ-14 о каталогизации театральных афиш",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.117
+        },
+        {
+          "id": "W04",
+          "title": "Договор оказания услуг № С-57 о составлении световой партитуры",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 0.1183
+        },
+        {
+          "id": "W05",
+          "title": "Договор оказания услуг № ПР-41 о цветокоррекции видеолекций",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "ms": 0.1063
+        },
+        {
+          "id": "W06",
+          "title": "Договор оказания услуг № И-208 об обследовании акустики репетиционных залов",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "price_change"
+          ],
+          "ms": 0.1584
+        },
+        {
+          "id": "W07",
+          "title": "Договор оказания услуг № М-86 о систематизации механических игрушек",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "confidentiality"
+          ],
+          "ms": 0.1529
+        },
+        {
+          "id": "W08",
+          "title": "Договор оказания услуг № 73-К о координации кукольного спектакля",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality",
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0256
+        },
+        {
+          "id": "W09",
+          "title": "Договор оказания услуг № А-51 о подготовке субтитров для кинолетописи",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act",
+            "payment"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0799
+        },
+        {
+          "id": "W10",
+          "title": "Договор оказания услуг № ФД-32 о проверке вентиляции в оранжерее",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 0.0331
+        },
+        {
+          "id": "W11",
+          "title": "Договор оказания услуг № К-124 о составлении каталога шрифтовых касс",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 0.0299
+        },
+        {
+          "id": "W12",
+          "title": "Договор оказания услуг № Б-61 о разработке эскизов бутафории",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0296
+        },
+        {
+          "id": "W13",
+          "title": "Договор оказания услуг № 79-Р об очистке фонограмм радиопередач",
+          "split": "test",
+          "expected": [
+            "confidentiality"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0832
+        },
+        {
+          "id": "W14",
+          "title": "Договор оказания услуг № Т-214 о тепловизионной съёмке декораций",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "ms": 0.1147
+        },
+        {
+          "id": "W15",
+          "title": "Договор оказания услуг № КР-58 о подготовке каталога мозаичных панно",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act",
+            "confidentiality"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0959
+        },
+        {
+          "id": "W16",
+          "title": "Договор оказания услуг № СН-405 о подготовке звуковых эффектов спектакля",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0361
+        },
+        {
+          "id": "W17",
+          "title": "Договор оказания услуг № МХ-26 о монтаже цикла интервью",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "ms": 0.0304
+        },
+        {
+          "id": "W18",
+          "title": "Договор оказания услуг № Г-17 о замерах влажности бумажных рулонов",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0836
+        },
+        {
+          "id": "W19",
+          "title": "Договор оказания услуг № ТК-205 о составлении каталога тканевых проб",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "ms": 0.0862
+        },
+        {
+          "id": "W20",
+          "title": "Договор оказания услуг № ПК-381 о постановке пластических этюдов",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "predicted": [
+            "confidentiality",
+            "price_change"
+          ],
+          "ms": 0.077
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "name": "Правила",
+      "test": {
+        "count": 20,
+        "tp": 36,
+        "fp": 2,
+        "fn": 0,
+        "tn": 82,
+        "precision": 0.9473684210526315,
+        "recall": 1.0,
+        "f1": 0.972972972972973,
+        "exact_match": 0.9,
+        "mean_ms": 4.6273,
+        "p95_ms": 4.2915,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 6,
+            "fp": 2,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571
+          },
+          "acceptance": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "act": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "confidentiality": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "price_change": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "W06",
+            "title": "Договор оказания услуг № И-208 об обследовании акустики репетиционных залов",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W19",
+            "title": "Договор оказания услуг № ТК-205 о составлении каталога тканевых проб",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "W01",
+          "title": "Договор оказания услуг № 19-Л о подготовке звукового путеводителя",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 19.6155
+        },
+        {
+          "id": "W02",
+          "title": "Договор оказания услуг № 36-И об измерении освещённости павильонов",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 4",
+              "quote": "4. За все услуги с учётом выезда Заказчик уплачивает 96 070 руб.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "96700"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 5",
+              "quote": "5. Согласия Заказчика на изменение цены не требуется, если Исполнитель повысит её в пределах пяти процентов.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Общая стоимость с выездами указывается в рублях по карточке сделки. Запретить пересмотр цены одной стороной."
+            },
+            {
+              "code": "acceptance",
+              "location": "п. 2",
+              "quote": "2. Журнал передают в двух экземплярах. Заказчик проверяет полученный результат в течение 6 рабочих дней.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "ms": 3.8895
+        },
+        {
+          "id": "W03",
+          "title": "Договор оказания услуг № КМ-14 о каталогизации театральных афиш",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 7",
+              "quote": "7. Для оплаты услуг Заказчику предоставляется 25 календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "15"
+            },
+            {
+              "code": "act",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Результат принимают по акту, который обязаны подписать обе стороны."
+            },
+            {
+              "code": "confidentiality",
+              "location": "п. 2",
+              "quote": "2. Только Заказчик связан обязательством о неразглашении. Исполнителю разрешено без согласования размещать полученные материалы в открытом доступе.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Стороны обязуются не разглашать переданную друг другу информацию о коллекции."
+            },
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "217800"
+            }
+          ],
+          "predicted": [
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 4.0599
+        },
+        {
+          "id": "W04",
+          "title": "Договор оказания услуг № С-57 о составлении световой партитуры",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment"
+          ],
+          "failure": null,
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 5",
+              "quote": "5. Приёмку оформляют исключительно записью в журнале режиссёра. Акт оказанных услуг не составляется.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Закрепить обязанность обеих сторон подписать акт приёмки."
+            },
+            {
+              "code": "payment",
+              "location": "п. 6",
+              "quote": "6. Заказчик оплачивает услуги в течение 21 календарного дня после записи в журнале режиссёра.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "21"
+            }
+          ],
+          "predicted": [
+            "act",
+            "payment"
+          ],
+          "ms": 3.5667
+        },
+        {
+          "id": "W05",
+          "title": "Договор оказания услуг № ПР-41 о цветокоррекции видеолекций",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "location": "п. 3",
+              "quote": "3. Вопросы пересмотра цены рассматриваются в порядке, установленном приложением А.",
+              "source": "Регламент · п. 2",
+              "source_quote": "2. Согласуйте изменение стоимости только по взаимному согласию. Не допускайте исключений для срочных правок."
+            }
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "ms": 4.2915
+        },
+        {
+          "id": "W06",
+          "title": "Договор оказания услуг № И-208 об обследовании акустики репетиционных залов",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Общая стоимость услуг, включая выезды, составляет 305 400 (триста пять тысяч четыреста) рублей. В неё включены транспортные затраты в сумме 15 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "305400"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 4.0712
+        },
+        {
+          "id": "W07",
+          "title": "Договор оказания услуг № М-86 о систематизации механических игрушек",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 4",
+              "quote": "4. Заказчик проверяет каталог в течение 5 календарных дней со дня получения.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "9"
+            },
+            {
+              "code": "act",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Результат принимают по акту, который обязаны подписать обе стороны."
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "act"
+          ],
+          "ms": 3.9013
+        },
+        {
+          "id": "W08",
+          "title": "Договор оказания услуг № 73-К о координации кукольного спектакля",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality",
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Цена услуг за весь спектакль равна 207 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "270000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 3",
+              "quote": "3. Заказчик вправе по собственному усмотрению снизить цену, направив Исполнителю извещение за два дня. Получать согласие Исполнителя не нужно.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Установить общую цену в рублях по карточке сделки. Любой пересмотр цены требует соглашения сторон."
+            },
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 6",
+              "source_quote": "6. Заказчик и Исполнитель сохраняют в тайне сведения, полученные друг от друга в ходе проекта."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality",
+            "price_change"
+          ],
+          "ms": 3.7802
+        },
+        {
+          "id": "W09",
+          "title": "Договор оказания услуг № А-51 о подготовке субтитров для кинолетописи",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act",
+            "payment"
+          ],
+          "failure": null,
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 4",
+              "quote": "4. После получения файлов Заказчик проверяет субтитры в течение 8 календарных дней.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            },
+            {
+              "code": "act",
+              "location": "п. 5",
+              "quote": "5. Письмо с подтверждением заменяет акт приёмки. Подписание акта сторонами не требуется.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Заказчик проверяет результат с даты получения файлов в пределах числа календарных дней, указанного в карточке. Стороны оформляют приёмку подписанным ими актом."
+            },
+            {
+              "code": "payment",
+              "location": "п. 6",
+              "quote": "6. Заказчик оплачивает услуги в течение 8 календарных дней после получения письма с подтверждением.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "8"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "act",
+            "payment"
+          ],
+          "ms": 3.7795
+        },
+        {
+          "id": "W10",
+          "title": "Договор оказания услуг № ФД-32 о проверке вентиляции в оранжерее",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Заказчик и Исполнитель обязуются не раскрывать переданные сведения об объекте и измерениях."
+            },
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Цена всего обследования с выездом составляет от 140 000 до 160 000 рублей. Уточнённую цифру стороны запишут при выборе режима вентиляции.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "155000"
+            }
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality"
+          ],
+          "ms": 3.7569
+        },
+        {
+          "id": "W11",
+          "title": "Договор оказания услуг № К-124 о составлении каталога шрифтовых касс",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 3.8211
+        },
+        {
+          "id": "W12",
+          "title": "Договор оказания услуг № Б-61 о разработке эскизов бутафории",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [
+            "acceptance",
+            "confidentiality"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 5",
+              "quote": "5. Оплата услуг производится в течение 10 календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "14"
+            },
+            {
+              "code": "price_change",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Установить общую цену в рублях по карточке сделки. Любой пересмотр цены требует соглашения сторон."
+            },
+            {
+              "code": "acceptance",
+              "location": "п. 3",
+              "quote": "3. Заказчик проверяет альбом в течение 7 дней с момента получения.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "7"
+            },
+            {
+              "code": "confidentiality",
+              "location": "п. 6",
+              "quote": "6. Режим конфиденциальности эскизов и других материалов определён в приложении № 1.",
+              "source": "Шаблон · п. 6",
+              "source_quote": "6. Заказчик и Исполнитель сохраняют в тайне сведения, полученные друг от друга в ходе проекта."
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "ms": 3.5426
+        },
+        {
+          "id": "W13",
+          "title": "Договор оказания услуг № 79-Р об очистке фонограмм радиопередач",
+          "split": "test",
+          "expected": [
+            "confidentiality"
+          ],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "location": "п. 6",
+              "quote": "6. Исполнитель обязан хранить в тайне сведения, полученные от Заказчика. Заказчик освобождён от встречной обязанности о неразглашении.",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Обе стороны обязаны сохранять конфиденциальность полученных материалов."
+            }
+          ],
+          "predicted": [
+            "confidentiality"
+          ],
+          "ms": 3.832
+        },
+        {
+          "id": "W14",
+          "title": "Договор оказания услуг № Т-214 о тепловизионной съёмке декораций",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 4",
+              "quote": "4. Стоимость всего обследования с выездом составляет 490 000 руб.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "409000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 5",
+              "quote": "5. При необходимости вечернего выезда Исполнитель самостоятельно увеличивает цену без согласия Заказчика, направляя уведомление.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Общая стоимость с выездами указывается в рублях по карточке сделки. Запретить пересмотр цены одной стороной."
+            },
+            {
+              "code": "acceptance",
+              "location": "п. 2",
+              "quote": "2. Заказчик проверяет переданные материалы в течение 2 календарных дней с момента получения.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "8"
+            },
+            {
+              "code": "payment",
+              "location": "п. 6",
+              "quote": "6. Оплата производится в течение 18 банковских дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "18"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "ms": 3.7785
+        },
+        {
+          "id": "W15",
+          "title": "Договор оказания услуг № КР-58 о подготовке каталога мозаичных панно",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act",
+            "confidentiality"
+          ],
+          "failure": null,
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 5",
+              "quote": "5. Акт приёмки оформляется за подписью одного Исполнителя. Подпись Заказчика не требуется.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Результат принимают по акту, который обязаны подписать обе стороны."
+            },
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Стороны обязуются не разглашать переданную друг другу информацию о коллекции."
+            },
+            {
+              "code": "acceptance",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "act",
+            "confidentiality"
+          ],
+          "ms": 3.7185
+        },
+        {
+          "id": "W16",
+          "title": "Договор оказания услуг № СН-405 о подготовке звуковых эффектов спектакля",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 3.9572
+        },
+        {
+          "id": "W17",
+          "title": "Договор оказания услуг № МХ-26 о монтаже цикла интервью",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Стороны согласовали общую цену услуг в размере 218 000 (двести восемьдесят одна тысяча) рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "218000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 3.7969
+        },
+        {
+          "id": "W18",
+          "title": "Договор оказания услуг № Г-17 о замерах влажности бумажных рулонов",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "clarifications": [
+            "act",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 5",
+              "quote": "5. Срок оплаты услуг составляет 17 календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "7"
+            },
+            {
+              "code": "act",
+              "location": "п. 4",
+              "quote": "4. Вопрос об обязательности оформления акта приёмки стороны решат после проверки.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. В разделе о приёмке указать срок проверки из карточки в календарных днях с получения результата. Приёмку подтверждать обязательным двусторонним актом."
+            },
+            {
+              "code": "price_change",
+              "location": "п. 2",
+              "quote": "2. Общая стоимость услуг с выездом составляет 72 200 рублей. Условия её пересмотра будут утверждены при оформлении заявки на выезд.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Общая стоимость с выездами указывается в рублях по карточке сделки. Запретить пересмотр цены одной стороной."
+            }
+          ],
+          "predicted": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "ms": 3.8207
+        },
+        {
+          "id": "W19",
+          "title": "Договор оказания услуг № ТК-205 о составлении каталога тканевых проб",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Перечень включает 95 карточек. Стоимость описания одного образца равна 800 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "76000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 3.8434
+        },
+        {
+          "id": "W20",
+          "title": "Договор оказания услуг № ПК-381 о постановке пластических этюдов",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 3.723
+        }
+      ]
+    },
+    {
+      "id": "hybrid",
+      "name": "LLM и правила",
+      "test": {
+        "count": 20,
+        "tp": 36,
+        "fp": 2,
+        "fn": 0,
+        "tn": 82,
+        "precision": 0.9473684210526315,
+        "recall": 1.0,
+        "f1": 0.972972972972973,
+        "exact_match": 0.9,
+        "mean_ms": 4745.7362,
+        "p95_ms": 5097.4622,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 6,
+            "fp": 2,
+            "fn": 0,
+            "tn": 12,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571
+          },
+          "acceptance": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "act": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "confidentiality": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "price_change": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "tn": 14,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "errors": [
+          {
+            "id": "W06",
+            "title": "Договор оказания услуг № И-208 об обследовании акустики репетиционных залов",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "W19",
+            "title": "Договор оказания услуг № ТК-205 о составлении каталога тканевых проб",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "W01",
+          "title": "Договор оказания услуг № 19-Л о подготовке звукового путеводителя",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 8646.1966,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 529,
+            "peak_kib": 2513108,
+            "selected_lines": 10
+          }
+        },
+        {
+          "id": "W02",
+          "title": "Договор оказания услуг № 36-И об измерении освещённости павильонов",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 4",
+              "quote": "4. За все услуги с учётом выезда Заказчик уплачивает 96 070 руб.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "96700"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 5",
+              "quote": "5. Согласия Заказчика на изменение цены не требуется, если Исполнитель повысит её в пределах пяти процентов.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Общая стоимость с выездами указывается в рублях по карточке сделки. Запретить пересмотр цены одной стороной."
+            },
+            {
+              "code": "acceptance",
+              "location": "п. 2",
+              "quote": "2. Журнал передают в двух экземплярах. Заказчик проверяет полученный результат в течение 6 рабочих дней.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "ms": 4569.7892,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 505,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        },
+        {
+          "id": "W03",
+          "title": "Договор оказания услуг № КМ-14 о каталогизации театральных афиш",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act"
+          ],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 7",
+              "quote": "7. Для оплаты услуг Заказчику предоставляется 25 календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "15"
+            },
+            {
+              "code": "act",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Результат принимают по акту, который обязаны подписать обе стороны."
+            },
+            {
+              "code": "confidentiality",
+              "location": "п. 2",
+              "quote": "2. Только Заказчик связан обязательством о неразглашении. Исполнителю разрешено без согласования размещать полученные материалы в открытом доступе.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Стороны обязуются не разглашать переданную друг другу информацию о коллекции."
+            },
+            {
+              "code": "amount",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "217800"
+            }
+          ],
+          "predicted": [
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "ms": 4465.6819,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 487,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        },
+        {
+          "id": "W04",
+          "title": "Договор оказания услуг № С-57 о составлении световой партитуры",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 5",
+              "quote": "5. Приёмку оформляют исключительно записью в журнале режиссёра. Акт оказанных услуг не составляется.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Закрепить обязанность обеих сторон подписать акт приёмки."
+            },
+            {
+              "code": "payment",
+              "location": "п. 6",
+              "quote": "6. Заказчик оплачивает услуги в течение 21 календарного дня после записи в журнале режиссёра.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "21"
+            }
+          ],
+          "predicted": [
+            "act",
+            "payment"
+          ],
+          "ms": 4284.9913,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 477,
+            "peak_kib": 2513108,
+            "selected_lines": 8
+          }
+        },
+        {
+          "id": "W05",
+          "title": "Договор оказания услуг № ПР-41 о цветокоррекции видеолекций",
+          "split": "test",
+          "expected": [
+            "price_change"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "location": "п. 3",
+              "quote": "3. Вопросы пересмотра цены рассматриваются в порядке, установленном приложением А.",
+              "source": "Регламент · п. 2",
+              "source_quote": "2. Согласуйте изменение стоимости только по взаимному согласию. Не допускайте исключений для срочных правок."
+            }
+          ],
+          "predicted": [
+            "price_change"
+          ],
+          "ms": 4437.9409,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 499,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        },
+        {
+          "id": "W06",
+          "title": "Договор оказания услуг № И-208 об обследовании акустики репетиционных залов",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Общая стоимость услуг, включая выезды, составляет 305 400 (триста пять тысяч четыреста) рублей. В неё включены транспортные затраты в сумме 15 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "305400"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 5097.4622,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 570,
+            "peak_kib": 2513108,
+            "selected_lines": 10
+          }
+        },
+        {
+          "id": "W07",
+          "title": "Договор оказания услуг № М-86 о систематизации механических игрушек",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 4",
+              "quote": "4. Заказчик проверяет каталог в течение 5 календарных дней со дня получения.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "9"
+            },
+            {
+              "code": "act",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Результат принимают по акту, который обязаны подписать обе стороны."
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "act"
+          ],
+          "ms": 4441.7705,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 463,
+            "peak_kib": 2513108,
+            "selected_lines": 8
+          }
+        },
+        {
+          "id": "W08",
+          "title": "Договор оказания услуг № 73-К о координации кукольного спектакля",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality",
+            "price_change"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Цена услуг за весь спектакль равна 207 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "270000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 3",
+              "quote": "3. Заказчик вправе по собственному усмотрению снизить цену, направив Исполнителю извещение за два дня. Получать согласие Исполнителя не нужно.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Установить общую цену в рублях по карточке сделки. Любой пересмотр цены требует соглашения сторон."
+            },
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 6",
+              "source_quote": "6. Заказчик и Исполнитель сохраняют в тайне сведения, полученные друг от друга в ходе проекта."
+            }
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality",
+            "price_change"
+          ],
+          "ms": 4607.8152,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 521,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        },
+        {
+          "id": "W09",
+          "title": "Договор оказания услуг № А-51 о подготовке субтитров для кинолетописи",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act",
+            "payment"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "acceptance",
+              "location": "п. 4",
+              "quote": "4. После получения файлов Заказчик проверяет субтитры в течение 8 календарных дней.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            },
+            {
+              "code": "act",
+              "location": "п. 5",
+              "quote": "5. Письмо с подтверждением заменяет акт приёмки. Подписание акта сторонами не требуется.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Заказчик проверяет результат с даты получения файлов в пределах числа календарных дней, указанного в карточке. Стороны оформляют приёмку подписанным ими актом."
+            },
+            {
+              "code": "payment",
+              "location": "п. 6",
+              "quote": "6. Заказчик оплачивает услуги в течение 8 календарных дней после получения письма с подтверждением.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "8"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "act",
+            "payment"
+          ],
+          "ms": 4316.7136,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 484,
+            "peak_kib": 2513108,
+            "selected_lines": 8
+          }
+        },
+        {
+          "id": "W10",
+          "title": "Договор оказания услуг № ФД-32 о проверке вентиляции в оранжерее",
+          "split": "test",
+          "expected": [
+            "amount",
+            "confidentiality"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Заказчик и Исполнитель обязуются не раскрывать переданные сведения об объекте и измерениях."
+            },
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Цена всего обследования с выездом составляет от 140 000 до 160 000 рублей. Уточнённую цифру стороны запишут при выборе режима вентиляции.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "155000"
+            }
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality"
+          ],
+          "ms": 4661.4504,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 507,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        },
+        {
+          "id": "W11",
+          "title": "Договор оказания услуг № К-124 о составлении каталога шрифтовых касс",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "payment"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 4607.785,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 504,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        },
+        {
+          "id": "W12",
+          "title": "Договор оказания услуг № Б-61 о разработке эскизов бутафории",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "clarifications": [
+            "acceptance",
+            "confidentiality"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 5",
+              "quote": "5. Оплата услуг производится в течение 10 календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "14"
+            },
+            {
+              "code": "price_change",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Установить общую цену в рублях по карточке сделки. Любой пересмотр цены требует соглашения сторон."
+            },
+            {
+              "code": "acceptance",
+              "location": "п. 3",
+              "quote": "3. Заказчик проверяет альбом в течение 7 дней с момента получения.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "7"
+            },
+            {
+              "code": "confidentiality",
+              "location": "п. 6",
+              "quote": "6. Режим конфиденциальности эскизов и других материалов определён в приложении № 1.",
+              "source": "Шаблон · п. 6",
+              "source_quote": "6. Заказчик и Исполнитель сохраняют в тайне сведения, полученные друг от друга в ходе проекта."
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "ms": 4009.3051,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 441,
+            "peak_kib": 2513108,
+            "selected_lines": 8
+          }
+        },
+        {
+          "id": "W13",
+          "title": "Договор оказания услуг № 79-Р об очистке фонограмм радиопередач",
+          "split": "test",
+          "expected": [
+            "confidentiality"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "location": "п. 6",
+              "quote": "6. Исполнитель обязан хранить в тайне сведения, полученные от Заказчика. Заказчик освобождён от встречной обязанности о неразглашении.",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Обе стороны обязаны сохранять конфиденциальность полученных материалов."
+            }
+          ],
+          "predicted": [
+            "confidentiality"
+          ],
+          "ms": 4465.4557,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 490,
+            "peak_kib": 2513108,
+            "selected_lines": 8
+          }
+        },
+        {
+          "id": "W14",
+          "title": "Договор оказания услуг № Т-214 о тепловизионной съёмке декораций",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 4",
+              "quote": "4. Стоимость всего обследования с выездом составляет 490 000 руб.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "409000"
+            },
+            {
+              "code": "price_change",
+              "location": "п. 5",
+              "quote": "5. При необходимости вечернего выезда Исполнитель самостоятельно увеличивает цену без согласия Заказчика, направляя уведомление.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Общая стоимость с выездами указывается в рублях по карточке сделки. Запретить пересмотр цены одной стороной."
+            },
+            {
+              "code": "acceptance",
+              "location": "п. 2",
+              "quote": "2. Заказчик проверяет переданные материалы в течение 2 календарных дней с момента получения.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "8"
+            },
+            {
+              "code": "payment",
+              "location": "п. 6",
+              "quote": "6. Оплата производится в течение 18 банковских дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "18"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "ms": 4466.3153,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 491,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        },
+        {
+          "id": "W15",
+          "title": "Договор оказания услуг № КР-58 о подготовке каталога мозаичных панно",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act",
+            "confidentiality"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "location": "п. 5",
+              "quote": "5. Акт приёмки оформляется за подписью одного Исполнителя. Подпись Заказчика не требуется.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Результат принимают по акту, который обязаны подписать обе стороны."
+            },
+            {
+              "code": "confidentiality",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Стороны обязуются не разглашать переданную друг другу информацию о коллекции."
+            },
+            {
+              "code": "acceptance",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "predicted": [
+            "acceptance",
+            "act",
+            "confidentiality"
+          ],
+          "ms": 4396.0823,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 473,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        },
+        {
+          "id": "W16",
+          "title": "Договор оказания услуг № СН-405 о подготовке звуковых эффектов спектакля",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 4981.5653,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 569,
+            "peak_kib": 2513108,
+            "selected_lines": 10
+          }
+        },
+        {
+          "id": "W17",
+          "title": "Договор оказания услуг № МХ-26 о монтаже цикла интервью",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Стороны согласовали общую цену услуг в размере 218 000 (двести восемьдесят одна тысяча) рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "218000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 4534.0348,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 489,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        },
+        {
+          "id": "W18",
+          "title": "Договор оказания услуг № Г-17 о замерах влажности бумажных рулонов",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "clarifications": [
+            "act",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "location": "п. 5",
+              "quote": "5. Срок оплаты услуг составляет 17 календарных дней после подписания акта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "7"
+            },
+            {
+              "code": "act",
+              "location": "п. 4",
+              "quote": "4. Вопрос об обязательности оформления акта приёмки стороны решат после проверки.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. В разделе о приёмке указать срок проверки из карточки в календарных днях с получения результата. Приёмку подтверждать обязательным двусторонним актом."
+            },
+            {
+              "code": "price_change",
+              "location": "п. 2",
+              "quote": "2. Общая стоимость услуг с выездом составляет 72 200 рублей. Условия её пересмотра будут утверждены при оформлении заявки на выезд.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Общая стоимость с выездами указывается в рублях по карточке сделки. Запретить пересмотр цены одной стороной."
+            }
+          ],
+          "predicted": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "ms": 4507.632,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 481,
+            "peak_kib": 2513108,
+            "selected_lines": 8
+          }
+        },
+        {
+          "id": "W19",
+          "title": "Договор оказания услуг № ТК-205 о составлении каталога тканевых проб",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "location": "п. 2",
+              "quote": "2. Перечень включает 95 карточек. Стоимость описания одного образца равна 800 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "76000"
+            }
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "ms": 4939.0747,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 520,
+            "peak_kib": 2513108,
+            "selected_lines": 10
+          }
+        },
+        {
+          "id": "W20",
+          "title": "Договор оказания услуг № ПК-381 о постановке пластических этюдов",
+          "split": "test",
+          "expected": [],
+          "failure": null,
+          "reused": false,
+          "suggested": [
+            "acceptance",
+            "act",
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "clarifications": [],
+          "evidence": [],
+          "predicted": [],
+          "ms": 4477.6619,
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 505,
+            "peak_kib": 2513108,
+            "selected_lines": 9
+          }
+        }
+      ]
+    }
+  ],
+  "model_id": "qwen3-1.7b",
+  "adapter_sha256": "aaf2ec6156edf70a0dc08d02788010b03e8ebdbc13121242e97fabc69529e1ab",
+  "weight_sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "threads": "6",
+  "generated_at": "2026-12-21T09:53:45+00:00"
+}

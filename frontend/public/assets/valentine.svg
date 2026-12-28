@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 152">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#ffb5ab" stop-opacity=".85"/><stop offset="1" stop-color="#ff98bf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rose" x2=".7" y2="1">
+      <stop stop-color="#ff647f"/><stop offset="1" stop-color="#d92058"/>
+    </linearGradient>
+    <linearGradient id="hill" x2="0" y2="1">
+      <stop stop-color="#be79ab"/><stop offset="1" stop-color="#985889"/>
+    </linearGradient>
+    <path id="heart" d="M0 24C-54-9-13-37 0-15C13-37 54-9 0 24Z"/>
+    <g id="balloon">
+      <use xlink:href="#heart"/>
+      <path d="M0 20L-4 27H4Z"/>
+      <path d="M-19-6Q-18-14-11-14" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".69"/>
+    </g>
+    <path id="spark" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8Z"/>
+    <g id="house">
+      <path fill="#cb7480" d="M8-7V-27H15V-7Z"/>
+      <path d="M0 0 19-17 38 0V41H0Z"/>
+      <path fill="#996299" opacity=".45" d="M19-17 38 0V41H19Z"/>
+      <path d="M-4 1 19-21 42 1" stroke="#824d79" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path fill="#ffe5a0" d="M6 4H14V14H6ZM24 4H32V14H24ZM6 20H14V30H6ZM24 20H32V30H24Z"/>
+      <circle cx="19" cy="-6" r="3.5" fill="#fff3cd"/>
+    </g>
+    <g id="tree">
+      <path d="M0-45C19-45 19-8 0-8S-19-45 0-45Z"/>
+      <path d="M0-28V0M-5-21 0-16 5-23" stroke="#80446b" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>
+  </defs>
+  <ellipse cx="294" cy="79" rx="241" ry="76" fill="url(#sky)"/>
+  <circle cx="334" cy="71" r="49" fill="#ffdeb4"/>
+  <path d="M0 115Q105 80 197 99T329 98Q443 61 600 120V152H0Z" fill="#dd9ebc"/>
+  <path d="M0 123Q143 79 284 127Q489 92 600 124V152H0Z" fill="#b881b0"/>
+  <use xlink:href="#house" fill="#ed8595" transform="translate(139 93) scale(.79)"/>
+  <use xlink:href="#house" fill="#ffa793" transform="translate(176 82)"/>
+  <use xlink:href="#house" fill="#c7749a" transform="translate(216 95) scale(.8)"/>
+  <use xlink:href="#house" fill="#d9788f" transform="translate(399 92) scale(.8)"/>
+  <use xlink:href="#house" fill="#ffa785" transform="translate(431 76) scale(1.2)"/>
+  <use xlink:href="#house" fill="#da7794" transform="translate(481 96) scale(.64)"/>
+  <g fill="#ac568d">
+    <use xlink:href="#tree" x="125" y="130"/><use xlink:href="#tree" x="478" y="127"/>
+    <use xlink:href="#tree" transform="translate(160 128) scale(.75)"/>
+    <use xlink:href="#tree" transform="translate(385 130) scale(1.18)"/>
+  </g>
+  <path d="M0 140Q90 99 230 126Q340 139 430 118Q518 99 600 141V152H0Z" fill="#f3adbb"/>
+  <path d="M0 133Q97 153 212 130T397 134Q479 142 600 126V152H0Z" fill="url(#hill)"/>
+  <g class="valentine-bunch">
+    <g fill="none" stroke="#b65c7d" stroke-width="2">
+      <path d="M220 53Q227 76 274 79M272 33Q272 60 290 80M385 59Q374 75 342 83"/>
+    </g>
+    <g class="valentine-balloon-left">
+      <use xlink:href="#balloon" fill="url(#rose)" transform="translate(211 36) rotate(-17)"/>
+    </g>
+    <g class="valentine-balloon-middle">
+      <use xlink:href="#balloon" fill="#ff8292" transform="translate(269 23) rotate(11) scale(.71)"/>
+    </g>
+    <g class="valentine-balloon-right">
+      <use xlink:href="#balloon" fill="url(#rose)" transform="translate(395 38) rotate(20) scale(1.13)"/>
+    </g>
+  </g>
+  <g transform="translate(309 95) rotate(-7)">
+    <path d="M-59-21-5-55Q0-58 5-55L59-21V30H-59Z" fill="#d54571"/>
+    <rect x="-47" y="-39" width="93" height="62" rx="4" fill="#fffdf3"/>
+    <path d="M-59-22 0 9 59-22V30Q59 36 53 36H-53Q-59 36-59 30Z" fill="#ff868b"/>
+    <path d="M-58 33-11-3Q0-10 11-3L58 33Q57 36 53 36H-53Q-57 36-58 33Z" fill="#ffb2a1"/>
+    <g class="valentine-seal">
+      <use xlink:href="#heart" fill="url(#rose)" transform="translate(0 -14) scale(.72)"/>
+    </g>
+  </g>
+  <g class="valentine-heart-left">
+    <use xlink:href="#heart" transform="translate(135 54) rotate(14) scale(.31)" fill="#fa8490"/>
+  </g>
+  <g class="valentine-heart-right">
+    <use xlink:href="#heart" transform="translate(497 61) rotate(18) scale(.29)" fill="#ed6190"/>
+  </g>
+  <g fill="#ffbb62">
+    <use xlink:href="#spark" x="169" y="32"/><use xlink:href="#spark" x="446" y="27"/>
+    <use xlink:href="#spark" x="350" y="18"/><use xlink:href="#spark" x="101" y="85"/>
+  </g>
+  <g fill="#fff6e2">
+    <use xlink:href="#spark" x="238" y="98"/><use xlink:href="#spark" x="381" y="119"/>
+    <use xlink:href="#spark" x="468" y="114"/><use xlink:href="#spark" x="183" y="134"/>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+"""Один локальный процесс llama.cpp. Контекст ограничен, на выходе только цитаты."""
+import atexit
+import json
+from pathlib import Path
+import queue
+import shutil
+import subprocess
+import threading
+
+from .engine import _clauses
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = ROOT / "models" / "Qwen3-1.7B-Q4_K_M.gguf"
+WORKER = ROOT / "review" / "worker.mjs"
+FIELDS = ("amount", "payment", "price_change", "acceptance", "act", "confidentiality")
+_lock = threading.Lock()
+_process = None
+_responses = None
+
+
+def available():
+    return bool(shutil.which("node") and MODEL.is_file()
+                and (ROOT / "node_modules" / "node-llama-cpp").is_dir())
+
+
+def _read_replies(process, replies):
+    for line in process.stdout:
+        if line.startswith("{"):
+            replies.put(line)
+    replies.put(None)
+
+
+def _start():
+    global _process, _responses
+    _process = subprocess.Popen(
+        ["node", str(WORKER), str(MODEL)], cwd=ROOT, stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, encoding="utf-8",
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    _responses = queue.Queue()
+    threading.Thread(target=_read_replies, args=(_process, _responses), daemon=True).start()
+
+
+@atexit.register
+def close():
+    global _process
+    if _process is not None:
+        if _process.poll() is None:
+            _process.kill()
+        _process.wait()
+        _process.stdin.close()
+        _process.stdout.close()
+        _process = None
+
+
+def _select(lines, indices):
+    if not isinstance(indices, list) or len(indices) != len(FIELDS):
+        raise RuntimeError("Нарушена структура ответа модели.")
+    selected = {}
+    for key, index in zip(FIELDS, indices):
+        if type(index) is int and 1 <= index <= len(lines):
+            selected[key] = lines[index - 1]
+    if not selected:
+        raise RuntimeError("Модель не смогла сопоставить пункты с условиями.")
+    return selected
+
+
+def extract(data):
+    lines = [row.text for row in _clauses(data["contract"])]
+    if not available():
+        raise RuntimeError("Локальная модель недоступна.")
+    if not _lock.acquire(timeout=3):
+        raise RuntimeError("Локальная модель занята другой проверкой.")
+    try:
+        if _process is None or _process.poll() is not None:
+            close()
+            _start()
+        _process.stdin.write(json.dumps(lines, ensure_ascii=False) + "\n")
+        _process.stdin.flush()
+        raw = _responses.get(timeout=100)
+        if not raw:
+            raise OSError("worker exited")
+        response = json.loads(raw)
+        if response.get("error") == "context":
+            raise RuntimeError("Текст превышает контекст модели в 4096 токенов.")
+        if response.get("error"):
+            raise RuntimeError("Не удалось получить структурированный ответ модели.")
+        return _select(lines, response.get("indices"))
+    except queue.Empty as exc:
+        close()
+        raise RuntimeError("Превышено время ожидания модели.") from exc
+    except (OSError, ValueError) as exc:
+        close()
+        raise RuntimeError("Ошибка локального процесса модели.") from exc
+    finally:
+        _lock.release()

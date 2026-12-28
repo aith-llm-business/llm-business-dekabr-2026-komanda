@@ -1,0 +1,758 @@
+{
+  "total": 93,
+  "top1": 92,
+  "top5": 93,
+  "context": 93,
+  "first": 15,
+  "min_length": 18335,
+  "max_length": 18382,
+  "max_selected": 5198,
+  "engine_sha256": "9c64c0789769117aa9ce84e9effc613c04614d00655c4be30628c6fba7851640",
+  "corpus_sha256": "43fcc72ffed7f5bbfb0d9e44389d00a1a50a17356b9b04462650d8feb274e0e4",
+  "results": [
+    {
+      "id": "S01",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S01",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S01",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S01",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S01",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S01",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S02",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S02",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S02",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S02",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S02",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S02",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S03",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S03",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S03",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S03",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S03",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S03",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S04",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S04",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S04",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S04",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S04",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S05",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S05",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S05",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S05",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S05",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S05",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S06",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S06",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S06",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S06",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S06",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S06",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S07",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S07",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S07",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S07",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S07",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S07",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S08",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S08",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S08",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S08",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S08",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S08",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S09",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S09",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S09",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S09",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S09",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S09",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S10",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S10",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S10",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S10",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S10",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S10",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S11",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S11",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S11",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S11",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S11",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S11",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S12",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S12",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S12",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S12",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S12",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S12",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S13",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S13",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S13",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S13",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S13",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S14",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S14",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S14",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S14",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S14",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S15",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S15",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S15",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S15",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S15",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S15",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S16",
+      "code": "amount",
+      "expected": "2.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": true
+    },
+    {
+      "id": "S16",
+      "code": "payment",
+      "expected": "2.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S16",
+      "code": "price_change",
+      "expected": "2.3.",
+      "rank": 4,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S16",
+      "code": "acceptance",
+      "expected": "3.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S16",
+      "code": "act",
+      "expected": "3.2.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    },
+    {
+      "id": "S16",
+      "code": "confidentiality",
+      "expected": "4.1.",
+      "rank": 1,
+      "selected": true,
+      "truncated": false
+    }
+  ]
+}

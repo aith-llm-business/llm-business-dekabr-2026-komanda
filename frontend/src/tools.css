@@ -1,0 +1,27 @@
+.sw-palette label{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.sw-palette input,.sw-ask input{flex:1}
+.sw-palette button{display:grid;align-items:center;gap:12px;grid-template-columns:16px minmax(0,1fr) auto;width:100%;text-align:left;background:none;padding:12px 10px;color:var(--text);border-radius:8px;overflow-wrap:anywhere}
+.sw-palette button:hover,.sw-palette .picked{background:var(--soft);color:var(--blue)}
+.sw-palette small,.sw-answers small{color:var(--muted)}
+.sw-answers{display:flex;flex-direction:column;gap:14px;overflow-wrap:anywhere}
+.sw-answers p{white-space:pre-line;line-height:1.55;margin:5px 0}
+.sw-answers>.btn{white-space:normal;height:auto;justify-content:start;padding:13px;font-size:14px;text-align:left}
+.sw-question{background:var(--soft);padding:11px 15px;border-radius:14px 14px 2px 14px;margin:8px 0 16px auto;width:fit-content;max-width:90%}
+.sw-answers summary{font-weight:550;cursor:pointer;color:var(--blue);font-size:13px;padding:7px 0}
+.sw-answers blockquote{margin:0 0 12px;border-left:3px solid var(--border);padding:4px 12px;line-height:1.6;font-size:14px}
+.sw-ask{gap:10px}
+.workspace-controls {display:flex;align-items:center;gap:8px;margin-left:auto}
+.top-inner .workspace-controls .theme-button {margin:0}
+@media(max-width:970px) {.workspace-controls {gap:3px}}
+@media(max-width:430px) {
+  .workspace-controls {gap:1px}
+  .workspace-controls .icon-btn {width:32px;height:34px}
+}
+@media(max-width:380px) {
+  .top-inner:has(.workspace-controls) {grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+  .top-inner:has(.workspace-controls) .brand {font-size:18px;gap:6px;margin:0}
+  .top-inner:has(.workspace-controls) .brand img {width:27px;height:27px}
+  .top-inner:has(.workspace-controls) .user-tools .icon-btn {width:30px}
+}
+@media(max-width:520px){.sw-ask input{width:0}.sw-palette button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.sw-answers section,.risk-list{animation:sw-reveal .2s ease-out}@keyframes sw-reveal{from{opacity:0;transform:translateY(4px)}}}

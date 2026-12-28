@@ -1,0 +1,70 @@
+/* Только свободная часть страницы. Размер контейнера определяет основной макет. */
+.workspace-horizon .vignette,
+.vignette [class^="hz-"] {display:none;--hz-motion:none}
+
+@media screen and (forced-colors:none) {
+  @container landscape (min-height:110px) {
+    [data-season] .workspace-horizon .vignette {
+      display:block;position:absolute;inset:0;margin:auto;
+      width:min(94%,clamp(380px,34vw,540px),280cqh);height:auto;
+      color:color-mix(in srgb,var(--blue) 65%,var(--sky-horizon));
+      background:radial-gradient(ellipse 47% 37% at 50% 62%,color-mix(in srgb,var(--sky-horizon) 43%,transparent),transparent 100%);
+      pointer-events:all;
+    }
+  }
+}
+
+[data-season=winter] .vignette .hz-winter,
+[data-season=valentine] .vignette .hz-valentine,
+[data-season=maslenitsa] .vignette .hz-maslenitsa,
+[data-season=defender] .vignette .hz-defender,
+[data-season=march] .vignette .hz-march,
+[data-season=april] .vignette .hz-april,
+[data-season=space] .vignette .hz-space,
+[data-season=easter] .vignette .hz-easter,
+[data-season=victory] .vignette .hz-victory,
+[data-season=russia] .vignette .hz-russia,
+[data-season=knowledge] .vignette .hz-knowledge,
+[data-season=halloween] .vignette .hz-halloween,
+[data-season=unity] .vignette .hz-unity {display:inline;--hz-motion:initial}
+
+.vignette :is(.lift,.sway,.fly,.twinkle) {transform-box:fill-box;transform-origin:center}
+.vignette .sway {transform-origin:center bottom}
+.vignette .hz-winter .twinkle {filter:drop-shadow(0 0 3px #ffbd51)}
+
+/* У панорамы собственное небо. Общий пунктир проходил бы сквозь башни. */
+[data-season=unity] .vignette :is(.thread,.horizon-spark) {display:none}
+.hz-unity {
+  --unity-cloud:#ffd5a1;--unity-star:#ed943d;--unity-far:#bacdee;
+  --unity-hills:#6c91c1;--unity-wave:#87b9d1;
+}
+[data-theme=dark] .hz-unity {
+  --unity-cloud:#a392b8;--unity-star:#ffde9a;--unity-far:#424f7c;
+  --unity-hills:#354878;--unity-wave:#447595;
+}
+.hz-unity .unity-light {opacity:0;filter:drop-shadow(0 0 3px #ff9a37)}
+.hz-unity .unity-glint {stroke:#ffb13e;opacity:.42;filter:drop-shadow(0 0 2px #ffa53b)}
+
+@media (any-hover:hover) and (prefers-reduced-motion:no-preference) {
+  [data-season=unity] :is(.unity-light,.unity-glint) {transition:opacity .32s ease-out}
+  [data-season=unity] .vignette:hover :is(.unity-light,.unity-glint) {
+    opacity:1;transition-duration:.56s;transition-delay:var(--lamp-delay,0s);
+  }
+  .hz-unity .moscow {--lamp-delay:.32s}
+  .hz-unity .terem {--lamp-delay:.64s}
+  .vignette:hover .lift {animation:var(--hz-motion,hz-lift 1.15s ease-in-out)}
+  .vignette:hover .sway {animation:var(--hz-motion,hz-sway 1.75s ease-in-out)}
+  .vignette:hover .fly {animation:var(--hz-motion,hz-flight 1.8s ease-in-out)}
+  .vignette:hover .twinkle {animation:var(--hz-motion,hz-twinkle 1s ease-in-out 2)}
+  .vignette:hover .thread {animation:hz-thread 2s ease-in-out}
+  .vignette:hover :is(g:nth-child(even) > .lift,g:nth-child(even) > .sway,.fly:nth-child(even),.twinkle:nth-child(even)) {animation-delay:.19s}
+  .vignette:hover g:nth-child(3n) > :is(.lift,.sway,.twinkle) {animation-delay:.32s}
+  [data-season=victory] .vignette:hover .hz-victory .sway {animation-name:hz-breeze}
+}
+
+@keyframes hz-lift {45% {transform:translateY(-9px) rotate(3deg)} 74% {transform:translateY(1px)}}
+@keyframes hz-sway {32% {transform:rotate(6deg)} 72% {transform:rotate(-4deg)}}
+@keyframes hz-breeze {50% {transform:rotate(2deg)}}
+@keyframes hz-flight {40% {transform:translate(24px,-17px) rotate(-5deg)} 75% {transform:translate(-5px,2px) rotate(3deg)}}
+@keyframes hz-twinkle {48% {transform:scale(1.34);filter:drop-shadow(0 0 5px #ffcc70) brightness(1.12)}}
+@keyframes hz-thread {to {stroke-dashoffset:-54}}

@@ -1,0 +1,143 @@
+/* Опорные точки заданы в координатах панорамы 600 × 152.
+   Движутся только внешние группы, исходные повороты деталей остаются внутри. */
+@keyframes flowers-breeze {
+  0%, 100% {transform: rotate(0)}
+  26% {transform: rotate(var(--sway))}
+  73% {transform: rotate(calc(var(--sway) * -.7))}
+}
+
+.holiday-live[data-holiday="march"] .march-tulip-left,
+.holiday-live[data-holiday="march"] .march-tulip-middle,
+.holiday-live[data-holiday="march"] .march-tulip-right,
+.holiday-live[data-holiday="march"] .march-mimosa-left,
+.holiday-live[data-holiday="march"] .march-mimosa-middle,
+.holiday-live[data-holiday="march"] .march-mimosa-right,
+.holiday-live[data-holiday="easter"] .easter-willow-left,
+.holiday-live[data-holiday="easter"] .easter-willow-small,
+.holiday-live[data-holiday="easter"] .easter-willow-right,
+.holiday-live[data-holiday="knowledge"] .knowledge-maple-left,
+.holiday-live[data-holiday="knowledge"] .knowledge-maple-right,
+.holiday-live[data-holiday="knowledge"] .knowledge-pencil-green,
+.holiday-live[data-holiday="knowledge"] .knowledge-pencil-blue,
+.holiday-live[data-holiday="valentine"] .valentine-bunch,
+.holiday-live[data-holiday="valentine"] .valentine-balloon-left,
+.holiday-live[data-holiday="valentine"] .valentine-balloon-middle,
+.holiday-live[data-holiday="valentine"] .valentine-balloon-right {
+  transform-box: view-box;
+  animation: flowers-breeze var(--period) ease-in-out var(--lag, 0s) infinite;
+}
+
+.holiday-live[data-holiday="march"] .march-mimosa-left {
+  transform-origin: 202px 135px; --sway: 3deg; --period: 3.6s;
+}
+.holiday-live[data-holiday="march"] .march-tulip-left {
+  transform-origin: 255px 138px; --sway: 4.5deg; --period: 4.2s; --lag: .1s;
+}
+.holiday-live[data-holiday="march"] .march-tulip-middle {
+  transform-origin: 303px 141px; --sway: 4deg; --period: 4.5s; --lag: .24s;
+}
+.holiday-live[data-holiday="march"] .march-mimosa-middle {
+  transform-origin: 320px 117px; --sway: 1.8deg; --period: 3.9s; --lag: .32s;
+}
+.holiday-live[data-holiday="march"] .march-tulip-right {
+  transform-origin: 338px 143px; --sway: 5deg; --period: 4.1s; --lag: .39s;
+}
+.holiday-live[data-holiday="march"] .march-mimosa-right {
+  transform-origin: 388px 133px; --sway: 3.8deg; --period: 3.7s; --lag: .5s;
+}
+
+.holiday-live[data-holiday="easter"] .easter-willow-left {
+  transform-origin: 217px 128px; --sway: 4.5deg; --period: 4s;
+}
+.holiday-live[data-holiday="easter"] .easter-willow-small {
+  transform-origin: 249px 122px; --sway: 3deg; --period: 3.7s; --lag: .17s;
+}
+.holiday-live[data-holiday="easter"] .easter-willow-right {
+  transform-origin: 376px 128px; --sway: 5deg; --period: 4.2s; --lag: .33s;
+}
+
+/* Короткое покачивание по очереди с затуханием у точки опоры. */
+@keyframes easter-rock {
+  0%, 40%, 100% {transform: rotate(0)}
+  10% {transform: rotate(6deg)}
+  22% {transform: rotate(-3.5deg)}
+  32% {transform: rotate(1.5deg)}
+}
+.holiday-live[data-holiday="easter"] .easter-egg-lilac,
+.holiday-live[data-holiday="easter"] .easter-egg-red,
+.holiday-live[data-holiday="easter"] .easter-egg-green {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: easter-rock 4.7s ease-in-out infinite;
+}
+.holiday-live[data-holiday="easter"] .easter-egg-red {animation-delay: .56s}
+.holiday-live[data-holiday="easter"] .easter-egg-green {animation-delay: 1.65s}
+
+.holiday-live[data-holiday="knowledge"] .knowledge-maple-left {
+  transform-origin: 171px 107px; --sway: 7deg; --period: 4.1s;
+}
+.holiday-live[data-holiday="knowledge"] .knowledge-maple-right {
+  transform-origin: 461px 112px; --sway: 6deg; --period: 3.75s; --lag: .43s;
+}
+.holiday-live[data-holiday="knowledge"] .knowledge-pencil-green {
+  transform-origin: 382px 73px; --sway: -5deg; --period: 3.6s;
+}
+.holiday-live[data-holiday="knowledge"] .knowledge-pencil-blue {
+  transform-origin: 420px 73px; --sway: 5.5deg; --period: 3.9s; --lag: .16s;
+}
+
+@keyframes knowledge-glide {
+  0%, 100% {transform: translate(0,0) rotate(0)}
+  26% {transform: translate(11px,7px) rotate(28deg)}
+  56% {transform: translate(-4px,15px) rotate(-17deg)}
+  81% {transform: translate(-8px,2px) rotate(-26deg)}
+}
+.holiday-live[data-holiday="knowledge"] .knowledge-leaf-left,
+.holiday-live[data-holiday="knowledge"] .knowledge-leaf-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: knowledge-glide 4.6s ease-in-out infinite;
+}
+.holiday-live[data-holiday="knowledge"] .knowledge-leaf-right {
+  animation-duration: 5.3s;
+  animation-direction: reverse;
+}
+
+/* Общий наклон связки от конверта и поворот каждого шара над своим узлом. */
+.holiday-live[data-holiday="valentine"] .valentine-bunch {
+  transform-origin: 305px 81px; --sway: -3.4deg; --period: 5.4s;
+}
+.holiday-live[data-holiday="valentine"] .valentine-balloon-left {
+  transform-origin: 218px 59px; --sway: -9deg; --period: 4.6s;
+}
+.holiday-live[data-holiday="valentine"] .valentine-balloon-middle {
+  transform-origin: 266px 39px; --sway: 10deg; --period: 3.5s; --lag: .2s;
+}
+.holiday-live[data-holiday="valentine"] .valentine-balloon-right {
+  transform-origin: 386px 63px; --sway: 10deg; --period: 4.1s; --lag: .08s;
+}
+
+@keyframes valentine-beat {
+  0%, 23%, 45%, 100% {transform: scale(1)}
+  12% {transform: scale(1.14)}
+  33% {transform: scale(1.08)}
+}
+.holiday-live[data-holiday="valentine"] .valentine-seal {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: valentine-beat 2.45s ease-in-out infinite;
+}
+@keyframes valentine-float {
+  0%, 100% {transform: translate(0,0) rotate(0)}
+  47% {transform: translate(4px,-12px) rotate(-19deg)}
+}
+.holiday-live[data-holiday="valentine"] .valentine-heart-left,
+.holiday-live[data-holiday="valentine"] .valentine-heart-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: valentine-float 2.95s ease-in-out infinite;
+}
+.holiday-live[data-holiday="valentine"] .valentine-heart-right {
+  animation-duration: 3.5s;
+  animation-delay: .37s;
+}

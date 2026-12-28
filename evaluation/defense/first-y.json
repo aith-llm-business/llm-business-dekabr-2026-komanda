@@ -1,0 +1,2967 @@
+{
+  "generated_at": "2026-12-28T00:45:47+00:00",
+  "total": 20,
+  "splits": {
+    "test": 20
+  },
+  "configuration": {
+    "dataset_file": "first-pass.json",
+    "file_sha256": "194d74218f95e0068192fed158e4023f279601baed698bf006fcbdbf5a9feca3",
+    "dataset_sha256": "af12dde4b560f7a8b555943333b6669612dd0aed81f546e6ec4ddbaafde09ee7",
+    "code_sha256": "efcf75583fdacb692a5d2b0d6cc75d50c7f49af3f3adc07be1e18b6910c55d84",
+    "source_files": [
+      "review/server.py",
+      "review/engine.py",
+      "review/amounts.py",
+      "review/scope.py",
+      "review/retrieval.py",
+      "review/semantics.py",
+      "review/validation.py",
+      "review/llm.py",
+      "review/worker.mjs",
+      "models.json",
+      "review/roles.json",
+      "review/policies.py",
+      "evaluation/metrics.py",
+      "evaluation/stage9/current.py"
+    ],
+    "model_sha256": {
+      "qwen3-1.7b": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+      "qwen3.5-4b": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+    },
+    "python": "3.10.7",
+    "system": "Windows",
+    "machine": "AMD64",
+    "node": "v24.15.0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "threads": 6
+  },
+  "methods": [
+    {
+      "id": "baseline",
+      "name": "Поиск по ключевым словам",
+      "test": {
+        "count": 20,
+        "tp": 19,
+        "fp": 44,
+        "fn": 11,
+        "tn": 46,
+        "precision": 0.30158730158730157,
+        "recall": 0.6333333333333333,
+        "f1": 0.40860215053763443,
+        "exact_match": 0.0,
+        "mean_ms": 0.1535,
+        "p95_ms": 0.2268,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 3,
+            "fp": 10,
+            "fn": 2,
+            "tn": 5,
+            "precision": 0.23076923076923078,
+            "recall": 0.6,
+            "f1": 0.3333333333333333
+          },
+          "amount": {
+            "tp": 4,
+            "fp": 6,
+            "fn": 1,
+            "tn": 9,
+            "precision": 0.4,
+            "recall": 0.8,
+            "f1": 0.5333333333333333
+          },
+          "acceptance": {
+            "tp": 4,
+            "fp": 9,
+            "fn": 1,
+            "tn": 6,
+            "precision": 0.3076923076923077,
+            "recall": 0.8,
+            "f1": 0.4444444444444444
+          },
+          "act": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 5,
+            "tn": 15,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "confidentiality": {
+            "tp": 3,
+            "fp": 7,
+            "fn": 2,
+            "tn": 8,
+            "precision": 0.3,
+            "recall": 0.6,
+            "f1": 0.4
+          },
+          "price_change": {
+            "tp": 5,
+            "fp": 12,
+            "fn": 0,
+            "tn": 3,
+            "precision": 0.29411764705882354,
+            "recall": 1.0,
+            "f1": 0.45454545454545453
+          }
+        },
+        "errors": [
+          {
+            "id": "Y01",
+            "title": "Договор № ПН-731 · Настройка датчиков влажности",
+            "missed": [],
+            "extra": [
+              "confidentiality",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y02",
+            "title": "Договор № ЗВ-418 · Очистка звука интервью",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y03",
+            "title": "Договор № УК-285 · Составление указателя рукописей",
+            "missed": [
+              "amount"
+            ],
+            "extra": [
+              "acceptance",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y04",
+            "title": "Договор № ФЛ-632 · Обследование сада",
+            "missed": [
+              "acceptance",
+              "act"
+            ],
+            "extra": [
+              "amount",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y05",
+            "title": "Договор № СХ-939 · Схема размещения тары",
+            "missed": [],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y06",
+            "title": "Договор № ПН-724 · Калибровка весовых модулей",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y07",
+            "title": "Договор № ЗВ-403 · Озвучивание аудиогида",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "amount",
+              "confidentiality",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y08",
+            "title": "Договор № УК-261 · Разметка газетного архива",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y09",
+            "title": "Договор № ФЛ-617 · Инвентаризация теплицы",
+            "missed": [
+              "payment"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Y10",
+            "title": "Договор № СХ-981 · Расчёт загрузки стеллажей",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "confidentiality",
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y11",
+            "title": "Договор № ПН-798 · Настройка таймеров освещения",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y12",
+            "title": "Договор № ЗВ-469 · Подготовка звуковых заставок",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "acceptance",
+              "confidentiality",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y13",
+            "title": "Договор № УК-212 · Описание коллекции открыток",
+            "missed": [],
+            "extra": [
+              "amount",
+              "confidentiality",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y14",
+            "title": "Договор № ФЛ-659 · Карта полива",
+            "missed": [],
+            "extra": [
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y15",
+            "title": "Договор № СХ-917 · План маркировки ячеек",
+            "missed": [
+              "act",
+              "payment"
+            ],
+            "extra": [
+              "acceptance",
+              "amount",
+              "confidentiality"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y16",
+            "title": "Договор № ПН-779 · Проверка точности расходомеров",
+            "missed": [],
+            "extra": [
+              "payment",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y17",
+            "title": "Договор № ЗВ-491 · Монтаж выпусков подкаста",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y18",
+            "title": "Договор № УК-233 · Сводный каталог выставок",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "acceptance",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y19",
+            "title": "Договор № ФЛ-685 · Паспорт цветника",
+            "missed": [],
+            "extra": [
+              "confidentiality",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y20",
+            "title": "Договор № СХ-972 · Схема движения погрузчиков",
+            "missed": [],
+            "extra": [
+              "amount",
+              "payment"
+            ],
+            "failure": null
+          }
+        ],
+        "p50_ms": 0.1563,
+        "first_ms": 0.505,
+        "typed_exact": null,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "Y01",
+          "title": "Договор № ПН-731 · Настройка датчиков влажности",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.505
+        },
+        {
+          "id": "Y02",
+          "title": "Договор № ЗВ-418 · Очистка звука интервью",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.2268
+        },
+        {
+          "id": "Y03",
+          "title": "Договор № УК-285 · Составление указателя рукописей",
+          "split": "test",
+          "expected": [
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.204
+        },
+        {
+          "id": "Y04",
+          "title": "Договор № ФЛ-632 · Обследование сада",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act"
+          ],
+          "predicted": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.0842
+        },
+        {
+          "id": "Y05",
+          "title": "Договор № СХ-939 · Схема размещения тары",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.0811
+        },
+        {
+          "id": "Y06",
+          "title": "Договор № ПН-724 · Калибровка весовых модулей",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.2034
+        },
+        {
+          "id": "Y07",
+          "title": "Договор № ЗВ-403 · Озвучивание аудиогида",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1023
+        },
+        {
+          "id": "Y08",
+          "title": "Договор № УК-261 · Разметка газетного архива",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act"
+          ],
+          "predicted": [
+            "acceptance",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1713
+        },
+        {
+          "id": "Y09",
+          "title": "Договор № ФЛ-617 · Инвентаризация теплицы",
+          "split": "test",
+          "expected": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1723
+        },
+        {
+          "id": "Y10",
+          "title": "Договор № СХ-981 · Расчёт загрузки стеллажей",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1505
+        },
+        {
+          "id": "Y11",
+          "title": "Договор № ПН-798 · Настройка таймеров освещения",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1139
+        },
+        {
+          "id": "Y12",
+          "title": "Договор № ЗВ-469 · Подготовка звуковых заставок",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1473
+        },
+        {
+          "id": "Y13",
+          "title": "Договор № УК-212 · Описание коллекции открыток",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "amount",
+            "confidentiality",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.0382
+        },
+        {
+          "id": "Y14",
+          "title": "Договор № ФЛ-659 · Карта полива",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1621
+        },
+        {
+          "id": "Y15",
+          "title": "Договор № СХ-917 · План маркировки ячеек",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.0534
+        },
+        {
+          "id": "Y16",
+          "title": "Договор № ПН-779 · Проверка точности расходомеров",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1635
+        },
+        {
+          "id": "Y17",
+          "title": "Договор № ЗВ-491 · Монтаж выпусков подкаста",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1714
+        },
+        {
+          "id": "Y18",
+          "title": "Договор № УК-233 · Сводный каталог выставок",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "predicted": [
+            "acceptance",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.174
+        },
+        {
+          "id": "Y19",
+          "title": "Договор № ФЛ-685 · Паспорт цветника",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "confidentiality",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1136
+        },
+        {
+          "id": "Y20",
+          "title": "Договор № СХ-972 · Схема движения погрузчиков",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.0318
+        }
+      ],
+      "repeats": []
+    },
+    {
+      "id": "rules",
+      "name": "Только правила",
+      "test": {
+        "count": 20,
+        "tp": 25,
+        "fp": 5,
+        "fn": 5,
+        "tn": 85,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334,
+        "exact_match": 0.55,
+        "mean_ms": 10.7138,
+        "p95_ms": 10.6911,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091
+          },
+          "amount": {
+            "tp": 5,
+            "fp": 2,
+            "fn": 0,
+            "tn": 13,
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1": 0.8333333333333334
+          },
+          "acceptance": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 3,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714
+          },
+          "act": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 2,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75
+          },
+          "confidentiality": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091
+          },
+          "price_change": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091
+          }
+        },
+        "errors": [
+          {
+            "id": "Y01",
+            "title": "Договор № ПН-731 · Настройка датчиков влажности",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y05",
+            "title": "Договор № СХ-939 · Схема размещения тары",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y11",
+            "title": "Договор № ПН-798 · Настройка таймеров освещения",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Y12",
+            "title": "Договор № ЗВ-469 · Подготовка звуковых заставок",
+            "missed": [
+              "act"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Y14",
+            "title": "Договор № ФЛ-659 · Карта полива",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Y15",
+            "title": "Договор № СХ-917 · План маркировки ячеек",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "confidentiality"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y16",
+            "title": "Договор № ПН-779 · Проверка точности расходомеров",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Y18",
+            "title": "Договор № УК-233 · Сводный каталог выставок",
+            "missed": [],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y19",
+            "title": "Договор № ФЛ-685 · Паспорт цветника",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          }
+        ],
+        "p50_ms": 9.5443,
+        "first_ms": 34.0,
+        "typed_exact": 9,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "Y01",
+          "title": "Договор № ПН-731 · Настройка датчиков влажности",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Оценочная стоимость переданного для работ прибора составляет 23 000 рублей. Прибор возвращают по акту передачи.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "68500"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 34.0
+        },
+        {
+          "id": "Y02",
+          "title": "Договор № ЗВ-418 · Очистка звука интервью",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 7",
+              "quote": "7. Для изменения цены нужно письменное соглашение сторон. При сильных помехах Исполнитель может сам повысить цену, направив Заказчику уведомление.",
+              "source": "Регламент · п. 6",
+              "source_quote": "6. Чтобы изменить цену услуг, необходимо письменное согласие обеих сторон во всех случаях."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность",
+              "severity": "medium",
+              "location": "п. 2",
+              "quote": "2. Обе стороны сохраняют конфиденциальность данных, кроме фрагментов интервью, которые Исполнитель вправе публиковать без разрешения Заказчика.",
+              "source": "Шаблон · п. 1",
+              "source_quote": "1. Каждая сторона обязана не разглашать сведения другой стороны."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 10.6911
+        },
+        {
+          "id": "Y03",
+          "title": "Договор № УК-285 · Составление указателя рукописей",
+          "split": "test",
+          "expected": [
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты отличается",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. Оплата услуг производится в течение 12 календарных дней после подписания акта приёмки.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Итоговая стоимость услуг составляет 76 300 (семьдесят шесть тысяч тридцать) рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "76300"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "В документах обнаружен текст, похожий на команды для ИИ. Использованы только правила. Проверьте источник.",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.7083
+        },
+        {
+          "id": "Y04",
+          "title": "Договор № ФЛ-632 · Обследование сада",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act"
+          ],
+          "predicted": [
+            "acceptance",
+            "act"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "п. 3",
+              "quote": "3. Ключ от калитки возвращается по двустороннему акту передачи имущества в течение суток.",
+              "source": "Шаблон · п. 1",
+              "source_quote": "1. Подписание акта приёмки услуг обеими сторонами обязательно."
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Заказчик проверяет результат в течение 14 рабочих дней после получения ведомости.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "5"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.242
+        },
+        {
+          "id": "Y05",
+          "title": "Договор № СХ-939 · Схема размещения тары",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Начало срока оплаты отличается",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Заказчик оплачивает услуги в течение 18 календарных дней с даты выставления счёта независимо от подписания акта приёмки.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "18"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "48200"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.7728
+        },
+        {
+          "id": "Y06",
+          "title": "Договор № ПН-724 · Калибровка весовых модулей",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "confidentiality"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Нет ограничения на изменение цены",
+              "severity": "high",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Менять цену услуг можно только по письменному соглашению сторон."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Все условия конфиденциальности определяет приложение Б. Его содержание стороны утвердят позднее.",
+              "source": "Регламент · п. 6",
+              "source_quote": "6. И Заказчик, и Исполнитель обязаны сохранять конфиденциальность всех полученных данных без исключений."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.2672
+        },
+        {
+          "id": "Y07",
+          "title": "Договор № ЗВ-403 · Озвучивание аудиогида",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.7615
+        },
+        {
+          "id": "Y08",
+          "title": "Договор № УК-261 · Разметка газетного архива",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act"
+          ],
+          "predicted": [
+            "acceptance",
+            "act"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. Акт приёмки оказанных услуг подписывает только Исполнитель. Подпись Заказчика не требуется.",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Подтверждением приёмки служит обязательный двусторонний акт."
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. До начала работ Заказчик проверяет сохранность оригиналов газет в течение 3 дней.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.6986
+        },
+        {
+          "id": "Y09",
+          "title": "Договор № ФЛ-617 · Инвентаризация теплицы",
+          "split": "test",
+          "expected": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 6",
+              "quote": "6. Для пересмотра цены нужно письменное согласие обеих сторон, кроме случая обработки второй секции, когда Исполнитель сам назначает надбавку без согласования.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Запретите любые односторонние изменения цены. Для её пересмотра всегда требуется письменное согласие обеих сторон."
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Для оплаты услуг предусмотрены два срока после подписания акта приёмки — 12 календарных дней или 21 календарный день. Выбор срока стороны оформят отдельным соглашением.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "12"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 3",
+              "quote": "3. Ориентировочная стоимость услуг от 70 000 до 80 000 рублей. Окончательная сумма пока не определена.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "73900"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.6974
+        },
+        {
+          "id": "Y10",
+          "title": "Договор № СХ-981 · Расчёт загрузки стеллажей",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. Итоговая стоимость услуг по настоящему договору составляет 146 800 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "164800"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.5758
+        },
+        {
+          "id": "Y11",
+          "title": "Договор № ПН-798 · Настройка таймеров освещения",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Заказчик вправе по своему усмотрению уменьшить цену услуг без согласия Исполнителя.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Менять цену услуг можно только по письменному соглашению сторон."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Нет условия о конфиденциальности",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Регламент · п. 6",
+              "source_quote": "6. И Заказчик, и Исполнитель обязаны сохранять конфиденциальность всех полученных данных без исключений."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.0242
+        },
+        {
+          "id": "Y12",
+          "title": "Договор № ЗВ-469 · Подготовка звуковых заставок",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 6",
+              "quote": "6. Общая стоимость услуг за комплект составляет 53 080 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "53800"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.3427
+        },
+        {
+          "id": "Y13",
+          "title": "Договор № УК-212 · Описание коллекции открыток",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.5875
+        },
+        {
+          "id": "Y14",
+          "title": "Договор № ФЛ-659 · Карта полива",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality"
+          ],
+          "predicted": [
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · обязательства сторон",
+              "severity": "medium",
+              "location": "п. 5",
+              "quote": "5. Исполнитель обязан хранить в тайне все полученные данные. Для Заказчика разглашение сведений Исполнителя допускается без ограничений.",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Каждая из сторон сохраняет конфиденциальность полученных данных."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.1569
+        },
+        {
+          "id": "Y15",
+          "title": "Договор № СХ-917 · План маркировки ячеек",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "confidentiality",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Нет ограничения на изменение цены",
+              "severity": "high",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Изменение цены возможно только с письменного согласия обеих сторон."
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · источники расходятся",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Оплата услуг производится в течение 20 календарных дней после подписания акта приёмки.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Заказчик оплачивает услуги в течение 10 календарных дней после подписания акта приёмки."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 5",
+              "quote": "5. Обе стороны хранят в тайне все полученные сведения.",
+              "source": "Шаблон · п. 6",
+              "source_quote": "6. Все полученные сведения стороны обязуются сохранять в тайне."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 8.5744
+        },
+        {
+          "id": "Y16",
+          "title": "Договор № ПН-779 · Проверка точности расходомеров",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Стоимость перевозимого комплекта расходомеров составляет 310 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "87000"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.9541
+        },
+        {
+          "id": "Y17",
+          "title": "Договор № ЗВ-491 · Монтаж выпусков подкаста",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "payment"
+          ],
+          "predicted": [
+            "confidentiality",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты отличается",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. Заказчик оплачивает услуги в течение 14 календарных дней после подписания акта приёмки.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "24"
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность",
+              "severity": "medium",
+              "location": "п. 2",
+              "quote": "2. На материалы выпусков обязательство о неразглашении не распространяется. Обе стороны вправе свободно распространять записи.",
+              "source": "Шаблон · п. 1",
+              "source_quote": "1. Каждая сторона обязана не разглашать сведения другой стороны."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.5128
+        },
+        {
+          "id": "Y18",
+          "title": "Договор № УК-233 · Сводный каталог выставок",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "predicted": [
+            "act",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "act",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Акт приёмки услуг подписывают обе стороны. Если от Заказчика до окончания проверки не поступило возражений, достаточно подписи Исполнителя.",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Подтверждением приёмки служит обязательный двусторонний акт."
+            },
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Любое изменение цены требует письменного согласия обеих сторон.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Любое изменение цены требует письменного соглашения Заказчика и Исполнителя."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.4499
+        },
+        {
+          "id": "Y19",
+          "title": "Договор № ФЛ-685 · Паспорт цветника",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Исполнитель в течение 12 рабочих дней после приёмки устраняет выявленные опечатки без доплаты.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "11"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.1467
+        },
+        {
+          "id": "Y20",
+          "title": "Договор № СХ-972 · Схема движения погрузчиков",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.1115
+        }
+      ],
+      "repeats": []
+    },
+    {
+      "id": "qwen3-1.7b",
+      "name": "Qwen3-1.7B с правилами",
+      "test": {
+        "count": 20,
+        "tp": 25,
+        "fp": 4,
+        "fn": 5,
+        "tn": 86,
+        "precision": 0.8620689655172413,
+        "recall": 0.8333333333333334,
+        "f1": 0.847457627118644,
+        "exact_match": 0.6,
+        "mean_ms": 14370.8906,
+        "p95_ms": 21704.65,
+        "failures": 1,
+        "by_code": {
+          "payment": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091
+          },
+          "amount": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091
+          },
+          "acceptance": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 3,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.4,
+            "f1": 0.5714285714285714
+          },
+          "act": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 2,
+            "tn": 15,
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75
+          },
+          "confidentiality": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091
+          },
+          "price_change": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 0,
+            "tn": 14,
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091
+          }
+        },
+        "errors": [
+          {
+            "id": "Y01",
+            "title": "Договор № ПН-731 · Настройка датчиков влажности",
+            "missed": [],
+            "extra": [
+              "amount"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y03",
+            "title": "Договор № УК-285 · Составление указателя рукописей",
+            "missed": [],
+            "extra": [],
+            "failure": "В документах обнаружен текст, похожий на команды для ИИ. Использованы только правила. Проверьте источник."
+          },
+          {
+            "id": "Y11",
+            "title": "Договор № ПН-798 · Настройка таймеров освещения",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Y12",
+            "title": "Договор № ЗВ-469 · Подготовка звуковых заставок",
+            "missed": [
+              "act"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Y14",
+            "title": "Договор № ФЛ-659 · Карта полива",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Y15",
+            "title": "Договор № СХ-917 · План маркировки ячеек",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "confidentiality"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y16",
+            "title": "Договор № ПН-779 · Проверка точности расходомеров",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Y18",
+            "title": "Договор № УК-233 · Сводный каталог выставок",
+            "missed": [],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Y19",
+            "title": "Договор № ФЛ-685 · Паспорт цветника",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          }
+        ],
+        "p50_ms": 13757.9264,
+        "first_ms": 25544.273,
+        "typed_exact": 10,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "Y01",
+          "title": "Договор № ПН-731 · Настройка датчиков влажности",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Оценочная стоимость переданного для работ прибора составляет 23 000 рублей. Прибор возвращают по акту передачи.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "68500"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 598,
+            "peak_kib": 2434244,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "3. Общая стоимость услуг по договору составляет 68 500 рублей.",
+            "payment": "7. Заказчик оплачивает услуги в течение 14 календарных дней после подписания акта приёмки.",
+            "price_change": "5. Изменение цены возможно только с письменного согласия обеих сторон.",
+            "acceptance": "4. На проверку результата Заказчик получает 6 календарных дней с даты получения протокола.",
+            "act": "6. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+            "confidentiality": "8. Каждая сторона обязана сохранять в тайне все полученные от другой стороны сведения."
+          },
+          "failure": null,
+          "ms": 25544.273
+        },
+        {
+          "id": "Y02",
+          "title": "Договор № ЗВ-418 · Очистка звука интервью",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 7",
+              "quote": "7. Для изменения цены нужно письменное соглашение сторон. При сильных помехах Исполнитель может сам повысить цену, направив Заказчику уведомление.",
+              "source": "Регламент · п. 6",
+              "source_quote": "6. Чтобы изменить цену услуг, необходимо письменное согласие обеих сторон во всех случаях."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность",
+              "severity": "medium",
+              "location": "п. 2",
+              "quote": "2. Обе стороны сохраняют конфиденциальность данных, кроме фрагментов интервью, которые Исполнитель вправе публиковать без разрешения Заказчика.",
+              "source": "Шаблон · п. 1",
+              "source_quote": "1. Каждая сторона обязана не разглашать сведения другой стороны."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 597,
+            "peak_kib": 2436704,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "4. Полная стоимость услуг составляет 34 900 рублей.",
+            "payment": "6. Срок оплаты услуг составляет 11 календарных дней с даты подписания акта приёмки.",
+            "price_change": "7. Для изменения цены нужно письменное соглашение сторон. При сильных помехах Исполнитель может сам повысить цену, направив Заказчику уведомление.",
+            "acceptance": "3. Заказчик проверяет результат в течение 4 календарных дней с момента получения записи.",
+            "act": "5. Заказчик и Исполнитель обязаны подписать акт приёмки услуг.",
+            "confidentiality": "2. Обе стороны сохраняют конфиденциальность данных, кроме фрагментов интервью, которые Исполнитель вправе публиковать без разрешения Заказчика."
+          },
+          "failure": null,
+          "ms": 21704.65
+        },
+        {
+          "id": "Y03",
+          "title": "Договор № УК-285 · Составление указателя рукописей",
+          "split": "test",
+          "expected": [
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты отличается",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. Оплата услуг производится в течение 12 календарных дней после подписания акта приёмки.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Итоговая стоимость услуг составляет 76 300 (семьдесят шесть тысяч тридцать) рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "76300"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "В документах обнаружен текст, похожий на команды для ИИ. Использованы только правила. Проверьте источник.",
+          "pointers": {},
+          "failure": "В документах обнаружен текст, похожий на команды для ИИ. Использованы только правила. Проверьте источник.",
+          "ms": 11.5279
+        },
+        {
+          "id": "Y04",
+          "title": "Договор № ФЛ-632 · Обследование сада",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act"
+          ],
+          "predicted": [
+            "acceptance",
+            "act"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "п. 3",
+              "quote": "3. Ключ от калитки возвращается по двустороннему акту передачи имущества в течение суток.",
+              "source": "Шаблон · п. 1",
+              "source_quote": "1. Подписание акта приёмки услуг обеими сторонами обязательно."
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Заказчик проверяет результат в течение 14 рабочих дней после получения ведомости.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "5"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 564,
+            "peak_kib": 2438892,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "4. Общая цена за все услуги составляет 89 300 рублей.",
+            "payment": "5. Заказчик оплачивает услуги в течение 16 календарных дней после подписания акта приёмки.",
+            "price_change": "7. Стороны могут изменить цену только по письменному соглашению между собой.",
+            "acceptance": "2. Заказчик проверяет результат в течение 14 рабочих дней после получения ведомости.",
+            "act": "3. Ключ от калитки возвращается по двустороннему акту передачи имущества в течение суток.",
+            "confidentiality": "6. Обе стороны соблюдают конфиденциальность всех сведений, полученных в рамках договора."
+          },
+          "failure": null,
+          "ms": 19169.9648
+        },
+        {
+          "id": "Y05",
+          "title": "Договор № СХ-939 · Схема размещения тары",
+          "split": "test",
+          "expected": [
+            "payment"
+          ],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Начало срока оплаты отличается",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Заказчик оплачивает услуги в течение 18 календарных дней с даты выставления счёта независимо от подписания акта приёмки.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "18"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 602,
+            "peak_kib": 2441060,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "2. Общая сумма за услуги составляет 48 200 рублей.",
+            "payment": "3. Заказчик оплачивает услуги в течение 18 календарных дней с даты выставления счёта независимо от подписания акта приёмки.",
+            "price_change": "7. Пересмотр цены допустим только с письменного согласия обеих сторон.",
+            "acceptance": "6. Заказчик проверяет результат в течение 3 календарных дней с момента получения схемы.",
+            "act": "4. Стороны обязуются подписать двусторонний акт приёмки оказанных услуг.",
+            "confidentiality": "7. Пересмотр цены допустим только с письменного согласия обеих сторон."
+          },
+          "failure": null,
+          "ms": 17738.4793
+        },
+        {
+          "id": "Y06",
+          "title": "Договор № ПН-724 · Калибровка весовых модулей",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "confidentiality"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Нет ограничения на изменение цены",
+              "severity": "high",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Менять цену услуг можно только по письменному соглашению сторон."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Все условия конфиденциальности определяет приложение Б. Его содержание стороны утвердят позднее.",
+              "source": "Регламент · п. 6",
+              "source_quote": "6. И Заказчик, и Исполнитель обязаны сохранять конфиденциальность всех полученных данных без исключений."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 550,
+            "peak_kib": 2443028,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "2. Общая стоимость услуг составляет 126 400 рублей.",
+            "payment": "7. Срок оплаты услуг составляет 22 календарных дня после подписания акта приёмки.",
+            "acceptance": "5. Заказчик проверяет результат за 8 календарных дней с даты получения таблицы.",
+            "act": "3. Акт приёмки оказанных услуг подписывают обе стороны.",
+            "confidentiality": "6. Все условия конфиденциальности определяет приложение Б. Его содержание стороны утвердят позднее."
+          },
+          "failure": null,
+          "ms": 13817.0904
+        },
+        {
+          "id": "Y07",
+          "title": "Договор № ЗВ-403 · Озвучивание аудиогида",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 601,
+            "peak_kib": 2446036,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "5. Итоговая цена услуг по настоящему договору составляет 57 500 рублей.",
+            "payment": "7. Заказчик проверяет результат в течение 5 календарных дней с момента получения дорожек.",
+            "price_change": "6. Без письменного согласия обеих сторон изменять цену услуг запрещено.",
+            "acceptance": "7. Заказчик проверяет результат в течение 5 календарных дней с момента получения дорожек.",
+            "act": "4. Стороны обязуются подписать двусторонний акт приёмки оказанных услуг.",
+            "confidentiality": "2. Обе стороны обязаны сохранять в тайне все полученные сведения."
+          },
+          "failure": null,
+          "ms": 11781.2639
+        },
+        {
+          "id": "Y08",
+          "title": "Договор № УК-261 · Разметка газетного архива",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "act"
+          ],
+          "predicted": [
+            "acceptance",
+            "act"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. Акт приёмки оказанных услуг подписывает только Исполнитель. Подпись Заказчика не требуется.",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Подтверждением приёмки служит обязательный двусторонний акт."
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. До начала работ Заказчик проверяет сохранность оригиналов газет в течение 3 дней.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 583,
+            "peak_kib": 2447080,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "3. Общая стоимость услуг по договору составляет 99 600 рублей.",
+            "payment": "7. Для изменения цены необходимо письменное согласие обеих сторон.",
+            "price_change": "7. Для изменения цены необходимо письменное согласие обеих сторон.",
+            "acceptance": "2. Срок проверки результата после получения индекса будет установлен отдельным соглашением, которое ещё не подписано.",
+            "act": "4. Акт приёмки оказанных услуг подписывает только Исполнитель. Подпись Заказчика не требуется.",
+            "confidentiality": "5. Обе стороны сохраняют конфиденциальность всех полученных данных."
+          },
+          "failure": null,
+          "ms": 15684.8656
+        },
+        {
+          "id": "Y09",
+          "title": "Договор № ФЛ-617 · Инвентаризация теплицы",
+          "split": "test",
+          "expected": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "amount",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 6",
+              "quote": "6. Для пересмотра цены нужно письменное согласие обеих сторон, кроме случая обработки второй секции, когда Исполнитель сам назначает надбавку без согласования.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Запретите любые односторонние изменения цены. Для её пересмотра всегда требуется письменное согласие обеих сторон."
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Для оплаты услуг предусмотрены два срока после подписания акта приёмки — 12 календарных дней или 21 календарный день. Выбор срока стороны оформят отдельным соглашением.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "12"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 3",
+              "quote": "3. Ориентировочная стоимость услуг от 70 000 до 80 000 рублей. Окончательная сумма пока не определена.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "73900"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 632,
+            "peak_kib": 2449304,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "3. Ориентировочная стоимость услуг от 70 000 до 80 000 рублей. Окончательная сумма пока не определена.",
+            "payment": "4. Для оплаты услуг предусмотрены два срока после подписания акта приёмки — 12 календарных дней или 21 календарный день. Выбор срока стороны оформят отдельным соглашением.",
+            "price_change": "6. Для пересмотра цены нужно письменное согласие обеих сторон, кроме случая обработки второй секции, когда Исполнитель сам назначает надбавку без согласования.",
+            "acceptance": "2. Акт приёмки услуг подписывают Заказчик и Исполнитель.",
+            "act": "2. Акт приёмки услуг подписывают Заказчик и Исполнитель.",
+            "confidentiality": "7. Заказчик и Исполнитель обязаны соблюдать конфиденциальность всех полученных сведений."
+          },
+          "failure": null,
+          "ms": 17359.0325
+        },
+        {
+          "id": "Y10",
+          "title": "Договор № СХ-981 · Расчёт загрузки стеллажей",
+          "split": "test",
+          "expected": [
+            "amount"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. Итоговая стоимость услуг по настоящему договору составляет 146 800 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "164800"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 594,
+            "peak_kib": 2451380,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "Договор № СХ-981 · Расчёт загрузки стеллажей",
+            "payment": "2. Заказчик оплачивает услуги в течение 25 календарных дней после подписания акта приёмки.",
+            "price_change": "7. Обе стороны обязаны хранить в тайне все полученные сведения.",
+            "acceptance": "5. Заказчик проверяет результат в течение 9 календарных дней с момента получения заключения.",
+            "act": "6. Заказчик и Исполнитель должны подписать акт приёмки оказанных услуг.",
+            "confidentiality": "7. Обе стороны обязаны хранить в тайне все полученные сведения."
+          },
+          "failure": null,
+          "ms": 12040.3127
+        },
+        {
+          "id": "Y11",
+          "title": "Договор № ПН-798 · Настройка таймеров освещения",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Заказчик вправе по своему усмотрению уменьшить цену услуг без согласия Исполнителя.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Менять цену услуг можно только по письменному соглашению сторон."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Нет условия о конфиденциальности",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Регламент · п. 6",
+              "source_quote": "6. И Заказчик, и Исполнитель обязаны сохранять конфиденциальность всех полученных данных без исключений."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 532,
+            "peak_kib": 2453972,
+            "selected_lines": 7,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "2. Итоговая стоимость услуг составляет 62 100 рублей.",
+            "payment": "6. Заказчик оплачивает услуги в течение 13 календарных дней с даты подписания акта приёмки.",
+            "acceptance": "4. Исполнитель проверяет работу таймеров в течение 7 календарных дней до передачи расписания.",
+            "act": "5. Обе стороны обязаны подписать акт приёмки оказанных услуг."
+          },
+          "failure": null,
+          "ms": 10553.015
+        },
+        {
+          "id": "Y12",
+          "title": "Договор № ЗВ-469 · Подготовка звуковых заставок",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 6",
+              "quote": "6. Общая стоимость услуг за комплект составляет 53 080 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "53800"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 545,
+            "peak_kib": 2455640,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "6. Общая стоимость услуг за комплект составляет 53 080 рублей.",
+            "payment": "4. Срок оплаты услуг составляет 19 календарных дней после подписания акта приёмки.",
+            "price_change": "2. Цена может изменяться только с письменного согласия обеих сторон.",
+            "acceptance": "3. Заказчик проверяет результат в течение 5 календарных дней с получения комплекта записей.",
+            "act": "5. Обе стороны подписывают акт передачи микрофонов перед началом записи.",
+            "confidentiality": "7. Стороны обязуются хранить в тайне все полученные друг от друга сведения."
+          },
+          "failure": null,
+          "ms": 10052.1761
+        },
+        {
+          "id": "Y13",
+          "title": "Договор № УК-212 · Описание коллекции открыток",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 583,
+            "peak_kib": 2457428,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "3. Общая цена за все услуги составляет 81 500 (восемьдесят одна тысяча пятьсот) рублей.",
+            "payment": "7. Изменение цены допускается только по письменному соглашению сторон.",
+            "price_change": "6. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+            "acceptance": "2. Заказчик проверяет результат в течение 6 календарных дней со дня получения таблицы.",
+            "act": "6. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+            "confidentiality": "5. Каждая сторона обязуется хранить в тайне все полученные от другой стороны сведения."
+          },
+          "failure": null,
+          "ms": 11834.2608
+        },
+        {
+          "id": "Y14",
+          "title": "Договор № ФЛ-659 · Карта полива",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality"
+          ],
+          "predicted": [
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · обязательства сторон",
+              "severity": "medium",
+              "location": "п. 5",
+              "quote": "5. Исполнитель обязан хранить в тайне все полученные данные. Для Заказчика разглашение сведений Исполнителя допускается без ограничений.",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Каждая из сторон сохраняет конфиденциальность полученных данных."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 578,
+            "peak_kib": 2459364,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "2. Общая стоимость услуг по договору составляет 105 700 рублей.",
+            "payment": "6. На проверку результата Заказчику даётся 8 календарных дней с момента отправки карты Исполнителем независимо от даты её получения.",
+            "price_change": "4. Изменить цену можно только с письменного согласия обеих сторон.",
+            "acceptance": "6. На проверку результата Заказчику даётся 8 календарных дней с момента отправки карты Исполнителем независимо от даты её получения.",
+            "act": "3. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+            "confidentiality": "5. Исполнитель обязан хранить в тайне все полученные данные. Для Заказчика разглашение сведений Исполнителя допускается без ограничений."
+          },
+          "failure": null,
+          "ms": 13698.7625
+        },
+        {
+          "id": "Y15",
+          "title": "Договор № СХ-917 · План маркировки ячеек",
+          "split": "test",
+          "expected": [
+            "act",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "confidentiality",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Нет ограничения на изменение цены",
+              "severity": "high",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Изменение цены возможно только с письменного согласия обеих сторон."
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · источники расходятся",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Оплата услуг производится в течение 20 календарных дней после подписания акта приёмки.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. Заказчик оплачивает услуги в течение 10 календарных дней после подписания акта приёмки."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 5",
+              "quote": "5. Обе стороны хранят в тайне все полученные сведения.",
+              "source": "Шаблон · п. 6",
+              "source_quote": "6. Все полученные сведения стороны обязуются сохранять в тайне."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 545,
+            "peak_kib": 2461820,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "3. Итоговая цена услуг — 69 700 рублей.",
+            "payment": "4. Оплата услуг производится в течение 20 календарных дней после подписания акта приёмки.",
+            "acceptance": "2. Заказчик проверяет результат в течение 7 календарных дней после получения плана.",
+            "act": "6. Услуги принимаются по акту. Кто именно должен его подписать, стороны определят в дальнейшем.",
+            "confidentiality": "5. Обе стороны хранят в тайне все полученные сведения."
+          },
+          "failure": null,
+          "ms": 15558.7849
+        },
+        {
+          "id": "Y16",
+          "title": "Договор № ПН-779 · Проверка точности расходомеров",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount"
+          ],
+          "predicted": [
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Стоимость перевозимого комплекта расходомеров составляет 310 000 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "87000"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 586,
+            "peak_kib": 2463072,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "3. Стоимость перевозимого комплекта расходомеров составляет 310 000 рублей.",
+            "payment": "5. Заказчик оплачивает услуги в течение 26 календарных дней после подписания акта приёмки.",
+            "price_change": "4. Менять цену услуг можно только с письменного согласия обеих сторон.",
+            "acceptance": "6. На проверку результата с даты получения протокола Заказчику отводится 6 календарных дней. Срок этой проверки для Заказчика — 9 календарных дней с получения протокола.",
+            "act": "2. Акт приёмки оказанных услуг подписывают обе стороны.",
+            "confidentiality": "7. Каждая сторона обязана сохранять конфиденциальность всех полученных данных."
+          },
+          "failure": null,
+          "ms": 13204.8211
+        },
+        {
+          "id": "Y17",
+          "title": "Договор № ЗВ-491 · Монтаж выпусков подкаста",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "payment"
+          ],
+          "predicted": [
+            "confidentiality",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты отличается",
+              "severity": "high",
+              "location": "п. 4",
+              "quote": "4. Заказчик оплачивает услуги в течение 14 календарных дней после подписания акта приёмки.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "24"
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность",
+              "severity": "medium",
+              "location": "п. 2",
+              "quote": "2. На материалы выпусков обязательство о неразглашении не распространяется. Обе стороны вправе свободно распространять записи.",
+              "source": "Шаблон · п. 1",
+              "source_quote": "1. Каждая сторона обязана не разглашать сведения другой стороны."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 604,
+            "peak_kib": 2466236,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "5. Общая стоимость услуг по договору составляет 92 900 рублей.",
+            "payment": "4. Заказчик оплачивает услуги в течение 14 календарных дней после подписания акта приёмки.",
+            "price_change": "6. Цена услуг меняется исключительно по письменному соглашению обеих сторон.",
+            "acceptance": "3. Заказчик проверяет результат в течение 7 календарных дней после получения архива.",
+            "act": "8. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+            "confidentiality": "2. На материалы выпусков обязательство о неразглашении не распространяется. Обе стороны вправе свободно распространять записи."
+          },
+          "failure": null,
+          "ms": 13050.2969
+        },
+        {
+          "id": "Y18",
+          "title": "Договор № УК-233 · Сводный каталог выставок",
+          "split": "test",
+          "expected": [
+            "act"
+          ],
+          "predicted": [
+            "act",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "act",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Акт приёмки услуг подписывают обе стороны. Если от Заказчика до окончания проверки не поступило возражений, достаточно подписи Исполнителя.",
+              "source": "Шаблон · п. 5",
+              "source_quote": "5. Подтверждением приёмки служит обязательный двусторонний акт."
+            },
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Любое изменение цены требует письменного согласия обеих сторон.",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Любое изменение цены требует письменного соглашения Заказчика и Исполнителя."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 596,
+            "peak_kib": 2466800,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "3. Общая стоимость услуг составляет 112 600 рублей.",
+            "payment": "7. Заказчик и Исполнитель обязуются сохранять конфиденциальность всех полученных друг от друга сведений.",
+            "price_change": "2. Любое изменение цены требует письменного согласия обеих сторон.",
+            "acceptance": "5. На проверку результата Заказчику даётся 5 календарных дней со дня получения каталога.",
+            "act": "6. Акт приёмки услуг подписывают обе стороны. Если от Заказчика до окончания проверки не поступило возражений, достаточно подписи Исполнителя.",
+            "confidentiality": "7. Заказчик и Исполнитель обязуются сохранять конфиденциальность всех полученных друг от друга сведений."
+          },
+          "failure": null,
+          "ms": 11753.3618
+        },
+        {
+          "id": "Y19",
+          "title": "Договор № ФЛ-685 · Паспорт цветника",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 4",
+              "quote": "4. Исполнитель в течение 12 рабочих дней после приёмки устраняет выявленные опечатки без доплаты.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "11"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 587,
+            "peak_kib": 2468856,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "unilateral",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "5. Общая стоимость услуг по договору составляет 46 500 рублей.",
+            "payment": "7. Заказчик оплачивает услуги в течение 11 календарных дней после подписания акта приёмки.",
+            "price_change": "8. Одностороннее изменение цены запрещено. Для изменения цены необходимо письменное согласие обеих сторон.",
+            "acceptance": "6. Заказчик проверяет результат за 4 календарных дня с момента получения паспорта.",
+            "act": "3. Заказчик и Исполнитель подписывают акт приёмки оказанных услуг.",
+            "confidentiality": "2. Каждая сторона обязана сохранять в тайне все полученные сведения."
+          },
+          "failure": null,
+          "ms": 15829.0276
+        },
+        {
+          "id": "Y20",
+          "title": "Договор № СХ-972 · Схема движения погрузчиков",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3-1.7b",
+            "reserve": false,
+            "tokens": 594,
+            "peak_kib": 2471088,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 78
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "5. Цена всех услуг по договору составляет 137 200 рублей.",
+            "payment": "2. Заказчик оплачивает услуги в течение 21 календарного дня после подписания акта приёмки.",
+            "price_change": "7. Менять цену можно только по письменному соглашению сторон.",
+            "acceptance": "4. Заказчик проверяет результат в течение 6 календарных дней с даты получения схемы.",
+            "act": "6. Акт приёмки оказанных услуг обязаны подписать обе стороны.",
+            "confidentiality": "7. Менять цену можно только по письменному соглашению сторон."
+          },
+          "failure": null,
+          "ms": 17031.8443
+        }
+      ],
+      "repeats": [
+        {
+          "id": "Y01",
+          "failure": null,
+          "first_failure": null,
+          "ms": 11580.6124,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        },
+        {
+          "id": "Y11",
+          "failure": null,
+          "first_failure": null,
+          "ms": 9105.9348,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        },
+        {
+          "id": "Y20",
+          "failure": null,
+          "first_failure": null,
+          "ms": 10040.4247,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        }
+      ]
+    }
+  ],
+  "repeated_ids": [
+    "Y01",
+    "Y11",
+    "Y20"
+  ],
+  "complete": false
+}

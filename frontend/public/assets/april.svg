@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 152">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#f6b6ff" stop-opacity=".75"/><stop offset="1" stop-color="#d8b8ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="red" x2=".8" y2=".6">
+      <stop stop-color="#ff796c"/><stop offset=".5" stop-color="#ff3d64"/><stop offset="1" stop-color="#b42171"/>
+    </linearGradient>
+    <linearGradient id="violet" x2=".3" y2=".9">
+      <stop stop-color="#a383ff"/><stop offset=".6" stop-color="#8247e5"/><stop offset="1" stop-color="#46258b"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".7" y2=".65">
+      <stop stop-color="#fff5a2"/><stop offset=".6" stop-color="#ffce3c"/><stop offset="1" stop-color="#ff8428"/>
+    </linearGradient>
+    <g id="bell">
+      <circle r="12" fill="url(#gold)" stroke="#fa8e37" stroke-width="1.5"/>
+      <circle cx="-4" cy="-4" r="3" fill="#ffffcd"/>
+      <path d="M4 1 7 9" stroke="#9e4251" stroke-width="2.5"/><circle cx="4" cy="1" r="2.5" fill="#9e4251"/>
+    </g>
+    <g id="flags">
+      <path d="M0 0 20 34 28 11ZM91 22 107 49 120 22ZM184 13 209 33 209 4Z" fill="#fc5173"/>
+      <path d="M32 12 51 41 59 19ZM123 22 143 47 153 20Z" fill="#ffc638"/>
+      <path d="M63 18 76 48 89 22ZM154 20 173 42 181 15Z" fill="#11b7b1"/>
+      <path d="M-6-4Q98 46 217 2" stroke="#7f61c4" stroke-width="3" fill="none"/>
+    </g>
+    <path id="star" d="M0-12 4-4 13-4 6 2 8 11 0 7-8 11-6 2-13-4-4-4Z"/>
+    <path id="diamond" d="M0-9 7 0 0 9-7 0Z"/>
+    <path id="ribbon" d="M0 0Q-16 20-6 25C8 32 16 15 0 20Q-11 24 6 51" fill="none" stroke-width="6" stroke-linecap="round"/>
+  </defs>
+  <ellipse cx="296" cy="75" rx="248" ry="74" fill="url(#glow)"/>
+  <use xlink:href="#flags" transform="translate(33 35) scale(.8) rotate(-5)"/>
+  <use xlink:href="#flags" transform="translate(566 29) scale(-.8 .8) rotate(-2)"/>
+  <path d="M0 133Q97 73 197 108T398 110Q490 77 600 130V152H0Z" fill="#b5a2f6"/>
+  <path d="M0 132Q96 105 165 118T348 125T510 108Q561 116 600 138V152H0Z" fill="#8b67da"/>
+  <path d="M0 141Q127 113 235 135T474 133T600 140V152H0Z" fill="#6249bf"/>
+  <path d="M96 143Q190 128 270 149T477 142" stroke="#fddc73" stroke-width="4" stroke-dasharray="6 16" fill="none"/>
+  <g fill="#1ab7b4">
+    <use xlink:href="#star" transform="translate(233 24) rotate(-15) scale(.68)"/>
+    <use xlink:href="#star" transform="translate(426 73) rotate(-17) scale(.78)"/>
+    <g class="april-ribbon">
+      <use xlink:href="#ribbon" transform="translate(193 64) rotate(-18) scale(.9)" stroke="#0cb7ad"/>
+    </g>
+    <path class="april-confetti" d="M152 95 161 89 167 98 157 105ZM389 16 397 21 393 30 382 26Z"/>
+  </g>
+  <g fill="#ff5279">
+    <use xlink:href="#star" transform="translate(208 46) rotate(23) scale(.55)"/>
+    <use xlink:href="#star" transform="translate(520 99) rotate(15) scale(.68)"/>
+    <g class="april-ribbon april-ribbon-right">
+      <use xlink:href="#ribbon" transform="translate(458 66) rotate(28)" stroke="#fa5b7c"/>
+    </g>
+    <path class="april-confetti april-confetti-high" d="M92 88 102 81 110 89 100 97ZM147 26 154 12 162 16 156 29Z"/>
+  </g>
+  <g fill="#ffb535">
+    <use xlink:href="#star" transform="translate(407 104) rotate(20)"/>
+    <use xlink:href="#star" transform="translate(177 116) rotate(-24)"/>
+    <circle cx="117" cy="101" r="4"/><circle cx="330" cy="15" r="5"/>
+    <circle cx="445" cy="20" r="4"/><circle cx="374" cy="121" r="6"/>
+  </g>
+  <ellipse cx="304" cy="141" rx="97" ry="9" fill="#442398" opacity=".6"/>
+  <g class="april-cap">
+    <g transform="translate(300 84) rotate(-7)">
+      <path d="M-59 26C-60-14-86-27-99-6C-98-53-42-68-10-12L0 32Z" fill="url(#red)"/>
+      <path d="M-96-19Q-54-80-31 16L-52 29Q-57-28-96-19" fill="#ff6774" opacity=".75"/>
+      <path d="M59 26C65-17 86-27 100-7C99-63 39-66 12-29L-2 34Z" fill="url(#violet)"/>
+      <path d="M98-18Q80-44 66-37Q41-28 33 24L12 21Q43-84 98-18" fill="#b085ff"/>
+      <path d="M-27 23C-36-41-15-72 29-65C51-61 54-45 54-33C25-56 26-9 27 21Z" fill="url(#gold)"/>
+      <path d="M54-34C39-79-11-46-5 25L27 23Q21-54 54-34" fill="#ff9334"/>
+      <path d="M-39-22Q-55-39-72-38M-18-26Q-11-49 8-54M70-41Q80-41 88-32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      <use class="april-bell" xlink:href="#bell" x="-99" y="-6"/><use class="april-bell april-bell-right" xlink:href="#bell" x="100" y="-7"/>
+      <use xlink:href="#bell" x="54" y="-34"/>
+      <path d="M-64 19Q0 3 65 19L65 47Q0 31-64 47Z" fill="#3c2a89"/>
+      <path d="M-64 19Q0 3 65 19M-64 47Q0 31 65 47" fill="none" stroke="#ffca44" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#f3edff"><use xlink:href="#diamond" x="-42" y="28"/><use xlink:href="#diamond" y="25"/><use xlink:href="#diamond" x="42" y="28"/></g>
+      <g fill="#ff6c78"><use xlink:href="#diamond" x="-21" y="26"/><use xlink:href="#diamond" x="21" y="26"/></g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+.policy-page,.editions,.edition-detail,.policy-main {
+  display:flex;flex-direction:column;gap:18px;min-width:0;
+}
+.policy-page .editions {gap:12px}
+.policy-main {padding:clamp(18px,3vw,30px)}
+.policy-main h2 {font-size:21px;letter-spacing:-.03em}
+.policy-title {display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.policy-title .btn {margin-left:auto}
+.policy-symbol {display:grid;place-items:center;color:var(--blue);background:var(--soft);width:48px;height:48px;border-radius:14px}
+.policy-title .subtle,.policy-form h3+.subtle {margin-top:5px}
+.policy-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:0}
+.policy-summary:empty {display:none}
+.policy-summary > div {padding:14px;border:1px solid var(--border);border-radius:11px;display:grid;gap:8px}
+.policy-summary dt {font-size:13px;color:var(--muted)}
+.policy-summary dd {font-size:18px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-weight:650;margin:0;overflow-wrap:anywhere}
+.policy-tags,.edition-stamp {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.policy-tags {margin-top:10px}
+.policy-tags span,.edition-state {background:var(--soft);border-radius:8px;padding:5px 9px;font-size:13px;font-weight:550;color:var(--blue)}
+.edition-state.active {background:color-mix(in srgb,var(--positive) 11%,transparent);color:var(--positive)}
+.edition-state.archived {background:color-mix(in srgb,var(--muted) 11%,transparent);color:var(--muted)}
+.edition-stamp time {font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+.edition-entry {border-radius:12px;border:1px solid var(--border);min-width:0}
+.edition-entry summary {list-style:none;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+.edition-entry summary::-webkit-details-marker {display:none}
+.edition-entry[open] summary > svg {transform:rotate(180deg)}
+.edition-entry summary > svg {flex-shrink:0;color:var(--muted)}
+.edition-detail {border-top:1px solid var(--border);padding:17px 18px;overflow-wrap:anywhere;gap:12px}
+.edition-detail .text-button {align-self:flex-start;text-align:left}
+.edition-detail .library-text {max-height:34vh;overflow:auto;overscroll-behavior:contain}
+.policy-grid,.policy-choices,.edition-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.policy-grid input,.edition-controls input,.edition-controls select {width:100%;min-width:0}
+.policy-toggle {display:flex;gap:9px;min-height:32px;align-items:center;font-size:14px;font-weight:510;cursor:pointer}
+.policy-toggle input {width:17px;height:17px;flex:none;accent-color:var(--blue);cursor:pointer}
+.policy-form {margin:0;gap:22px}
+.policy-choices {gap:6px 16px}
+.policy-form .edition-controls {border-bottom:1px solid var(--border);padding-bottom:18px}
+@media(max-width:780px){
+  .policy-title .btn {margin:0}
+  .library-shelf .library-tools {flex-wrap:wrap}
+}
+@media(max-width:590px){
+  .policy-grid,.policy-choices,.edition-controls {grid-template-columns:minmax(0,1fr)}
+  .policy-title .btn {width:100%}
+  .policy-title {gap:12px}
+  .policy-symbol {display:none}
+  .edition-entry summary,.edition-detail {padding:12px}
+  .library-tools .tabs {justify-content:space-between}
+  .library-shelf .library-tools .tabs button {font-size:13px;padding:0 2px;gap:3px}
+  .library-tools .tabs span {font-size:11px;padding:3px;min-width:18px}
+}
+@media(max-width:385px){
+  .library-shelf .library-tools .tabs button {font-size:12px}
+  .library-shelf .library-tools .tabs span {display:none}
+}

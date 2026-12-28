@@ -1,0 +1,93 @@
+{
+  "script": "13de426b1b71912ac708f419c00fe2e58295f64023a5b79ba5e5a464c004440a",
+  "code": "efcf75583fdacb692a5d2b0d6cc75d50c7f49af3f3adc07be1e18b6910c55d84",
+  "dataset": "194d74218f95e0068192fed158e4023f279601baed698bf006fcbdbf5a9feca3",
+  "events": [
+    {
+      "phase": "probe",
+      "step": 0,
+      "model": "qwen/qwen4-35b-a3b",
+      "id": "probe",
+      "sent": true,
+      "pending": false,
+      "started": "2026-12-28T00:48:21.309050+00:00",
+      "bytes": 3816,
+      "request_sha256": "1a8fa6fb6dfe979073018a6a3172aa13f33e924f5d6df007b6497bb5d3e1e936",
+      "http": 200,
+      "prompt_tokens": 606,
+      "completion_tokens": 133,
+      "usd": 4.212e-05,
+      "error": "ValueError",
+      "api_ms": 2198.141,
+      "row": {
+        "id": "probe",
+        "title": "Договор оказания услуг № 25-У",
+        "split": "dev",
+        "expected": [],
+        "predicted": [],
+        "unscored": [],
+        "clarifications": [],
+        "evidence": [],
+        "mode": "fallback",
+        "runtime": {},
+        "warning": "Проверка с ИИ недоступна. Договор проверен по правилам.",
+        "pointers": {},
+        "failure": "Проверка с ИИ недоступна. Договор проверен по правилам.",
+        "ms": 2540.9397
+      }
+    },
+    {
+      "phase": "probe",
+      "step": 0,
+      "model": "deepseek/deepseek-v4.1-flash",
+      "id": "probe",
+      "sent": true,
+      "pending": false,
+      "started": "2026-12-28T00:48:24.232887+00:00",
+      "bytes": 3826,
+      "request_sha256": "99f17a202cd6efa8d8b1bf274acd4dd570c772e9003b0a9862e06f48d4ff4e4b",
+      "http": 200,
+      "prompt_tokens": 671,
+      "completion_tokens": 82,
+      "usd": 0.00011705,
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "api_ms": 1939.226,
+      "row": {
+        "id": "probe",
+        "title": "Договор оказания услуг № 25-У",
+        "split": "dev",
+        "expected": [],
+        "predicted": [],
+        "unscored": [],
+        "clarifications": [],
+        "evidence": [],
+        "mode": "llm",
+        "runtime": {
+          "model_id": "deepseek/deepseek-v4.1-flash",
+          "semantic": {
+            "trigger": "signed",
+            "pricing": "mutual",
+            "document": "required",
+            "privacy": "mutual"
+          }
+        },
+        "warning": "",
+        "pointers": {
+          "amount": "2.1. Общая стоимость услуг составляет 480 000 рублей.",
+          "payment": "2.2. Заказчик оплачивает услуги в течение 30 календарных дней после подписания акта.",
+          "price_change": "2.3. Цена может быть изменена только по письменному соглашению сторон.",
+          "acceptance": "3.1. Срок приёмки составляет 5 календарных дней со дня получения отчёта.",
+          "act": "3.3. Стороны оформляют приёмку двусторонним актом оказанных услуг.",
+          "confidentiality": "4.1. Стороны обязуются не раскрывать третьим лицам сведения о проекте без письменного согласия другой стороны."
+        },
+        "failure": null,
+        "ms": 1967.183
+      }
+    }
+  ]
+}

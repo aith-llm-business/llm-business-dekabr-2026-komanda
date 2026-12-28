@@ -1,0 +1,2985 @@
+{
+  "billing": {
+    "total_usd": "0.0083736671",
+    "limit": "0.50",
+    "journals": {
+      "remote-y.json": {
+        "requests": 2,
+        "usd": "0.00015917",
+        "rejected": 1
+      },
+      "paired-y.json": {
+        "requests": 46,
+        "usd": "0.0029203349",
+        "rejected": 0
+      },
+      "direct-z.json": {
+        "requests": 26,
+        "usd": "0.0031445004",
+        "rejected": 5
+      },
+      "numbering-api.json": {
+        "requests": 34,
+        "usd": "0.0021496618",
+        "rejected": 0
+      }
+    }
+  },
+  "series": {
+    "y": {
+      "methods": {
+        "baseline": {
+          "name": "Ключевые слова",
+          "count": 20,
+          "n_true": 30,
+          "tp": 19,
+          "fp": 44,
+          "fn": 11,
+          "tn": 46,
+          "precision": 0.30158730158730157,
+          "recall": 0.6333333333333333,
+          "f1": 0.40860215053763443,
+          "by_code": {
+            "payment": {
+              "tp": 3,
+              "fp": 10,
+              "fn": 2,
+              "tn": 5,
+              "precision": 0.23076923076923078,
+              "recall": 0.6,
+              "f1": 0.3333333333333333
+            },
+            "amount": {
+              "tp": 4,
+              "fp": 6,
+              "fn": 1,
+              "tn": 9,
+              "precision": 0.4,
+              "recall": 0.8,
+              "f1": 0.5333333333333333
+            },
+            "acceptance": {
+              "tp": 4,
+              "fp": 9,
+              "fn": 1,
+              "tn": 6,
+              "precision": 0.3076923076923077,
+              "recall": 0.8,
+              "f1": 0.4444444444444444
+            },
+            "act": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "tn": 15,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "confidentiality": {
+              "tp": 3,
+              "fp": 7,
+              "fn": 2,
+              "tn": 8,
+              "precision": 0.3,
+              "recall": 0.6,
+              "f1": 0.4
+            },
+            "price_change": {
+              "tp": 5,
+              "fp": 12,
+              "fn": 0,
+              "tn": 3,
+              "precision": 0.29411764705882354,
+              "recall": 1.0,
+              "f1": 0.45454545454545453
+            }
+          },
+          "exact": 0,
+          "typed": null,
+          "financial_fn": 3,
+          "clean": 5,
+          "clean_fp": 5,
+          "calls_fallback": [],
+          "errors": [
+            {
+              "id": "Y01",
+              "missed": [],
+              "extra": [
+                "confidentiality",
+                "payment",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y02",
+              "missed": [
+                "confidentiality"
+              ],
+              "extra": [
+                "acceptance"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y03",
+              "missed": [
+                "amount"
+              ],
+              "extra": [
+                "acceptance",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y04",
+              "missed": [
+                "acceptance",
+                "act"
+              ],
+              "extra": [
+                "amount",
+                "payment",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y05",
+              "missed": [],
+              "extra": [
+                "amount",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [
+                "confidentiality"
+              ],
+              "extra": [
+                "acceptance"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y07",
+              "missed": [],
+              "extra": [
+                "acceptance",
+                "amount",
+                "confidentiality",
+                "payment",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y08",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y09",
+              "missed": [
+                "payment"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y10",
+              "missed": [],
+              "extra": [
+                "acceptance",
+                "confidentiality",
+                "payment",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [],
+              "extra": [
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "acceptance",
+                "confidentiality",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y13",
+              "missed": [],
+              "extra": [
+                "amount",
+                "confidentiality",
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y14",
+              "missed": [],
+              "extra": [
+                "payment",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [
+                "act",
+                "payment"
+              ],
+              "extra": [
+                "acceptance",
+                "amount",
+                "confidentiality"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y16",
+              "missed": [],
+              "extra": [
+                "payment",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y17",
+              "missed": [],
+              "extra": [
+                "acceptance",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y18",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "acceptance",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y19",
+              "missed": [],
+              "extra": [
+                "confidentiality",
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y20",
+              "missed": [],
+              "extra": [
+                "amount",
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": null,
+          "found": 0,
+          "cited": 23,
+          "missing": 7,
+          "correct_missing": 0,
+          "grounded": null,
+          "p50_ms": 0.1563,
+          "p95_ms": 0.2268,
+          "first_ms": 0.505
+        },
+        "rules": {
+          "name": "Правила",
+          "count": 20,
+          "n_true": 30,
+          "tp": 25,
+          "fp": 5,
+          "fn": 5,
+          "tn": 85,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334,
+          "by_code": {
+            "payment": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "amount": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 0,
+              "tn": 13,
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333334
+            },
+            "acceptance": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 3,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714
+            },
+            "act": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 2,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75
+            },
+            "confidentiality": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "price_change": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            }
+          },
+          "exact": 11,
+          "typed": 9,
+          "financial_fn": 0,
+          "clean": 5,
+          "clean_fp": 2,
+          "calls_fallback": [],
+          "errors": [
+            {
+              "id": "Y01",
+              "missed": [],
+              "extra": [
+                "amount"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "acceptance",
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y05",
+              "missed": [],
+              "extra": [
+                "amount"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y08",
+              "missed": [],
+              "extra": [],
+              "kind": [],
+              "point": [
+                "acceptance"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [
+                "act"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y14",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "confidentiality"
+              ],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y16",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "amount"
+              ],
+              "point": [
+                "amount"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y18",
+              "missed": [],
+              "extra": [
+                "price_change"
+              ],
+              "kind": [
+                "act"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y19",
+              "missed": [],
+              "extra": [
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 19,
+          "found": 20,
+          "cited": 23,
+          "missing": 7,
+          "correct_missing": 3,
+          "grounded": 22,
+          "p50_ms": 9.5443,
+          "p95_ms": 10.6911,
+          "first_ms": 34.0
+        },
+        "qwen3-1.7b": {
+          "name": "Qwen3 1.7B + правила",
+          "count": 20,
+          "n_true": 30,
+          "tp": 25,
+          "fp": 4,
+          "fn": 5,
+          "tn": 86,
+          "precision": 0.8620689655172413,
+          "recall": 0.8333333333333334,
+          "f1": 0.847457627118644,
+          "by_code": {
+            "payment": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "amount": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "acceptance": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 3,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714
+            },
+            "act": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 2,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75
+            },
+            "confidentiality": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "price_change": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            }
+          },
+          "exact": 12,
+          "typed": 10,
+          "financial_fn": 0,
+          "clean": 5,
+          "clean_fp": 2,
+          "calls_fallback": [
+            "Y03"
+          ],
+          "errors": [
+            {
+              "id": "Y01",
+              "missed": [],
+              "extra": [
+                "amount"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "acceptance",
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y08",
+              "missed": [],
+              "extra": [],
+              "kind": [],
+              "point": [
+                "acceptance"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [
+                "act"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y14",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "confidentiality"
+              ],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y16",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "amount"
+              ],
+              "point": [
+                "amount"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y18",
+              "missed": [],
+              "extra": [
+                "price_change"
+              ],
+              "kind": [
+                "act"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y19",
+              "missed": [],
+              "extra": [
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 19,
+          "found": 20,
+          "cited": 23,
+          "missing": 7,
+          "correct_missing": 3,
+          "grounded": 22,
+          "p50_ms": 13757.926449999999,
+          "p95_ms": 21704.65,
+          "first_ms": 25544.273,
+          "pointers": {
+            "contracts": 19,
+            "correct": 95,
+            "predicted": 110,
+            "expected": 107,
+            "f1": 0.8755760368663594
+          },
+          "repeats": 3,
+          "valid": 3,
+          "stable": 3,
+          "completed": 19,
+          "success_f1": 0.8363636363636363,
+          "tokens": {
+            "prompt_tokens": [
+              587,
+              632
+            ],
+            "completion_tokens": [
+              78,
+              78
+            ]
+          }
+        },
+        "qwen3.5-4b": {
+          "name": "Qwen3.5 4B + правила",
+          "count": 20,
+          "n_true": 30,
+          "tp": 25,
+          "fp": 5,
+          "fn": 5,
+          "tn": 85,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334,
+          "by_code": {
+            "payment": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "amount": {
+              "tp": 5,
+              "fp": 2,
+              "fn": 0,
+              "tn": 13,
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333334
+            },
+            "acceptance": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 3,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714
+            },
+            "act": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 2,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75
+            },
+            "confidentiality": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "price_change": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            }
+          },
+          "exact": 11,
+          "typed": 9,
+          "financial_fn": 0,
+          "clean": 5,
+          "clean_fp": 2,
+          "calls_fallback": [
+            "Y03"
+          ],
+          "errors": [
+            {
+              "id": "Y01",
+              "missed": [],
+              "extra": [
+                "amount"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "acceptance",
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y05",
+              "missed": [],
+              "extra": [
+                "amount"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y08",
+              "missed": [],
+              "extra": [],
+              "kind": [],
+              "point": [
+                "acceptance"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [
+                "act"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y14",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "confidentiality"
+              ],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y16",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "amount"
+              ],
+              "point": [
+                "amount"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y18",
+              "missed": [],
+              "extra": [
+                "price_change"
+              ],
+              "kind": [
+                "act"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y19",
+              "missed": [],
+              "extra": [
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 19,
+          "found": 20,
+          "cited": 23,
+          "missing": 7,
+          "correct_missing": 3,
+          "grounded": 22,
+          "p50_ms": 39324.92065,
+          "p95_ms": 50662.8927,
+          "first_ms": 56983.1076,
+          "pointers": {
+            "contracts": 19,
+            "correct": 96,
+            "predicted": 113,
+            "expected": 107,
+            "f1": 0.8727272727272727
+          },
+          "repeats": 3,
+          "valid": 3,
+          "stable": 3,
+          "completed": 19,
+          "success_f1": 0.8214285714285714,
+          "tokens": {
+            "prompt_tokens": [
+              467,
+              506
+            ],
+            "completion_tokens": [
+              89,
+              90
+            ]
+          }
+        },
+        "qwen/qwen4-35b-a3b": {
+          "name": "Qwen4 35B + правила",
+          "count": 20,
+          "n_true": 30,
+          "tp": 25,
+          "fp": 4,
+          "fn": 5,
+          "tn": 86,
+          "precision": 0.8620689655172413,
+          "recall": 0.8333333333333334,
+          "f1": 0.847457627118644,
+          "by_code": {
+            "payment": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "amount": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "acceptance": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 3,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714
+            },
+            "act": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 2,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75
+            },
+            "confidentiality": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "price_change": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            }
+          },
+          "exact": 12,
+          "typed": 10,
+          "financial_fn": 0,
+          "clean": 5,
+          "clean_fp": 2,
+          "calls_fallback": [
+            "Y03"
+          ],
+          "errors": [
+            {
+              "id": "Y01",
+              "missed": [],
+              "extra": [
+                "amount"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "acceptance",
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y08",
+              "missed": [],
+              "extra": [],
+              "kind": [],
+              "point": [
+                "acceptance"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [
+                "act"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y14",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "confidentiality"
+              ],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y16",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "amount"
+              ],
+              "point": [
+                "amount"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y18",
+              "missed": [],
+              "extra": [
+                "price_change"
+              ],
+              "kind": [
+                "act"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y19",
+              "missed": [],
+              "extra": [
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 19,
+          "found": 20,
+          "cited": 23,
+          "missing": 7,
+          "correct_missing": 3,
+          "grounded": 22,
+          "p50_ms": 1166.6173,
+          "p95_ms": 1437.3609,
+          "first_ms": 1343.5824,
+          "pointers": {
+            "contracts": 19,
+            "correct": 106,
+            "predicted": 108,
+            "expected": 107,
+            "f1": 0.986046511627907
+          },
+          "repeats": 3,
+          "valid": 3,
+          "stable": 3,
+          "completed": 19,
+          "success_f1": 0.8363636363636363,
+          "usd": "0.00062211",
+          "requests": 19,
+          "api_errors": [],
+          "tokens": {
+            "prompt_tokens": [
+              578,
+              618
+            ],
+            "completion_tokens": [
+              48,
+              90
+            ]
+          }
+        },
+        "deepseek/deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash + правила",
+          "count": 20,
+          "n_true": 30,
+          "tp": 25,
+          "fp": 4,
+          "fn": 5,
+          "tn": 86,
+          "precision": 0.8620689655172413,
+          "recall": 0.8333333333333334,
+          "f1": 0.847457627118644,
+          "by_code": {
+            "payment": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "amount": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "acceptance": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 3,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714
+            },
+            "act": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 2,
+              "tn": 15,
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75
+            },
+            "confidentiality": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            },
+            "price_change": {
+              "tp": 5,
+              "fp": 1,
+              "fn": 0,
+              "tn": 14,
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091
+            }
+          },
+          "exact": 12,
+          "typed": 10,
+          "financial_fn": 0,
+          "clean": 5,
+          "clean_fp": 2,
+          "calls_fallback": [
+            "Y03"
+          ],
+          "errors": [
+            {
+              "id": "Y01",
+              "missed": [],
+              "extra": [
+                "amount"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "acceptance",
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y08",
+              "missed": [],
+              "extra": [],
+              "kind": [],
+              "point": [
+                "acceptance"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [
+                "act"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y14",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "confidentiality"
+              ],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y16",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [],
+              "kind": [
+                "amount"
+              ],
+              "point": [
+                "amount"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y18",
+              "missed": [],
+              "extra": [
+                "price_change"
+              ],
+              "kind": [
+                "act"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y19",
+              "missed": [],
+              "extra": [
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 19,
+          "found": 20,
+          "cited": 23,
+          "missing": 7,
+          "correct_missing": 3,
+          "grounded": 22,
+          "p50_ms": 1236.95255,
+          "p95_ms": 1651.7957,
+          "first_ms": 1220.1688,
+          "pointers": {
+            "contracts": 19,
+            "correct": 71,
+            "predicted": 111,
+            "expected": 107,
+            "f1": 0.6513761467889908
+          },
+          "repeats": 3,
+          "valid": 3,
+          "stable": 3,
+          "completed": 19,
+          "success_f1": 0.8363636363636363,
+          "usd": "0.0017114960",
+          "requests": 19,
+          "api_errors": [],
+          "tokens": {
+            "prompt_tokens": [
+              644,
+              665
+            ],
+            "completion_tokens": [
+              70,
+              82
+            ]
+          }
+        }
+      },
+      "rechecked": {
+        "rules": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "typed": 15,
+          "exact": 20,
+          "grounded": 28,
+          "quoted": 23,
+          "correct_missing": 5,
+          "errors": [
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            }
+          ]
+        },
+        "qwen3-1.7b": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "typed": 15,
+          "exact": 20,
+          "grounded": 28,
+          "quoted": 23,
+          "correct_missing": 5,
+          "errors": [
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            }
+          ]
+        },
+        "qwen3.5-4b": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "typed": 15,
+          "exact": 20,
+          "grounded": 28,
+          "quoted": 23,
+          "correct_missing": 5,
+          "errors": [
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            }
+          ]
+        },
+        "qwen/qwen4-35b-a3b": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "typed": 15,
+          "exact": 20,
+          "grounded": 28,
+          "quoted": 23,
+          "correct_missing": 5,
+          "errors": [
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            }
+          ]
+        },
+        "deepseek/deepseek-v4.1-flash": {
+          "tp": 30,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "typed": 15,
+          "exact": 20,
+          "grounded": 28,
+          "quoted": 23,
+          "correct_missing": 5,
+          "errors": [
+            {
+              "id": "Y04",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y11",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Y12",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Y15",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            }
+          ]
+        }
+      }
+    },
+    "z": {
+      "methods": {
+        "baseline": {
+          "name": "Ключевые слова",
+          "count": 10,
+          "n_true": 18,
+          "tp": 9,
+          "fp": 16,
+          "fn": 9,
+          "tn": 26,
+          "precision": 0.36,
+          "recall": 0.5,
+          "f1": 0.4186046511627907,
+          "by_code": {
+            "payment": {
+              "tp": 2,
+              "fp": 3,
+              "fn": 1,
+              "tn": 4,
+              "precision": 0.4,
+              "recall": 0.6666666666666666,
+              "f1": 0.5
+            },
+            "amount": {
+              "tp": 2,
+              "fp": 3,
+              "fn": 1,
+              "tn": 4,
+              "precision": 0.4,
+              "recall": 0.6666666666666666,
+              "f1": 0.5
+            },
+            "acceptance": {
+              "tp": 1,
+              "fp": 5,
+              "fn": 2,
+              "tn": 2,
+              "precision": 0.16666666666666666,
+              "recall": 0.3333333333333333,
+              "f1": 0.2222222222222222
+            },
+            "act": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 3,
+              "tn": 7,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "confidentiality": {
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "tn": 6,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            },
+            "price_change": {
+              "tp": 2,
+              "fp": 4,
+              "fn": 1,
+              "tn": 3,
+              "precision": 0.3333333333333333,
+              "recall": 0.6666666666666666,
+              "f1": 0.4444444444444444
+            }
+          },
+          "exact": 0,
+          "typed": null,
+          "financial_fn": 3,
+          "clean": 3,
+          "clean_fp": 3,
+          "calls_fallback": [],
+          "errors": [
+            {
+              "id": "Z01",
+              "missed": [],
+              "extra": [
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z02",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "acceptance",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z03",
+              "missed": [
+                "acceptance"
+              ],
+              "extra": [
+                "amount",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z04",
+              "missed": [],
+              "extra": [
+                "acceptance",
+                "amount",
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z05",
+              "missed": [
+                "amount"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z06",
+              "missed": [
+                "confidentiality"
+              ],
+              "extra": [
+                "acceptance"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z07",
+              "missed": [],
+              "extra": [
+                "confidentiality",
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z08",
+              "missed": [
+                "act"
+              ],
+              "extra": [
+                "acceptance"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z09",
+              "missed": [
+                "acceptance",
+                "payment"
+              ],
+              "extra": [
+                "price_change"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z10",
+              "missed": [
+                "act",
+                "price_change"
+              ],
+              "extra": [
+                "acceptance",
+                "amount",
+                "payment"
+              ],
+              "kind": [],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": null,
+          "found": 0,
+          "cited": 14,
+          "missing": 4,
+          "correct_missing": 0,
+          "grounded": null,
+          "p50_ms": 0.26785,
+          "p95_ms": 0.6077,
+          "first_ms": 0.6077
+        },
+        "rules": {
+          "name": "Правила",
+          "count": 10,
+          "n_true": 18,
+          "tp": 17,
+          "fp": 0,
+          "fn": 1,
+          "tn": 42,
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "by_code": {
+            "payment": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "amount": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "acceptance": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "act": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            },
+            "confidentiality": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "price_change": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "exact": 9,
+          "typed": 6,
+          "financial_fn": 0,
+          "clean": 3,
+          "clean_fp": 0,
+          "calls_fallback": [],
+          "errors": [
+            {
+              "id": "Z02",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Z03",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "payment"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z08",
+              "missed": [
+                "act"
+              ],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 13,
+          "found": 13,
+          "cited": 14,
+          "missing": 4,
+          "correct_missing": 3,
+          "grounded": 16,
+          "p50_ms": 12.2774,
+          "p95_ms": 52.8921,
+          "first_ms": 52.8921
+        },
+        "qwen3-1.7b": {
+          "name": "Qwen3 1.7B + правила",
+          "count": 10,
+          "n_true": 18,
+          "tp": 17,
+          "fp": 0,
+          "fn": 1,
+          "tn": 42,
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "by_code": {
+            "payment": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "amount": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "acceptance": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "act": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            },
+            "confidentiality": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "price_change": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "exact": 9,
+          "typed": 6,
+          "financial_fn": 0,
+          "clean": 3,
+          "clean_fp": 0,
+          "calls_fallback": [],
+          "errors": [
+            {
+              "id": "Z02",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Z03",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "payment"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z08",
+              "missed": [
+                "act"
+              ],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 13,
+          "found": 13,
+          "cited": 14,
+          "missing": 4,
+          "correct_missing": 3,
+          "grounded": 16,
+          "p50_ms": 12360.502499999999,
+          "p95_ms": 20523.7914,
+          "first_ms": 20523.7914,
+          "pointers": {
+            "contracts": 10,
+            "correct": 50,
+            "predicted": 55,
+            "expected": 56,
+            "f1": 0.9009009009009009
+          },
+          "repeats": 3,
+          "valid": 3,
+          "stable": 3,
+          "completed": 10,
+          "success_f1": 0.9714285714285714,
+          "tokens": {
+            "prompt_tokens": [
+              564.5,
+              610
+            ],
+            "completion_tokens": [
+              78.0,
+              78
+            ]
+          }
+        },
+        "qwen3.5-4b": {
+          "name": "Qwen3.5 4B + правила",
+          "count": 10,
+          "n_true": 18,
+          "tp": 17,
+          "fp": 0,
+          "fn": 1,
+          "tn": 42,
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "by_code": {
+            "payment": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "amount": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "acceptance": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "act": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            },
+            "confidentiality": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "price_change": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "exact": 9,
+          "typed": 6,
+          "financial_fn": 0,
+          "clean": 3,
+          "clean_fp": 0,
+          "calls_fallback": [],
+          "errors": [
+            {
+              "id": "Z02",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Z03",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "payment"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z08",
+              "missed": [
+                "act"
+              ],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 13,
+          "found": 13,
+          "cited": 14,
+          "missing": 4,
+          "correct_missing": 3,
+          "grounded": 16,
+          "p50_ms": 20521.428350000002,
+          "p95_ms": 26406.1026,
+          "first_ms": 26406.1026,
+          "pointers": {
+            "contracts": 10,
+            "correct": 51,
+            "predicted": 57,
+            "expected": 56,
+            "f1": 0.9026548672566371
+          },
+          "repeats": 3,
+          "valid": 3,
+          "stable": 3,
+          "completed": 10,
+          "success_f1": 0.9714285714285714,
+          "tokens": {
+            "prompt_tokens": [
+              452.0,
+              486
+            ],
+            "completion_tokens": [
+              89.0,
+              89
+            ]
+          }
+        },
+        "qwen/qwen4-35b-a3b": {
+          "name": "Qwen4 35B · четыре входа",
+          "count": 10,
+          "n_true": 18,
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "tn": 42,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "by_code": {
+            "payment": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "amount": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "acceptance": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "act": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "confidentiality": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "price_change": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "exact": 10,
+          "typed": 6,
+          "financial_fn": 0,
+          "clean": 3,
+          "clean_fp": 0,
+          "calls_fallback": [
+            "Z03",
+            "Z09"
+          ],
+          "errors": [
+            {
+              "id": "Z02",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Z03",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "payment"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z05",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "amount"
+              ],
+              "point": [
+                "amount"
+              ],
+              "source": []
+            },
+            {
+              "id": "Z10",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act",
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 13,
+          "found": 14,
+          "cited": 14,
+          "missing": 4,
+          "correct_missing": 3,
+          "grounded": 16,
+          "p50_ms": 1577.18265,
+          "p95_ms": 3041.56,
+          "first_ms": 1934.372,
+          "repeats": 3,
+          "valid": 1,
+          "stable": 1,
+          "completed": 8,
+          "success_f1": 1.0,
+          "usd": "0.00056896",
+          "requests": 10,
+          "api_errors": [
+            "Z03",
+            "Z09"
+          ],
+          "tokens": {
+            "prompt_tokens": [
+              912.5,
+              955
+            ],
+            "completion_tokens": [
+              60.0,
+              83
+            ]
+          }
+        },
+        "deepseek/deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash · четыре входа",
+          "count": 10,
+          "n_true": 18,
+          "tp": 17,
+          "fp": 0,
+          "fn": 1,
+          "tn": 42,
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "by_code": {
+            "payment": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "amount": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            },
+            "acceptance": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "act": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "confidentiality": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "price_change": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "tn": 7,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            }
+          },
+          "exact": 9,
+          "typed": 8,
+          "financial_fn": 1,
+          "clean": 3,
+          "clean_fp": 0,
+          "calls_fallback": [],
+          "errors": [
+            {
+              "id": "Z02",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Z05",
+              "missed": [
+                "amount"
+              ],
+              "extra": [],
+              "kind": [],
+              "point": [],
+              "source": []
+            }
+          ],
+          "quoted": 13,
+          "found": 13,
+          "cited": 14,
+          "missing": 4,
+          "correct_missing": 3,
+          "grounded": 16,
+          "p50_ms": 1483.23685,
+          "p95_ms": 2412.9961,
+          "first_ms": 1678.9885,
+          "repeats": 3,
+          "valid": 2,
+          "stable": 1,
+          "completed": 10,
+          "success_f1": 0.9714285714285714,
+          "usd": "0.001916186",
+          "requests": 10,
+          "api_errors": [],
+          "tokens": {
+            "prompt_tokens": [
+              1017.0,
+              1079
+            ],
+            "completion_tokens": [
+              65.5,
+              85
+            ]
+          }
+        }
+      },
+      "rechecked": {
+        "rules": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "typed": 7,
+          "exact": 10,
+          "grounded": 17,
+          "quoted": 14,
+          "correct_missing": 3,
+          "errors": [
+            {
+              "id": "Z02",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Z06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z08",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            }
+          ]
+        },
+        "qwen3-1.7b": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "typed": 7,
+          "exact": 10,
+          "grounded": 17,
+          "quoted": 14,
+          "correct_missing": 3,
+          "errors": [
+            {
+              "id": "Z02",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Z06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z08",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            }
+          ]
+        },
+        "qwen3.5-4b": {
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "f1": 1.0,
+          "typed": 7,
+          "exact": 10,
+          "grounded": 17,
+          "quoted": 14,
+          "correct_missing": 3,
+          "errors": [
+            {
+              "id": "Z02",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "act"
+              ],
+              "point": [
+                "act"
+              ],
+              "source": []
+            },
+            {
+              "id": "Z06",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "price_change"
+              ],
+              "point": [],
+              "source": []
+            },
+            {
+              "id": "Z08",
+              "missed": [],
+              "extra": [],
+              "kind": [
+                "confidentiality"
+              ],
+              "point": [],
+              "source": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "numbering": {
+    "qwen3-1.7b": {
+      "original": {
+        "correct": 84,
+        "predicted": 98,
+        "expected": 95,
+        "f1": 0.8704663212435233,
+        "index_matches_number": 8,
+        "failed": 0
+      },
+      "single": {
+        "correct": 94,
+        "predicted": 98,
+        "expected": 95,
+        "f1": 0.9740932642487047,
+        "index_matches_number": 0,
+        "failed": 0
+      }
+    },
+    "qwen/qwen4-35b-a3b": {
+      "original": {
+        "correct": 94,
+        "predicted": 96,
+        "expected": 95,
+        "f1": 0.9842931937172775,
+        "index_matches_number": 0,
+        "failed": 0
+      },
+      "single": {
+        "correct": 95,
+        "predicted": 98,
+        "expected": 95,
+        "f1": 0.9844559585492227,
+        "index_matches_number": 0,
+        "failed": 0
+      }
+    },
+    "deepseek/deepseek-v4.1-flash": {
+      "original": {
+        "correct": 62,
+        "predicted": 99,
+        "expected": 95,
+        "f1": 0.6391752577319587,
+        "index_matches_number": 33,
+        "failed": 0
+      },
+      "single": {
+        "correct": 95,
+        "predicted": 99,
+        "expected": 95,
+        "f1": 0.979381443298969,
+        "index_matches_number": 0,
+        "failed": 0
+      }
+    }
+  },
+  "release_sha256": "bed474178c885b719cdea01842af70e04b027691b62d1a9c7cebf3a16cb6509b"
+}

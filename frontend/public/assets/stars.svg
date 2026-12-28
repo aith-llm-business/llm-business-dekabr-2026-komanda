@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 480">
+  <defs>
+    <path id="star" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9Z"/>
+  </defs>
+  <g fill="#fff">
+    <use xlink:href="#star" x="85" y="133"/>
+    <use xlink:href="#star" x="426" y="102" transform="rotate(10 426 102)"/>
+    <use xlink:href="#star" x="518" y="317"/>
+    <use xlink:href="#star" x="154" y="383"/>
+    <circle cx="26" cy="279" r="2"/><circle cx="490" cy="182" r="2.5"/>
+    <circle cx="310" cy="53" r="1.5"/><circle cx="417" cy="356" r="2.5"/>
+    <circle cx="141" cy="228" r="2.3"/><circle cx="226" cy="131" r="1.6"/>
+    <circle cx="72" cy="415" r="2"/><circle cx="102" cy="39" r="2"/>
+    <circle cx="169" cy="86" r="1.4"/><circle cx="538" cy="64" r="1.8"/>
+    <circle cx="561" cy="265" r="1.8"/><circle cx="289" cy="161" r="2.6"/>
+    <circle cx="449" cy="238" r="1.8"/><circle cx="64" cy="344" r="1.4"/>
+    <circle cx="490" cy="424" r="1.7"/><circle cx="71" cy="205" r="1.4"/>
+  </g>
+</svg>

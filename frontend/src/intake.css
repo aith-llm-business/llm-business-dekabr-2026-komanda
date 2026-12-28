@@ -1,0 +1,30 @@
+.page-review .overview.intake {max-width:980px;margin-inline:auto}
+.intake .page-title {padding-block:clamp(24px,4vh,42px) 25px;align-items:center;gap:12px;flex-wrap:wrap}
+.intake .draft-summary {margin-bottom:18px}
+.intake-body {padding:clamp(14px,2vw,24px)}
+.intake-drop {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;
+  min-height:clamp(320px,47vh,492px);padding:26px 12px 36px;
+  background:radial-gradient(ellipse at 50% 34%,color-mix(in srgb,var(--blue) 10%,transparent),transparent 72%),var(--soft);
+  border:1.5px dashed color-mix(in srgb,var(--blue) 52%,transparent);border-radius:14px;
+  color:var(--muted);font:inherit;font-size:14px;cursor:pointer
+}
+.intake-drop > * {pointer-events:none}
+.intake-drop strong {color:var(--text);font-size:clamp(19px,2vw,25px);letter-spacing:-.03em}
+.intake-drop .btn {margin-top:14px;padding:12px 22px}
+.intake-drop:is(:hover,:focus-visible,.over) {border-color:var(--blue);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--blue) 10%,transparent)}
+.intake-art {width:clamp(130px,21vh,196px);overflow:visible}
+.intake-other {display:flex;align-items:center;gap:16px;padding:24px 12px 2px}
+.intake-other > svg {color:var(--blue)}
+.intake-other h2 {font-size:16px}
+.intake-other p {font-size:14px;color:var(--muted);margin:4px 0 0}
+.intake-other .btn {margin-left:auto}
+@media (max-width:620px) {
+  .intake-other {padding:20px 2px 2px;display:grid;grid-template-columns:auto 1fr;gap:12px}
+  .intake-other .btn {grid-column:1/-1;width:100%}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .intake-pages,.glints {transition:transform .45s cubic-bezier(.2,.8,.2,1.3);transform-origin:center}
+  .intake-drop:is(:hover,:focus-visible,.over) .intake-pages {transform:translateY(-13px) rotate(-5deg)}
+  .intake-drop:is(:hover,:focus-visible,.over) .glints {transform:scale(1.09)}
+}

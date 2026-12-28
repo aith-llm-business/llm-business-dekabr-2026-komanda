@@ -1,0 +1,147 @@
+.account-page {
+  --account-space: clamp(18px, 2.2vw, 32px);
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-bottom: 28px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.account-page .page-title {align-items: center}
+.account-tabs {
+  padding: 0 calc(var(--account-space) - 12px);
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+  min-height: 56px;
+}
+.account-profile {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))}
+.account-profile > form {
+  display: flex;
+  flex-direction: column;
+  padding: var(--account-space);
+  gap: 18px;
+  min-width: 0;
+}
+.account-profile form + form {border-left: 1px solid var(--border)}
+.account-profile h2 {display: flex; align-items: center; gap: 10px; font-size: 20px}
+.account-profile h2 svg {color: var(--blue)}
+.account-profile dl {display: grid; margin: 0; gap: 18px; flex: 1}
+.account-profile dt {font-size: 14px; color: var(--muted)}
+.account-profile dd {margin: 5px 0 0; font-size: 16px; font-weight: 540}
+.account-profile input {width: 100%; font-size: 15px}
+.account-sessions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--border);
+  padding: 20px var(--account-space);
+}
+.account-sessions strong {font-weight: 610}
+.account-sessions > div > p {font-size: 14px; margin-top: 3px}
+.account-sessions > div > p:not(.recorded) {color: var(--muted)}
+.account-season {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .6fr) 44px;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding: 20px var(--account-space);
+}
+.account-season label {font-weight: 610; cursor: pointer}
+.account-season input[type=checkbox] {grid-row: 1; grid-column: -2}
+.season-sample {width: min(100%, 212px); height: 54px; justify-self: center; display: none}
+@media (max-width: 760px) {
+  .account-season {grid-template-columns: minmax(0, 1fr) 44px; gap: 14px}
+  .account-season .season-sample {grid-column: 1 / -1; grid-row: 2}
+}
+.account-season small {display: block; margin-top: 3px; font-size: 14px; font-weight: 420; color: var(--muted)}
+.account-season input[type=checkbox] {
+  appearance: none;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  padding: 3px;
+  border: none;
+  border-radius: 16px;
+  background: var(--muted);
+  cursor: pointer;
+}
+.account-season input:checked {background: var(--blue)}
+.account-season input::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+.account-season input:checked::before {transform: translateX(20px)}
+.account-season input:focus-visible {outline: 2px solid var(--blue); outline-offset: 3px}
+@media (forced-colors: active) {
+  .account-season input[type=checkbox] {appearance: auto; width: 24px}
+  .account-season input::before {display: none}
+}
+.account-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px}
+.account-page .recorded {font-size: 14px; font-weight: 530}
+.account-page .message {margin: 0 0 12px}
+.account-actions .message, .account-user .message {margin: 0; flex-basis: 100%}
+.account-list-head {padding: 17px var(--account-space)}
+.account-list-head + .message {margin: 0 var(--account-space) 18px}
+.account-list {margin: 0; padding: 0; list-style: none}
+.account-list li {
+  display: grid;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 16px var(--account-space);
+  border-top: 1px solid var(--border);
+}
+.account-list strong {font-weight: 610}
+.account-list .subtle {margin-top: 3px; font-size: 13px}
+.account-user {grid-template-columns: minmax(0, 1fr) auto}
+.account-user .message, .account-user .recorded {grid-column: 1 / -1; justify-self: end}
+.account-role {display: flex; gap: 12px; align-items: stretch}
+.account-role select {font-size: 14px; width: 184px}
+.account-role .btn {min-width: 148px; font-size: 14px}
+.account-event {grid-template-columns: 140px minmax(0, .8fr) minmax(0, 1.6fr)}
+.account-event time {font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted)}
+.account-event time span {display: block; font-size: 13px}
+
+@media (max-width: 760px) {
+  .account-profile {grid-template-columns: minmax(0, 1fr)}
+  .account-profile form + form {border-left: 0; border-top: 1px solid var(--border)}
+  .account-profile > form, .account-profile dl {gap: 14px}
+  .account-tabs {gap: 6px}
+  .account-user, .account-event {grid-template-columns: minmax(0, 1fr)}
+  .account-user .recorded, .account-user .message {justify-self: start}
+  .account-role {flex-wrap: wrap; gap: 8px}
+  .account-role select, .account-role .btn {flex: 1 1 160px}
+  .account-event time span {display: inline; margin-left: 4px}
+  .account-list .account-event {gap: 5px}
+  .account-page input, .account-role select {font-size: 16px}
+}
+@media (max-width: 540px) {
+  .account-page {--account-space: 14px}
+  .account-page .page-title {gap: 8px}
+  .account-page .page-title .btn {font-size: 14px; min-height: 40px; padding: 8px 11px; gap: 6px}
+  .account-tabs {min-height: 50px; padding: 0 7px; gap: 4px}
+  .account-tabs button {white-space: normal; line-height: 1.25; padding: 8px 4px; overflow-wrap: normal}
+  .account-tabs button:focus-visible {outline-offset: -3px}
+  .account-actions .btn, .account-sessions > .btn {width: 100%}
+  .account-role .btn {min-width: 0}
+}
+@media (max-width: 365px) {
+  .account-tabs {padding: 0 4px; gap: 0}
+  .account-tabs button {padding-inline: 3px}
+}
+.account-season .message {grid-column:1/-1}
+
+.account-role {align-items:center}
+.account-role .text-button {padding:8px 0}
+.account-user dialog strong {overflow-wrap:anywhere}
+@media (max-width:950px) {
+  .account-list .account-user {grid-template-columns:minmax(0,1fr)}
+  .account-user .account-role {flex-wrap:wrap}
+}

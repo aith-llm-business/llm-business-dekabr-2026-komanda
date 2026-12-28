@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" role="img" aria-labelledby="name detail">
+<title id="name">Полная стоимость проверки одного договора в первом году</title>
+<desc id="detail">Вручную — 375,00 ₽. Рабочий ПК — 289,00 ₽. Отдел — 445,39 ₽. Десять организаций — 268,61 ₽</desc>
+<rect width="1000" height="420" rx="18" fill="#fff"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#14233b" font-size="18">
+<text x="34" y="46" font-weight="700" font-size="26">Полная стоимость одной проверки в первый год</text>
+<text x="34" y="77" fill="#465772">Сценарный расчёт по разным объёмам работы, ₽ за договор</text>
+<rect x="34" y="101" width="20" height="16" rx="3" fill="#23467c"/>
+<text x="64" y="116">Работа сотрудника</text>
+<rect x="291" y="101" width="20" height="16" rx="3" fill="#40c2ad"/>
+<text x="321" y="116">Расходы на проект, включая внедрение</text>
+<text x="34" y="172">Вручную</text>
+<rect x="254" y="150" width="390.00" height="30" fill="#23467c"/>
+<rect x="644.00" y="150" width="0.00" height="30" fill="#40c2ad"/>
+<text x="964" y="172" text-anchor="end" font-weight="700">375,00 ₽</text>
+<text x="34" y="228">Рабочий ПК</text>
+<rect x="254" y="206" width="156.00" height="30" fill="#23467c"/>
+<rect x="410.00" y="206" width="144.56" height="30" fill="#40c2ad"/>
+<text x="964" y="228" text-anchor="end" font-weight="700">289,00 ₽</text>
+<text x="34" y="284">Отдел</text>
+<rect x="254" y="262" width="170.30" height="30" fill="#23467c"/>
+<rect x="424.30" y="262" width="292.90" height="30" fill="#40c2ad"/>
+<text x="964" y="284" text-anchor="end" font-weight="700">445,39 ₽</text>
+<text x="34" y="340">Десять организаций</text>
+<rect x="254" y="318" width="170.30" height="30" fill="#23467c"/>
+<rect x="424.30" y="318" width="109.05" height="30" fill="#40c2ad"/>
+<text x="964" y="340" text-anchor="end" font-weight="700">268,61 ₽</text>
+<text x="34" y="392" font-size="16" fill="#465772">Время сотрудника включает ожидание, проверку замечаний и решение.</text></g></svg>

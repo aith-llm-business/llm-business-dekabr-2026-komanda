@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Праздничное оформление · Сверка</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f4f6fa;--surface:#fff;--line:#dce4ef;--ink:#17243a;--sub:#576982;--blue:#2453d2;--tint:#e7efff}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",sans-serif}
+header{background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:15px 3vw;gap:12px}
+header img{width:34px}
+header b{font-size:23px;letter-spacing:-.04em}
+h1{font-size:16px;border-left:1px solid var(--line);padding-left:18px;margin:0 0 0 6px;font-weight:500;color:var(--sub)}
+main{margin:26px auto;max-width:1750px;width:94%;display:grid;grid-template-columns:275px minmax(0,1fr);gap:30px}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;text-align:left}
+nav{display:grid;align-content:start;gap:3px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;border-radius:10px;padding:9px 10px;font-size:15px;font-weight:500}
+nav button:hover{background:var(--surface)}
+nav button[aria-pressed=true]{color:var(--blue);background:var(--tint);font-weight:650}
+nav img{width:28px;height:24px;object-fit:contain}
+select{display:none;width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tools,fieldset,label{display:flex;align-items:center}
+.tools{gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:clamp(20px,1.8vw,28px);margin:0;line-height:1.2;letter-spacing:-.02em}
+#date{margin:5px 0 0;color:var(--sub);font-size:14px}
+.tools>div{margin-right:auto}
+fieldset{border:1px solid var(--line);background:var(--surface);padding:4px;margin:0;border-radius:12px;gap:3px;max-width:100%;min-width:0}
+label{position:relative;cursor:pointer}
+input{position:absolute;opacity:0;pointer-events:none}
+span{display:block;border-radius:8px;font-weight:600;padding:7px 12px;color:var(--sub);font-size:14px}
+input:checked+span{background:#2759d6;color:white}
+input:focus-visible+span,button:focus-visible,select:focus-visible{outline:2px solid #4d83ea;outline-offset:2px}
+section{min-width:0}
+#display{overflow:hidden;max-width:100%;margin:auto;box-shadow:0 0 0 1px var(--line),0 12px 30px #152b520c;border-radius:14px}
+iframe{display:block;transform-origin:0 0;border:0}
+@media(max-width:1170px){.tools>div{width:100%}.tools{justify-content:flex-start}}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr);max-width:900px;margin-top:16px;gap:14px}nav{display:none}select{display:block}.tools>div{width:auto}h2{display:none}#date{margin:0}.tools{gap:8px}}
+@media(max-width:770px){.tools>div{width:100%}.tools{justify-content:space-between}header{gap:8px;padding-block:10px}h1{font-size:14px;padding-left:10px}header b{font-size:20px}span{font-size:13px;padding:7px}}
+@media(max-width:470px){fieldset{flex:1 1 100%}label{flex:1;justify-content:center;text-align:center}span{width:100%;padding:7px 2px}.tools{margin-bottom:12px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1725;--surface:#182231;--line:#35445d;--ink:#e7effa;--sub:#b9c9de;--blue:#a5c4ff;--tint:#213658}}
+</style>
+<header><img src="../frontend/public/assets/mark.svg" alt=""><b>Сверка</b><h1>Праздничное оформление</h1></header>
+<main>
+  <nav aria-label="Оформление"></nav>
+  <select id="compact" aria-label="Оформление"></select>
+  <section>
+    <div class="tools">
+      <div aria-live="polite"><h2></h2><p id="date"></p></div>
+      <fieldset aria-label="Экран">
+        <label><input type="radio" name="screen" value="login" checked><span>Вход</span></label>
+        <label><input type="radio" name="screen" value="dashboard"><span>Обзор</span></label>
+        <label><input type="radio" name="screen" value="history"><span>История</span></label>
+        <label><input type="radio" name="screen" value="mobile"><span>Телефон</span></label>
+      </fieldset>
+      <fieldset aria-label="Тема">
+        <label><input type="radio" name="mode" value="light" checked><span>Светлая</span></label>
+        <label><input type="radio" name="mode" value="dark"><span>Тёмная</span></label>
+      </fieldset>
+    </div>
+    <div id="display"><iframe sandbox="allow-same-origin" title="Предпросмотр оформления" tabindex="-1"></iframe></div>
+  </section>
+</main>
+<script src="preview/season-pages.js"></script>
+<script>
+const names = {plain:"Обычное оформление",...gallery.holidays};
+const dates = {
+  plain:"Вне праздников", winter:"15 декабря – 8 января", valentine:"14 февраля",
+  maslenitsa:"С понедельника по воскресенье перед Великим постом",
+  defender:"23 февраля", march:"8 марта", april:"1 апреля",
+  space:"12 апреля · при совпадении с Пасхой — 11 апреля", easter:"Православная Пасха",
+  victory:"9 мая",russia:"12 июня",knowledge:"1 сентября",halloween:"25–31 октября",unity:"4 ноября"
+};
+const nav=document.querySelector("nav"), select=document.querySelector("#compact");
+const frame=document.querySelector("iframe"), box=document.querySelector("#display");
+const assets=new URL("../frontend/public/assets/",document.baseURI).href;
+for(const [id,title] of Object.entries(names)){
+  select.add(new Option(title,id));
+  const btn=document.createElement("button"), icon=document.createElement("img");
+  icon.src=assets+(id==="plain"?"mark":id+"-cap")+".svg";
+  icon.alt="";
+  btn.value=id;
+  btn.append(icon,title);
+  btn.onclick=()=>{select.value=id;update()};
+  nav.append(btn);
+}
+const requested=location.hash.slice(1);
+select.value=requested==="flight"?"defender":Object.hasOwn(names,requested)?requested:"winter";
+let unbind;
+if (requested==="unity") document.querySelector("input[value=history]").checked=true;
+else if (matchMedia("(max-width:600px)").matches) document.querySelector("input[value=mobile]").checked=true;
+const screen=()=>document.querySelector("input[name=screen]:checked").value;
+function size(){
+  const mobile=screen()==="mobile";
+  const w=mobile?390:1440,h=mobile?844:940;
+  const space=Math.max(480,innerHeight-box.getBoundingClientRect().top+scrollY-24);
+  const scale=Math.min(1,box.parentNode.clientWidth/w,space/h);
+  frame.width=w;frame.height=h;
+  frame.style.transform="scale("+scale+")";
+  box.style.width=w*scale+"px"; box.style.height=h*scale+"px";
+}
+function update(){
+  unbind?.();
+  unbind=null;
+  const id=select.value,mode=document.querySelector("input[name=mode]:checked").value;
+  document.querySelector("h2").textContent=names[id];
+  document.querySelector("#date").textContent=dates[id];
+  for(const button of nav.children) button.setAttribute("aria-pressed",button.value===id);
+  const key=["login","history"].includes(screen())?screen()+(mode==="dark"?"-dark":""):mode==="dark"?"dark":"dashboard";
+  const doc=frame.contentDocument, root=doc.documentElement;
+  if(doc.body.dataset.view!==key){
+    doc.body.innerHTML=gallery.templates["plain-"+key];
+    doc.body.dataset.view=key;
+  }
+  root.dataset.theme=mode;root.style.colorScheme=mode;
+  doc.body.inert=false;
+  doc.querySelectorAll(".auth-bar,.auth-right,.top,.desk-copy,.totals,.history,.page-history,.draft-summary").forEach(element=>element.inert=true);
+  if(id==="plain") delete root.dataset.season;
+  else {
+    root.dataset.season=id;
+    const pattern=["valentine","march","easter"].includes(id)?"petals":["unity","knowledge"].includes(id)?"leaves":"stars";
+    root.style.setProperty("--pattern","url(data:image/svg+xml;base64,"+gallery.patterns[pattern]+")");
+    const scene=assets+id;
+    root.style.setProperty("--holiday-cap",'url("'+scene+'-cap.svg")');
+    root.style.setProperty("--holiday-scene",'url("'+scene+'.svg")');
+    if(screen()!=="history"){
+      const panel=doc.querySelector(".auth-art,.desk-art");
+      unbind=seasonMotion.bindHolidayMotion(panel,gallery.holidays,key=>{
+        return gallery.scenes[key] ?? atob(gallery.patterns[key]);
+      });
+    }
+  }
+  size();
+}
+frame.onload=()=>{
+  update();
+  window.addEventListener("resize",size);
+  document.querySelector("main").addEventListener("change",update);
+};
+frame.srcdoc='<!doctype html><html lang="ru"><meta charset="utf-8">'+
+ ["style","theme","auth","product","season","workspace","horizon"].map(s=>'<link rel="stylesheet" href="../frontend/src/'+s+'.css">').join("")+
+ '<style>body{overflow:hidden;user-select:none}.auth-grid .doc-art{animation:none}</style><body id="root" inert></body></html>';
+</script>
+</html>

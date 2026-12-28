@@ -1,0 +1,74 @@
+.security-actions, .mfa-about > strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.security-actions {gap: 10px; min-width: 0}
+.mfa-about > strong > svg, .mfa-device > svg {color: var(--blue)}
+.mfa-badge {
+  display: inline-flex;
+  border-radius: 12px;
+  padding: 3px 9px;
+  font-size: 13px;
+  font-weight: 560;
+  background: var(--soft);
+  color: var(--muted);
+}
+.mfa-badge.active {
+  color: var(--positive);
+  background: color-mix(in srgb, currentColor 11%, transparent);
+}
+.mfa-qr {
+  display: block;
+  width: min(228px, 100%);
+  height: auto;
+  align-self: center;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  image-rendering: pixelated;
+}
+.mfa-manual {font-size: 14px}
+.mfa-manual summary {color: var(--blue); cursor: pointer; font-weight: 550; padding: 4px 0}
+.mfa-manual p {margin: 6px 0 10px; color: var(--muted)}
+.mfa-manual code, .mfa-codes {
+  display: block;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 8px;
+  font: 500 clamp(13px, 4vw, 16px)/1.8 Consolas, monospace;
+  text-align: center;
+  user-select: all;
+}
+.mfa-select {align-self: center; display: inline-flex; gap: 7px; align-items: center; padding: 6px}
+.mfa-confirm {display: flex; align-items: center; gap: 10px; cursor: pointer}
+.account-profile .mfa-confirm input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.mfa-device {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+.mfa-device + .mfa-device {padding-top: 16px; border-top: 1px solid var(--border)}
+.mfa-device small {display: block; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 3px}
+.mfa-device button {padding: 8px 0}
+@media (max-width: 540px) {
+  .security-actions {width: 100%}
+  .security-actions > .btn {width: 100%; white-space: normal; line-height: 1.3}
+}
+@media (max-width: 420px) {
+  .mfa-device {grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 10px}
+  .mfa-device > :nth-child(3) {grid-column: 2; justify-self: start}
+}

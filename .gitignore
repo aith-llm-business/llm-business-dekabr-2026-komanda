@@ -1,22 +1,51 @@
-# Добавьте правила для локальных файлов проекта, например артефактов сборки.
-# Окружение и секреты
+.venv/
 .env
 .env.*
 !.env.example
-
-# Python
 __pycache__/
 *.py[cod]
-.venv/
-venv/
 .pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+frontend/dist/
+instance/
+/models/
+*.gguf
+*.sqlite*
+*.db
+*.log
+evaluation/.runs/
+playwright-report/
+test-results/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+evaluation/*.local.json
+models/*.part
+*.dpapi
+*.sverka
+*.db-wal
+*.db-shm
+recovery-*/
+.sverka-*/
+*.svb
+.sverka-transfer-*/
+*.backups/
+
+# Данные и конфигурация только для локального компьютера
+venv/
 .mypy_cache/
 .ruff_cache/
-
-# Node.js
-node_modules/
-
-# Система и редакторы
-.DS_Store
-.idea/
-.vscode/
+*.pem
+*.pfx
+*.key
+*.bak
+*.dump
+.envrc
+*.local
+*.local.*
+/docs/Sverka-defense.zip
+/evaluation/.scratch/

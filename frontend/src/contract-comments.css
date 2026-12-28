@@ -1,0 +1,83 @@
+.contract-comment-toolbar {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 14px;
+  min-height:40px;
+  padding:4px 18px;
+  border-bottom:1px solid var(--border);
+}
+.contract-comment-toolbar .text-button {padding:6px 0}
+.contract-comment-toolbar .text-button[aria-pressed=true] {color:var(--blue)}
+.contract-comment-toolbar small {font-size:13px}
+.contract-comment-error {margin:8px 18px}
+.contract-comment-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) max-content;
+  align-items:start;
+  gap:8px;
+}
+.paragraph-comment {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  color:var(--muted);
+  min-width:32px;
+  min-height:32px;
+  padding:3px 6px;
+  border-radius:8px;
+  font:500 12px/1 system-ui,sans-serif;
+}
+.paragraph-comment:hover,
+.paragraph-comment.has-thread {
+  background:var(--soft);
+  color:var(--blue);
+}
+.contract-comments .contract-comment-excerpt {
+  overflow:auto;
+  max-height:9em;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  margin:0;
+  padding:8px 12px;
+  color:var(--muted);
+  background:var(--raised);
+  border-left:3px solid var(--border-strong,var(--border));
+  border-radius:0 6px 6px 0;
+}
+.contract-comment-messages {
+  padding:0;
+  margin:0;
+  list-style:none;
+  display:grid;
+  gap:12px;
+}
+.contract-comment-messages li {
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow-wrap:anywhere;
+}
+.contract-comment-messages li div {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:3px 12px;
+}
+.contract-comment-messages strong {font-weight:620}
+.contract-comment-messages time {font-size:13px;color:var(--muted)}
+.contract-comment-messages li p {margin-top:5px;white-space:pre-wrap}
+.contract-comments-status {display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.contract-comments-actions .btn {padding-inline:10px}
+.contract-comment-announcement {
+  position:absolute;
+  inline-size:1px;
+  block-size:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+@media (max-width: 500px) {
+  .contract-comment-toolbar {padding-inline:12px}
+  .contract-comments-actions {align-items:flex-start;gap:8px}
+}

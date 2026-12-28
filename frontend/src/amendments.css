@@ -1,0 +1,23 @@
+.amendments {padding-block:4px;overflow-wrap:anywhere}
+.amendments h3 {font-size:16px;margin:0 0 5px}
+.amendments .subtle {margin-bottom:10px;font-size:13px}
+.amendments details {border-top:1px solid var(--border)}
+.amendments details:last-child {border-bottom:1px solid var(--border)}
+.amendments summary {display:grid;align-items:center;grid-template-columns:1fr max-content 16px;gap:12px;cursor:pointer;padding:12px 2px;list-style:none;font-size:14px}
+.amendments summary::-webkit-details-marker {display:none}
+.amendments summary:hover strong {color:var(--blue)}
+.amendments summary:focus-visible {outline:2px solid var(--blue);outline-offset:-2px;border-radius:6px}
+.amendments details[open] summary > svg {transform:rotate(180deg)}
+.amendment-status {display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
+.amendment-status.applied {color:var(--positive)}
+.amendment-status.partial,.amendment-status.check {color:var(--caution)}
+.amendment-body {font-size:14px;line-height:1.55;padding:0 0 12px}
+.amendment-body dl {margin:10px 0 3px;padding:13px 15px;display:grid;gap:10px 15px;grid-template-columns:132px 1fr;border-radius:10px;background:var(--raised)}
+.amendment-body dt {font-size:13px;font-weight:600;color:var(--muted)}
+.amendment-body dd {margin:0;white-space:pre-wrap;--highlight:color-mix(in srgb,var(--blue) 16%,transparent)}
+@media(max-width:600px){
+  .amendments summary {grid-template-columns:1fr 16px;gap:4px 8px}
+  .amendments summary > svg {grid-column:2;grid-row:1/3}
+  .amendment-body dl {grid-template-columns:1fr;gap:3px}
+  .amendment-body dt:not(:first-child) {margin-top:7px}
+}

@@ -1,0 +1,74 @@
+{
+  "base": {
+    "manual_minutes": 25,
+    "success_minutes": 10,
+    "hourly_rub": 900,
+    "days": 20,
+    "hours_per_day": 8,
+    "reviewer_share_pct": 65,
+    "machine_share_pct": 55,
+    "peak_factor": 2.5,
+    "failed_attempt_minutes": 3,
+    "server_setup_rub": 3200000,
+    "server_month_rub": 65000
+  },
+  "cases": {
+    "local": {
+      "label": "Рабочий ПК",
+      "volume": 120,
+      "reviewers": 1,
+      "servers": 0,
+      "seconds_per_attempt": 30,
+      "retry_pct": 0,
+      "fallback_pct": 0,
+      "cost_per_attempt_rub": 1.5,
+      "application_setup_rub": 150000,
+      "application_month_rub": 4000,
+      "realized_pct": 100
+    },
+    "office": {
+      "label": "Отдел",
+      "volume": 1500,
+      "reviewers": 7,
+      "servers": 1,
+      "seconds_per_attempt": 20,
+      "retry_pct": 5,
+      "fallback_pct": 5,
+      "cost_per_attempt_rub": 0.5,
+      "application_setup_rub": 600000,
+      "application_month_rub": 40000,
+      "realized_pct": 80
+    },
+    "network": {
+      "label": "Десять организаций",
+      "volume": 15000,
+      "reviewers": 70,
+      "servers": 3,
+      "seconds_per_attempt": 20,
+      "retry_pct": 5,
+      "fallback_pct": 5,
+      "cost_per_attempt_rub": 0.5,
+      "application_setup_rub": 2400000,
+      "application_month_rub": 370000,
+      "realized_pct": 65
+    }
+  },
+  "sensitivity": [
+    ["База", "local", {}],
+    ["90 договоров", "local", {"volume": 90}],
+    ["150 договоров", "local", {"volume": 150}],
+    ["5 минут", "local", {"success_minutes": 5}],
+    ["15 минут", "local", {"success_minutes": 15}],
+    ["90 договоров и 15 минут", "local", {"volume": 90, "success_minutes": 15}],
+    ["Половина времени полезна", "local", {"realized_pct": 50}],
+    ["Один повтор в 10 % случаев, ручной возврат в 5 %", "local", {"retry_pct": 10, "fallback_pct": 5}],
+    ["Отдел при 120 договорах", "office", {"volume": 120}],
+    ["Отдел со свободным сервером без затрат на покупку", "office", {"server_setup_rub": 0}],
+    ["Отдел при полной отдаче времени", "office", {"realized_pct": 100}],
+    ["Сеть при 120 договорах", "network", {"volume": 120}],
+    ["Сеть при половине спроса", "network", {"volume": 7500}],
+    ["Сеть с резервом на отказ одного узла", "network", {"servers": 4, "unavailable": 1}],
+    ["В сети недоступен один узел из трёх", "network", {"unavailable": 1}],
+    ["Сеть при 30 с на попытку", "network", {"extra_seconds": 10}]
+  ]
+}

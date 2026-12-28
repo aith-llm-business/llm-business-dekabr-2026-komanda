@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 152">
+  <defs>
+    <radialGradient id="sky">
+      <stop stop-color="#b790ef" stop-opacity=".64"/><stop offset="1" stop-color="#c59df2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moon" x2="0" y2="1">
+      <stop stop-color="#fff5bb"/><stop offset="1" stop-color="#ffad58"/>
+    </linearGradient>
+    <linearGradient id="lantern" x2=".3" y2="1">
+      <stop stop-color="#ffbe47"/><stop offset="1" stop-color="#f36820"/>
+    </linearGradient>
+    <path id="bat" d="M-23-8Q-15-10-4-1L-3-7 0-3 4-6 4-1Q14-10 23-8Q14-6 16 1Q9-2 9 5Q3 3 0 10Q-4 3-10 5Q-10-1-16 1Q-15-6-23-8Z"/>
+    <path id="spark" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8Z"/>
+    <g id="tree" fill="none" stroke="#483865" stroke-linecap="round">
+      <path d="M0 0Q-12-27 4-43L-6-61-4-77M1-36 17-44 20-58M-4-20-20-32-26-44M-6-61-21-66" stroke-width="5"/>
+      <path d="M20-53 34-56M-20-32-34-32M-7-68 5-78M-24-54-21-66-32-74M20-56 12-70" stroke-width="2.8"/>
+    </g>
+    <g id="pumpkin">
+      <path d="M-2-21Q0-34 11-36" fill="none" stroke="#69543a" stroke-width="6" stroke-linecap="round"/>
+      <path fill="#eb611e" d="M0-20C-40-38-47 34 0 22C47 34 40-38 0-20Z"/>
+      <ellipse rx="23" ry="24" fill="#ff8926"/>
+      <ellipse rx="12" ry="24" fill="url(#lantern)"/>
+      <path d="M-18-1-13-12-6-3ZM18-1 13-12 6-3ZM-20 5-11 8-11 12-6 12-6 9 6 9 6 12 11 12 11 8 20 5Q2 30-20 5Z" fill="#48254b"/>
+    </g>
+    <g id="window" fill="#ffbe57">
+      <path d="M0 15V3Q5-5 10 3V15Z"/>
+      <path d="M5 0V15M0 6H10" stroke="#844060" stroke-width="1.8"/>
+    </g>
+  </defs>
+  <ellipse cx="296" cy="82" rx="268" ry="78" fill="url(#sky)"/>
+  <circle cx="296" cy="72" r="67" fill="#ffd68a" opacity=".27"/>
+  <circle cx="296" cy="72" r="56" fill="url(#moon)"/>
+  <path class="halloween-cloud" d="M228 56H287Q283 52 271 52Q265 36 246 47Q240 40 228 46Q217 43 215 54ZM304 78H395Q380 66 368 69Q348 52 332 68Q323 67 321 74Z" fill="#faf0ff" opacity=".64"/>
+  <g fill="#4a356a">
+    <g class="halloween-bat halloween-bat-west">
+      <use xlink:href="#bat" transform="translate(207 29) rotate(18) scale(.8)"/>
+    </g>
+    <g class="halloween-bat halloween-bat-moon">
+      <use xlink:href="#bat" transform="translate(260 57) rotate(-17) scale(.7)"/>
+    </g>
+    <g class="halloween-bat halloween-bat-tower">
+      <use xlink:href="#bat" transform="translate(365 27) rotate(-18) scale(.79)"/>
+    </g>
+    <g class="halloween-bat halloween-bat-east">
+      <use xlink:href="#bat" transform="translate(417 45) rotate(13) scale(.52)"/>
+    </g>
+  </g>
+  <g fill="#ea9845">
+    <use xlink:href="#spark" x="143" y="46"/><use xlink:href="#spark" x="246" y="16"/>
+    <use xlink:href="#spark" x="460" y="33"/><use xlink:href="#spark" x="519" y="71"/>
+  </g>
+  <path d="M0 114Q112 73 175 97T322 106Q492 49 600 121V152H0Z" fill="#b9a2dd"/>
+  <path d="M0 119Q134 95 221 116Q323 138 403 91T600 136V152H0Z" fill="#8066ae"/>
+  <use xlink:href="#tree" transform="translate(160 123) rotate(-13) scale(.86)"/>
+  <use xlink:href="#tree" transform="translate(478 137) rotate(13) scale(1.05)"/>
+  <g transform="translate(331 124)">
+    <path fill="#523871" d="M-63 2-59-38-23-46-15-76 13-72 14-50 47-42 57 4Z"/>
+    <path fill="#32274f" d="M-68-36-54-64-17-69-22-43ZM-31-70Q-11-86-3-113Q0-92 21-70ZM4-47 30-83 55-39Z"/>
+    <path fill="#6d4e95" d="M-3-113Q-12-85-7-70L-31-70Q-8-94-3-113ZM30-83 28-43 4-47Z"/>
+    <path fill="#392657" d="M-16 0-18-29 1-49 23-28 25 0ZM-52-54-55-77H-44V-56Z"/>
+    <path d="M-25-24-1-51 28-24" stroke="#906cc6" stroke-width="5" fill="none"/>
+    <use class="halloween-window" xlink:href="#window" x="-7" y="-64"/>
+    <use class="halloween-window halloween-window-left" xlink:href="#window" x="-52" y="-31"/>
+    <use xlink:href="#window" x="-33" y="-33"/>
+    <use class="halloween-window halloween-window-right" xlink:href="#window" x="32" y="-31"/>
+    <circle cx="0" cy="-33" r="5" fill="#fcb347"/>
+    <path fill="#ffae4b" d="M-9 0V-15Q0-28 9-15V0Z"/>
+  </g>
+  <path d="M0 140Q105 104 189 125T304 117Q371 103 431 124T600 126V152H0Z" fill="#463261"/>
+  <path d="M330 116Q306 127 351 131T313 152H373Q395 139 366 134T339 116Z" fill="#9772b8"/>
+  <g stroke="#3b2b58" stroke-width="5" fill="none">
+    <path d="M366 107 435 122M372 99 366 126M390 103 385 131M411 106 404 131M433 113 426 137"/>
+  </g>
+  <use xlink:href="#pumpkin" transform="translate(219 110) rotate(7) scale(1.17)"/>
+  <use xlink:href="#pumpkin" transform="translate(268 125) rotate(-9) scale(.8)"/>
+  <use xlink:href="#pumpkin" transform="translate(427 132) rotate(11) scale(.56)"/>
+  <g fill="#fff3ba">
+    <use xlink:href="#spark" x="189" y="76"/><use xlink:href="#spark" x="393" y="67"/>
+    <circle cx="438" cy="92" r="2"/><circle cx="100" cy="99" r="3"/><circle cx="164" cy="30" r="2"/>
+  </g>
+</svg>

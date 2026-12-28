@@ -1,0 +1,82 @@
+.theme-button {color:var(--muted);margin:0 -8px;flex-shrink:0}
+.theme-button:hover {color:var(--blue)}
+.top-inner .theme-button {margin-left:auto}
+@media(max-width:930px) {
+  .avatar {display:none}
+}
+@media(min-width:761px) and (max-width:885px) {
+  .top-inner {gap:12px}
+  nav {gap:0}
+  .brand {margin-right:0}
+}
+@media(max-width:760px) {
+  .theme-button {margin:0}
+}
+@media(max-width:430px) {
+  .top-inner {gap:0 6px}
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --text:#e5ebf6;
+  --blue:#8eb2ff;
+  --muted:#acb9d1;
+  --soft:#233450;
+  --surface:#182233;
+  --raised:#202d43;
+  --field:#111c2c;
+  --border:#324159;
+  --border-strong:#4a5b74;
+  --positive:#58dbac;
+  --negative:#ff968e;
+  --caution:#ffd087;
+  background:#0f1725;
+  color:var(--text);
+  scrollbar-color:#495a74 #121d2f;
+}
+[data-theme=dark] :is(.top,.panel,dialog,.dialog-top,.dialog-foot,.btn,.as-panel) {background:var(--surface)}
+[data-theme=dark] :is(input,textarea,select,.as-field input) {background:var(--field);border-color:var(--border-strong);color:var(--text)}
+[data-theme=dark] :is(input,textarea)::placeholder {color:#96a6bd}
+[data-theme=dark] :is(.btn,.history-row,.issue,.as-explain,.as-errors details,.as-calculation div,.assessment th,.assessment td) {border-color:var(--border)}
+[data-theme=dark] :is(.btn:not(:disabled),.file-format:not(:disabled),.icon-btn,.source-line,.issue-toggle,.history-row):hover {background:var(--raised);border-color:var(--border-strong)}
+[data-theme=dark] .btn.primary {color:white;background:#2c61dc;border-color:#4879ec}
+[data-theme=dark] .btn.primary:hover:not(:disabled) {background:#346bea;border-color:#688ff6}
+[data-theme=dark] .btn.primary:disabled {background:#293e60;border-color:#314a70;color:#adc1de}
+[data-theme=dark] .btn.tinted {background:var(--soft);border-color:#6289df}
+[data-theme=dark] :is(.avatar,.count,.status,.proposal,.assessment .as-summary) {background:var(--soft);color:#ccddff}
+[data-theme=dark] :is(.paper,.pencil,.assessment,.as-errors b) {color:var(--text)}
+[data-theme=dark] .paper {scrollbar-color:#40516d transparent}
+[data-theme=dark] .high {--flag:#ff817a;--highlight:#703940}
+[data-theme=dark] .medium {--flag:#ffbb56;--highlight:#674723}
+[data-theme=dark] .clarify {--flag:#ffd07f;--highlight:#564526}
+[data-theme=dark] .accepted {--flag:var(--positive);--highlight:#1a5449}
+[data-theme=dark] .dismissed {--flag:#a1b3d2;--highlight:#34435b}
+[data-theme=dark] mark {color:#fff8f4}
+[data-theme=dark] .cited {background:#2b466e;box-shadow:0 0 0 5px #2b466e}
+[data-theme=dark] progress,[data-theme=dark] progress::-webkit-progress-bar {background:var(--border)}
+[data-theme=dark] :is(.clean svg,.recorded,.status.forward) {color:var(--positive)}
+[data-theme=dark] .status.forward {background:#163f38}
+[data-theme=dark] :is(.message,.status.return) {background:#493622;color:var(--caution)}
+[data-theme=dark] .message.error {background:#4f2931;color:var(--negative)}
+[data-theme=dark] .method-link {color:var(--muted)}
+[data-theme=dark] :is(.method-link:hover,.history-row>svg,.pencil:hover) {color:var(--blue)}
+[data-theme=dark] dialog::backdrop {background:#050a14a6}
+[data-theme=dark] .assessment {
+  --as-blue:var(--blue);
+  --as-line:var(--border);
+  --as-muted:var(--muted);
+  --as-soft:var(--soft);
+}
+[data-theme=dark] .assessment .as-switch {background:var(--field)}
+[data-theme=dark] .assessment .as-switch button {color:var(--muted)}
+[data-theme=dark] .assessment .as-switch button:hover {color:var(--text);background:var(--raised)}
+[data-theme=dark] .assessment .as-switch button[aria-pressed=true] {color:var(--blue);background:#2a3c59}
+[data-theme=dark] .assessment :is(.as-evidence,thead th) {background:var(--raised);color:var(--muted)}
+[data-theme=dark] .assessment :is(.as-selected,.as-f1) {color:var(--blue)}
+[data-theme=dark] .assessment .as-track {background:var(--border)}
+[data-theme=dark] .assessment .as-warning {color:var(--caution)}
+[data-theme=dark] .assessment .as-invalid {color:var(--negative)}
+[data-theme=dark] .assessment input[aria-invalid=true] {border-color:var(--negative)}
+@media(max-width:680px) {
+  [data-theme=dark] .assessment tbody th {background:var(--raised)}
+  [data-theme=dark] .assessment .as-selected th {background:#294677}
+}

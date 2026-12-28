@@ -1,0 +1,1658 @@
+{
+  "generated_at": "2026-12-28T17:30:39+00:00",
+  "total": 10,
+  "splits": {
+    "test": 10
+  },
+  "configuration": {
+    "dataset_file": "first-pass.json",
+    "file_sha256": "b0c55a9befa4c34ba966c8f94704a40f221b67c059eab06dcb7fc633e9e7ae97",
+    "dataset_sha256": "38139a5e736332940acfa6a7a0d16e00a823e6c1b98d662670135060161ec067",
+    "code_sha256": "bed474178c885b719cdea01842af70e04b027691b62d1a9c7cebf3a16cb6509b",
+    "source_files": [
+      "review/server.py",
+      "review/engine.py",
+      "review/amounts.py",
+      "review/scope.py",
+      "review/retrieval.py",
+      "review/semantics.py",
+      "review/validation.py",
+      "review/llm.py",
+      "review/worker.mjs",
+      "review/numbering.py",
+      "models.json",
+      "review/roles.json",
+      "review/policies.py",
+      "evaluation/metrics.py",
+      "evaluation/stage9/current.py"
+    ],
+    "model_sha256": {
+      "qwen3.5-4b": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+    },
+    "python": "3.10.7",
+    "system": "Windows",
+    "machine": "AMD64",
+    "node": "v24.15.0",
+    "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "threads": 6
+  },
+  "methods": [
+    {
+      "id": "baseline",
+      "name": "Поиск по ключевым словам",
+      "test": {
+        "count": 10,
+        "tp": 9,
+        "fp": 16,
+        "fn": 9,
+        "tn": 26,
+        "precision": 0.36,
+        "recall": 0.5,
+        "f1": 0.4186046511627907,
+        "exact_match": 0.0,
+        "mean_ms": 0.1533,
+        "p95_ms": 0.4236,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 1,
+            "tn": 4,
+            "precision": 0.4,
+            "recall": 0.6666666666666666,
+            "f1": 0.5
+          },
+          "amount": {
+            "tp": 2,
+            "fp": 3,
+            "fn": 1,
+            "tn": 4,
+            "precision": 0.4,
+            "recall": 0.6666666666666666,
+            "f1": 0.5
+          },
+          "acceptance": {
+            "tp": 1,
+            "fp": 5,
+            "fn": 2,
+            "tn": 2,
+            "precision": 0.16666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.2222222222222222
+          },
+          "act": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3,
+            "tn": 7,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "confidentiality": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "tn": 6,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "price_change": {
+            "tp": 2,
+            "fp": 4,
+            "fn": 1,
+            "tn": 3,
+            "precision": 0.3333333333333333,
+            "recall": 0.6666666666666666,
+            "f1": 0.4444444444444444
+          }
+        },
+        "errors": [
+          {
+            "id": "Z01",
+            "title": "Договор № БМ-42 · Съёмка керамической коллекции",
+            "missed": [],
+            "extra": [
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Z02",
+            "title": "Договор № КВ-374 · Переплёт нотных тетрадей",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "acceptance",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Z03",
+            "title": "Договор № ТБ-75 · Синхронный перевод выступлений",
+            "missed": [
+              "acceptance"
+            ],
+            "extra": [
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Z04",
+            "title": "Договор № КВ-128 · Вёрстка маршрутов для стенда",
+            "missed": [],
+            "extra": [
+              "acceptance",
+              "amount",
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Z05",
+            "title": "Договор № БМ-202 · Подготовка витрин",
+            "missed": [
+              "amount"
+            ],
+            "extra": [],
+            "failure": null
+          },
+          {
+            "id": "Z06",
+            "title": "Договор № ТБ-52 · Организация выездных встреч",
+            "missed": [
+              "confidentiality"
+            ],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Z07",
+            "title": "Договор № БМ-556 · Корректура названий улиц",
+            "missed": [],
+            "extra": [
+              "confidentiality",
+              "payment"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Z08",
+            "title": "Договор № КВ-998 · Обработка анкет посетителей",
+            "missed": [
+              "act"
+            ],
+            "extra": [
+              "acceptance"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Z09",
+            "title": "Договор № ТБ-408 · Модерирование вебинара",
+            "missed": [
+              "acceptance",
+              "payment"
+            ],
+            "extra": [
+              "price_change"
+            ],
+            "failure": null
+          },
+          {
+            "id": "Z10",
+            "title": "Договор № КВ-513 · Расчёт меню для столовой",
+            "missed": [
+              "act",
+              "price_change"
+            ],
+            "extra": [
+              "acceptance",
+              "amount",
+              "payment"
+            ],
+            "failure": null
+          }
+        ],
+        "p50_ms": 0.13,
+        "first_ms": 0.4236,
+        "typed_exact": null,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "Z01",
+          "title": "Договор № БМ-42 · Съёмка керамической коллекции",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.4236
+        },
+        {
+          "id": "Z02",
+          "title": "Договор № КВ-374 · Переплёт нотных тетрадей",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.0987
+        },
+        {
+          "id": "Z03",
+          "title": "Договор № ТБ-75 · Синхронный перевод выступлений",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "payment"
+          ],
+          "predicted": [
+            "amount",
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.0794
+        },
+        {
+          "id": "Z04",
+          "title": "Договор № КВ-128 · Вёрстка маршрутов для стенда",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.0824
+        },
+        {
+          "id": "Z05",
+          "title": "Договор № БМ-202 · Подготовка витрин",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1769
+        },
+        {
+          "id": "Z06",
+          "title": "Договор № ТБ-52 · Организация выездных встреч",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.158
+        },
+        {
+          "id": "Z07",
+          "title": "Договор № БМ-556 · Корректура названий улиц",
+          "split": "test",
+          "expected": [],
+          "predicted": [
+            "confidentiality",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1333
+        },
+        {
+          "id": "Z08",
+          "title": "Договор № КВ-998 · Обработка анкет посетителей",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1267
+        },
+        {
+          "id": "Z09",
+          "title": "Договор № ТБ-408 · Модерирование вебинара",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.1764
+        },
+        {
+          "id": "Z10",
+          "title": "Договор № КВ-513 · Расчёт меню для столовой",
+          "split": "test",
+          "expected": [
+            "act",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "baseline",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 0.0774
+        }
+      ],
+      "repeats": []
+    },
+    {
+      "id": "rules",
+      "name": "Только правила",
+      "test": {
+        "count": 10,
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "tn": 42,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0,
+        "mean_ms": 13.6302,
+        "p95_ms": 33.9732,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "acceptance": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "act": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "confidentiality": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "price_change": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "errors": [],
+        "p50_ms": 11.089,
+        "first_ms": 33.9732,
+        "typed_exact": 7,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "Z01",
+          "title": "Договор № БМ-42 · Съёмка керамической коллекции",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 33.9732
+        },
+        {
+          "id": "Z02",
+          "title": "Договор № КВ-374 · Переплёт нотных тетрадей",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount"
+          ],
+          "predicted": [
+            "act",
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Цена всех услуг по договору составляет 28 800 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "28080"
+            },
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "п. 6",
+              "quote": "6. Стороны подписывают акт передачи заготовок в мастерскую до начала работ.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. По итогам оказания услуг Заказчик и Исполнитель подписывают обязательный двусторонний акт приёмки."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 10.5576
+        },
+        {
+          "id": "Z03",
+          "title": "Договор № ТБ-75 · Синхронный перевод выступлений",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Начало срока оплаты отличается",
+              "severity": "high",
+              "location": "п. 2",
+              "quote": "2. Заказчик оплачивает услуги в течение 12 календарных дней с даты выставления счёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "12"
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки отличается",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. Срок приёмки результата составляет 7 календарных дней со дня получения записи.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность",
+              "severity": "medium",
+              "location": "п. 6",
+              "quote": "6. Обе стороны обязуются хранить полученные сведения в тайне. Вместе с тем Исполнитель вправе раскрывать содержание выступлений спонсорам без согласия Заказчика.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Заказчик и Исполнитель обязуются сохранять конфиденциальность всех переданных друг другу сведений."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 14.6738
+        },
+        {
+          "id": "Z04",
+          "title": "Договор № КВ-128 · Вёрстка маршрутов для стенда",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 12.304
+        },
+        {
+          "id": "Z05",
+          "title": "Договор № БМ-202 · Подготовка витрин",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Исполнитель может повысить цену услуг в одностороннем порядке, предупредив Заказчика по электронной почте.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Цена меняется только по письменному соглашению сторон."
+            },
+            {
+              "code": "acceptance",
+              "title": "Единица срока приёмки отличается",
+              "severity": "medium",
+              "location": "п. 5",
+              "quote": "5. Заказчик проверяет результат в течение 8 рабочих дней со дня получения результата.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "8"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Общая стоимость услуг составит 147 000 или 165 000 рублей. Вариант стороны выберут позднее.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "147000"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 10.6532
+        },
+        {
+          "id": "Z06",
+          "title": "Договор № ТБ-52 · Организация выездных встреч",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Нет ограничения на изменение цены",
+              "severity": "high",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Пересмотр цены разрешён исключительно по письменному соглашению сторон."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · обязательства сторон",
+              "severity": "medium",
+              "location": "п. 6",
+              "quote": "6. Только Заказчик обязан сохранять конфиденциальность полученных сведений. Исполнитель от этой обязанности освобождён.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Заказчик и Исполнитель обязуются сохранять конфиденциальность всех переданных друг другу сведений."
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 11.2908
+        },
+        {
+          "id": "Z07",
+          "title": "Договор № БМ-556 · Корректура названий улиц",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 9.8464
+        },
+        {
+          "id": "Z08",
+          "title": "Договор № КВ-998 · Обработка анкет посетителей",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality"
+          ],
+          "predicted": [
+            "act",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. Акт приёмки услуг подписывает только Исполнитель. Для оформления приёмки достаточно его подписи.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. По итогам оказания услуг Заказчик и Исполнитель подписывают обязательный двусторонний акт приёмки."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Нет условия о конфиденциальности",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1",
+              "source_quote": "1. Каждая сторона обязуется хранить в тайне все сведения, полученные от другой стороны."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 10.8872
+        },
+        {
+          "id": "Z09",
+          "title": "Договор № ТБ-408 · Модерирование вебинара",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 7",
+              "quote": "7. Итоговая стоимость услуг составляет 46 900 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "49600"
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 5",
+              "quote": "5. Заказчик оплачивает услуги в течение 17 календарных дней после подписания акта. Срок оплаты тех же услуг с той же даты составляет 21 календарный день.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "17"
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Срок приёмки записи установлен в приложении № 2 к договору.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 10.7931
+        },
+        {
+          "id": "Z10",
+          "title": "Договор № КВ-513 · Расчёт меню для столовой",
+          "split": "test",
+          "expected": [
+            "act",
+            "price_change"
+          ],
+          "predicted": [
+            "act",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "act",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 5",
+              "quote": "5. Приёмку оформляют актом. Кто его подписывает, стороны согласуют дополнительно.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. По итогам оказания услуг Заказчик и Исполнитель подписывают обязательный двусторонний акт приёмки."
+            },
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · противоречие",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Цена может меняться по письменному соглашению сторон. Возможность повысить цену без согласия Заказчика стороны обсудят позднее.",
+              "source": "Шаблон · п. 6",
+              "source_quote": "6. Изменять цену услуг можно только по письменному соглашению обеих сторон."
+            }
+          ],
+          "mode": "rules",
+          "runtime": {},
+          "warning": "",
+          "pointers": {},
+          "failure": null,
+          "ms": 11.3226
+        }
+      ],
+      "repeats": []
+    },
+    {
+      "id": "qwen3.5-4b",
+      "name": "Qwen3.5-4B с правилами",
+      "test": {
+        "count": 10,
+        "tp": 18,
+        "fp": 0,
+        "fn": 0,
+        "tn": 42,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": 1.0,
+        "mean_ms": 23310.2265,
+        "p95_ms": 26824.5171,
+        "failures": 0,
+        "by_code": {
+          "payment": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "amount": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "acceptance": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "act": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "confidentiality": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "price_change": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "tn": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "errors": [],
+        "p50_ms": 22966.3481,
+        "first_ms": 26824.5171,
+        "typed_exact": 7,
+        "unscored": 0
+      },
+      "cases": [
+        {
+          "id": "Z01",
+          "title": "Договор № БМ-42 · Съёмка керамической коллекции",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 470,
+            "peak_kib": 4497068,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 89
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "2. Общая стоимость услуг составляет 64 500 (шестьдесят четыре тысячи пятьсот) рублей.",
+            "payment": "7. Заказчик оплачивает услуги в течение 16 календарных дней со дня подписания акта приёмки.",
+            "price_change": "6. Изменить цену можно только по письменному соглашению сторон.",
+            "acceptance": "4. Заказчик проверяет результат за 5 календарных дней со дня получения каталога.",
+            "act": "5. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+            "confidentiality": "8. Заказчик и Исполнитель обязуются сохранять конфиденциальность всех переданных друг другу сведений."
+          },
+          "failure": null,
+          "ms": 26824.5171
+        },
+        {
+          "id": "Z02",
+          "title": "Договор № КВ-374 · Переплёт нотных тетрадей",
+          "split": "test",
+          "expected": [
+            "act",
+            "amount"
+          ],
+          "predicted": [
+            "act",
+            "amount"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Цена всех услуг по договору составляет 28 800 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "28080"
+            },
+            {
+              "code": "act",
+              "title": "Нет условия об акте приёмки",
+              "severity": "medium",
+              "location": "п. 6",
+              "quote": "6. Стороны подписывают акт передачи заготовок в мастерскую до начала работ.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. По итогам оказания услуг Заказчик и Исполнитель подписывают обязательный двусторонний акт приёмки."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 440,
+            "peak_kib": 4501548,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 89
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "3. Цена всех услуг по договору составляет 28 800 рублей.",
+            "payment": "5. Оплата услуг производится в течение 10 календарных дней после подписания акта.",
+            "price_change": "7. Цена услуг меняется только при подписании дополнительного соглашения обеими сторонами.",
+            "acceptance": "4. На проверку результата Заказчику отводится 3 календарных дня со дня получения тетрадей.",
+            "act": "6. Стороны подписывают акт передачи заготовок в мастерскую до начала работ.",
+            "confidentiality": "2. Каждая сторона обязана не разглашать сведения, полученные от другой стороны."
+          },
+          "failure": null,
+          "ms": 22348.8606
+        },
+        {
+          "id": "Z03",
+          "title": "Договор № ТБ-75 · Синхронный перевод выступлений",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "confidentiality",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "confidentiality",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "payment",
+              "title": "Начало срока оплаты отличается",
+              "severity": "high",
+              "location": "п. 2",
+              "quote": "2. Заказчик оплачивает услуги в течение 12 календарных дней с даты выставления счёта.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "12"
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки отличается",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. Срок приёмки результата составляет 7 календарных дней со дня получения записи.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "4"
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность",
+              "severity": "medium",
+              "location": "п. 6",
+              "quote": "6. Обе стороны обязуются хранить полученные сведения в тайне. Вместе с тем Исполнитель вправе раскрывать содержание выступлений спонсорам без согласия Заказчика.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Заказчик и Исполнитель обязуются сохранять конфиденциальность всех переданных друг другу сведений."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 460,
+            "peak_kib": 4505016,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "exception"
+            },
+            "generated": 88
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "6. Обе стороны обязуются хранить полученные сведения в тайне. Вместе с тем Исполнитель вправе раскрывать содержание выступлений спонсорам без согласия Заказчика.",
+            "payment": "2. Заказчик оплачивает услуги в течение 12 календарных дней с даты выставления счёта.",
+            "price_change": "5. Для изменения цены необходимо письменное согласие обеих сторон.",
+            "acceptance": "4. Срок приёмки результата составляет 7 календарных дней со дня получения записи.",
+            "act": "3. Приёмку услуг оформляют актом, который подписывают Заказчик и Исполнитель.",
+            "confidentiality": "6. Обе стороны обязуются хранить полученные сведения в тайне. Вместе с тем Исполнитель вправе раскрывать содержание выступлений спонсорам без согласия Заказчика."
+          },
+          "failure": null,
+          "ms": 22683.172
+        },
+        {
+          "id": "Z04",
+          "title": "Договор № КВ-128 · Вёрстка маршрутов для стенда",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 486,
+            "peak_kib": 4509900,
+            "selected_lines": 9,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 89
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "2. Изменение цены возможно только с письменного согласия Заказчика и Исполнителя.",
+            "payment": "7. В течение 23 календарных дней после подписания акта Заказчик перечисляет оплату за услуги.",
+            "price_change": "1. Исполнитель готовит схему пешеходных маршрутов и передаёт Заказчику макет.",
+            "acceptance": "5. С момента получения макета Заказчик проверяет результат в течение 6 календарных дней.",
+            "act": "6. Заказчик и Исполнитель подписывают двусторонний акт оказанных услуг.",
+            "confidentiality": "8. Стороны обязуются не раскрывать третьим лицам полученные сведения без письменного согласия другой стороны."
+          },
+          "failure": null,
+          "ms": 23186.5241
+        },
+        {
+          "id": "Z05",
+          "title": "Договор № БМ-202 · Подготовка витрин",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "amount"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены",
+              "severity": "high",
+              "location": "п. 3",
+              "quote": "3. Исполнитель может повысить цену услуг в одностороннем порядке, предупредив Заказчика по электронной почте.",
+              "source": "Регламент · п. 4",
+              "source_quote": "4. Цена меняется только по письменному соглашению сторон."
+            },
+            {
+              "code": "acceptance",
+              "title": "Единица срока приёмки отличается",
+              "severity": "medium",
+              "location": "п. 5",
+              "quote": "5. Заказчик проверяет результат в течение 8 рабочих дней со дня получения результата.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "8"
+            },
+            {
+              "code": "amount",
+              "title": "Стоимость услуг · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 2",
+              "quote": "2. Общая стоимость услуг составит 147 000 или 165 000 рублей. Вариант стороны выберут позднее.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "147000"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 461,
+            "peak_kib": 4514432,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "unilateral",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 89
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "2. Общая стоимость услуг составит 147 000 или 165 000 рублей. Вариант стороны выберут позднее.",
+            "payment": "4. Заказчик оплатит услуги в течение 28 календарных дней с даты подписания акта.",
+            "price_change": "3. Исполнитель может повысить цену услуг в одностороннем порядке, предупредив Заказчика по электронной почте.",
+            "acceptance": "5. Заказчик проверяет результат в течение 8 рабочих дней со дня получения результата.",
+            "act": "6. Приёмку услуг подтверждает обязательный акт с подписями обеих сторон.",
+            "confidentiality": "7. Обе стороны обязаны соблюдать конфиденциальность всей информации, которую получили друг от друга."
+          },
+          "failure": null,
+          "ms": 22744.843
+        },
+        {
+          "id": "Z06",
+          "title": "Договор № ТБ-52 · Организация выездных встреч",
+          "split": "test",
+          "expected": [
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "predicted": [
+            "confidentiality",
+            "payment",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "price_change",
+              "title": "Нет ограничения на изменение цены",
+              "severity": "high",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 4",
+              "source_quote": "4. Пересмотр цены разрешён исключительно по письменному соглашению сторон."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Конфиденциальность · обязательства сторон",
+              "severity": "medium",
+              "location": "п. 6",
+              "quote": "6. Только Заказчик обязан сохранять конфиденциальность полученных сведений. Исполнитель от этой обязанности освобождён.",
+              "source": "Шаблон · п. 3",
+              "source_quote": "3. Заказчик и Исполнитель обязуются сохранять конфиденциальность всех переданных друг другу сведений."
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "20"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 423,
+            "peak_kib": 4516904,
+            "selected_lines": 7,
+            "semantic": {
+              "trigger": "unknown",
+              "pricing": "unilateral",
+              "document": "required",
+              "privacy": "exception"
+            },
+            "generated": 88
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "3. Обе стороны обязаны оформить и подписать акт приёмки услуг.",
+            "acceptance": "2. Заказчику даётся 7 календарных дней на проверку результата с момента получения сводки.",
+            "act": "3. Обе стороны обязаны оформить и подписать акт приёмки услуг.",
+            "confidentiality": "6. Только Заказчик обязан сохранять конфиденциальность полученных сведений. Исполнитель от этой обязанности освобождён."
+          },
+          "failure": null,
+          "ms": 23850.8265
+        },
+        {
+          "id": "Z07",
+          "title": "Договор № БМ-556 · Корректура названий улиц",
+          "split": "test",
+          "expected": [],
+          "predicted": [],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 443,
+            "peak_kib": 4520784,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 89
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "4. Общая стоимость услуг по договору составляет 39 500 рублей.",
+            "payment": "6. Заказчик перечисляет оплату в течение одиннадцати календарных дней с момента подписания акта приёмки.",
+            "price_change": "5. Цена услуг может быть изменена лишь по письменному соглашению сторон.",
+            "acceptance": "7. Срок приёмки результата составляет 4 календарных дня со дня получения файла.",
+            "act": "3. Стороны оформляют приёмку двусторонним актом оказанных услуг.",
+            "confidentiality": "2. Заказчик и Исполнитель обязаны сохранять в тайне все сведения, переданные друг другу."
+          },
+          "failure": null,
+          "ms": 22746.172
+        },
+        {
+          "id": "Z08",
+          "title": "Договор № КВ-998 · Обработка анкет посетителей",
+          "split": "test",
+          "expected": [
+            "act",
+            "confidentiality"
+          ],
+          "predicted": [
+            "act",
+            "confidentiality"
+          ],
+          "unscored": [],
+          "clarifications": [],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом",
+              "severity": "medium",
+              "location": "п. 4",
+              "quote": "4. Акт приёмки услуг подписывает только Исполнитель. Для оформления приёмки достаточно его подписи.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. По итогам оказания услуг Заказчик и Исполнитель подписывают обязательный двусторонний акт приёмки."
+            },
+            {
+              "code": "confidentiality",
+              "title": "Нет условия о конфиденциальности",
+              "severity": "medium",
+              "location": "Весь договор",
+              "quote": "",
+              "source": "Шаблон · п. 1",
+              "source_quote": "1. Каждая сторона обязуется хранить в тайне все сведения, полученные от другой стороны."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 431,
+            "peak_kib": 4522996,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "unknown"
+            },
+            "generated": 88
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "2. Общая стоимость услуг составляет 72 000 рублей.",
+            "payment": "6. Оплата услуг производится в течение 25 календарных дней после подписания акта приёмки.",
+            "price_change": "3. Цена меняется исключительно по письменному соглашению сторон.",
+            "acceptance": "5. Заказчик проверяет результат за 5 календарных дней с момента получения таблицы.",
+            "act": "4. Акт приёмки услуг подписывает только Исполнитель. Для оформления приёмки достаточно его подписи."
+          },
+          "failure": null,
+          "ms": 21506.8216
+        },
+        {
+          "id": "Z09",
+          "title": "Договор № ТБ-408 · Модерирование вебинара",
+          "split": "test",
+          "expected": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "predicted": [
+            "acceptance",
+            "amount",
+            "payment"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "acceptance",
+            "payment"
+          ],
+          "evidence": [
+            {
+              "code": "amount",
+              "title": "Стоимость услуг отличается",
+              "severity": "high",
+              "location": "п. 7",
+              "quote": "7. Итоговая стоимость услуг составляет 46 900 рублей.",
+              "source": "Параметры сделки · стоимость услуг, ₽",
+              "source_quote": "49600"
+            },
+            {
+              "code": "payment",
+              "title": "Срок оплаты · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 5",
+              "quote": "5. Заказчик оплачивает услуги в течение 17 календарных дней после подписания акта. Срок оплаты тех же услуг с той же даты составляет 21 календарный день.",
+              "source": "Параметры сделки · срок оплаты после подписания акта, в календарных днях",
+              "source_quote": "17"
+            },
+            {
+              "code": "acceptance",
+              "title": "Срок приёмки · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Срок приёмки записи установлен в приложении № 2 к договору.",
+              "source": "Параметры сделки · срок приёмки, в календарных днях",
+              "source_quote": "6"
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 453,
+            "peak_kib": 4527140,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "signed",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 89
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "6. Срок приёмки записи установлен в приложении № 2 к договору.",
+            "payment": "5. Заказчик оплачивает услуги в течение 17 календарных дней после подписания акта. Срок оплаты тех же услуг с той же даты составляет 21 календарный день.",
+            "price_change": "2. Для пересмотра цены необходимо письменное согласие обеих сторон.",
+            "acceptance": "6. Срок приёмки записи установлен в приложении № 2 к договору.",
+            "act": "3. Приёмку услуг оформляют двусторонним актом, который подписывают обе стороны.",
+            "confidentiality": "4. Каждая сторона обязана не разглашать сведения, полученные от другой стороны."
+          },
+          "failure": null,
+          "ms": 23905.1766
+        },
+        {
+          "id": "Z10",
+          "title": "Договор № КВ-513 · Расчёт меню для столовой",
+          "split": "test",
+          "expected": [
+            "act",
+            "price_change"
+          ],
+          "predicted": [
+            "act",
+            "price_change"
+          ],
+          "unscored": [],
+          "clarifications": [
+            "act",
+            "price_change"
+          ],
+          "evidence": [
+            {
+              "code": "act",
+              "title": "Оформление приёмки актом · нужно уточнить",
+              "severity": "clarify",
+              "location": "п. 5",
+              "quote": "5. Приёмку оформляют актом. Кто его подписывает, стороны согласуют дополнительно.",
+              "source": "Шаблон · п. 2",
+              "source_quote": "2. По итогам оказания услуг Заказчик и Исполнитель подписывают обязательный двусторонний акт приёмки."
+            },
+            {
+              "code": "price_change",
+              "title": "Одностороннее изменение цены · противоречие",
+              "severity": "clarify",
+              "location": "п. 6",
+              "quote": "6. Цена может меняться по письменному соглашению сторон. Возможность повысить цену без согласия Заказчика стороны обсудят позднее.",
+              "source": "Шаблон · п. 6",
+              "source_quote": "6. Изменять цену услуг можно только по письменному соглашению обеих сторон."
+            }
+          ],
+          "mode": "llm",
+          "runtime": {
+            "model_id": "qwen3.5-4b",
+            "reserve": false,
+            "single_numbering": false,
+            "tokens": 451,
+            "peak_kib": 4529676,
+            "selected_lines": 8,
+            "semantic": {
+              "trigger": "other",
+              "pricing": "mutual",
+              "document": "required",
+              "privacy": "mutual"
+            },
+            "generated": 89
+          },
+          "warning": "",
+          "pointers": {
+            "amount": "4. Цена всех услуг по договору составляет 112 400 рублей.",
+            "payment": "2. Заказчик оплачивает услуги в течение 15 календарных дней после подписания акта приёмки.",
+            "price_change": "6. Цена может меняться по письменному соглашению сторон. Возможность повысить цену без согласия Заказчика стороны обсудят позднее.",
+            "acceptance": "7. Заказчик проверяет результат в течение 9 календарных дней с даты получения таблицы.",
+            "act": "5. Приёмку оформляют актом. Кто его подписывает, стороны согласуют дополнительно.",
+            "confidentiality": "3. Обе стороны обязаны соблюдать конфиденциальность всех полученных друг от друга сведений."
+          },
+          "failure": null,
+          "ms": 23305.3511
+        }
+      ],
+      "repeats": [
+        {
+          "id": "Z01",
+          "failure": null,
+          "first_failure": null,
+          "ms": 21896.38,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        },
+        {
+          "id": "Z06",
+          "failure": null,
+          "first_failure": null,
+          "ms": 22900.0718,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        },
+        {
+          "id": "Z10",
+          "failure": null,
+          "first_failure": null,
+          "ms": 23828.0263,
+          "same_codes": true,
+          "same_types": true,
+          "same_evidence": true
+        }
+      ]
+    }
+  ],
+  "repeated_ids": [
+    "Z01",
+    "Z06",
+    "Z10"
+  ],
+  "complete": true,
+  "paired": [
+    {
+      "model": "qwen3.5-4b",
+      "fewer_errors": [],
+      "more_errors": [],
+      "equal_errors": [
+        "Z01",
+        "Z02",
+        "Z03",
+        "Z04",
+        "Z05",
+        "Z06",
+        "Z07",
+        "Z08",
+        "Z09",
+        "Z10"
+      ]
+    }
+  ],
+  "finished_at": "2026-12-28T17:35:41+00:00"
+}

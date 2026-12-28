@@ -1,0 +1,445 @@
+import React, {useRef, useState} from "react";
+import {UserRoundCheck, Check, CircleCheck, CircleAlert, CircleHelp, CircleX, ChevronDown, Pencil, GitCompare, ArrowRight, Files, RefreshCw, GitPullRequest,
+  FileCheck2, Undo2, Download, Plus, FileText, FileJson, MessageSquareText, CornerUpLeft} from "lucide-react";
+import {api, requestApi, Busy, Dialog, decisions, formatDate, methods, useUnsavedChanges} from "./common";
+import Document from "./Document";
+import Assistant from "./Assistant";
+import Inspector from "./Inspector";
+import Comparison from "./Comparison";
+import {ApprovalDialog, ApprovalPanel} from "./Approval";
+
+
+const level = {high:"Высокий риск",medium:"Отклонение",clarify:"Нужно уточнить"};
+const stateLabel = {accepted:"Принято", dismissed:"Отклонено", pending:"Ожидает решения"};
+
+function ChangeDialog({item, kind, close, save, busy, error}) {
+  const dismiss = kind === "dismiss";
+  const [note, setNote] = useState(item.note);
+  const [edit, setEdit] = useState(item.edited_suggestion || item.suggestion);
+  return <Dialog title={dismiss ? "Отклонить замечание" : "Редакция сотрудника"} onClose={close} busy={busy}>
+    <form onSubmit={event => {
+      event.preventDefault();
+      save({...item, note:note.trim(), edited_suggestion: edit === item.suggestion ? "" : edit.trim(),
+        status: dismiss ? "dismissed" : item.status});
+    }}>
+      <div className="modal-body">
+        <strong>{item.title}</strong>
+        {!dismiss && <label className="label">Предлагаемая правка
+          <textarea maxLength={4000} rows="4" value={edit} onChange={event => setEdit(event.target.value)}/>
+        </label>}
+        <label className="label">{dismiss ? "Причина отклонения" : "Комментарий"}
+          <textarea rows="3" maxLength={4000} required={dismiss || item.status === "dismissed"} value={note}
+            onChange={event => setNote(event.target.value)} placeholder={dismiss ? "Почему замечание не относится к этой сделке?" : "При необходимости поясните решение"}/>
+        </label>
+        {error && <p className="message error" role="alert">{error}</p>}
+      </div>
+      <div className="dialog-foot flex end">
+        <button type="button" className="btn" onClick={close} disabled={busy}>Отмена</button>
+        <button className="btn primary" disabled={busy || (dismiss || item.status === "dismissed") && !note.trim() || !dismiss && !edit.trim()}>
+          {dismiss ? "Отклонить замечание" : "Сохранить"}
+        </button>
+      </div>
+    </form>
+  </Dialog>;
+}
+
+function sourceEvidence(item) {
+  if (!item.source.startsWith("Параметры сделки") || !/^\d+$/.test(item.source_quote)) return item.source_quote;
+  const amount = Number(item.source_quote);
+  const number = amount.toLocaleString("ru-RU");
+  if (item.code==="amount") return number + " ₽";
+  const forms = {one:"календарный день",few:"календарных дня",many:"календарных дней"};
+  const unit = forms[new Intl.PluralRules("ru-RU").select(amount)];
+  return number + " " + unit + (item.code==="payment" ? " после подписания акта" : " на приёмку результата");
+}
+
+function Finding({item, active, expand, showEvidence, edit, change, locked, busy}) {
+  const {status, code, severity} = item;
+  const StatusIcon = status === "accepted" ? CircleCheck : status === "dismissed" ? CircleX : severity === "clarify" ? CircleHelp : CircleAlert;
+  const sourceTab = item.source.startsWith("Шаблон") ? "template" : item.source.startsWith("Регламент") ? "policy" : "deal";
+  const sourceLabel = sourceTab === "deal" && item.source.startsWith("Параметры сделки") ? "Параметры сделки" : item.source;
+  const evidence = sourceEvidence(item);
+  return <article className={["issue",severity,status,active && "expanded"].filter(Boolean).join(" ")} data-code={code}>
+    <button className="issue-toggle" aria-expanded={active} onClick={expand}>
+      <StatusIcon className="issue-status" aria-label={status === "pending" ? level[severity] : stateLabel[status]} size={23}/>
+      <span>{item.title}<small>{status==="pending" ? level[severity] : stateLabel[status]}</small></span>
+      <ChevronDown size={19} className="arrow"/>
+    </button>
+    {active && <div className="issue-detail">
+      <div className="explanation">
+        <p>{item.reason}</p>
+      </div>
+      <div className="refs">
+        <div><button onClick={()=>showEvidence("contract")}>{item.location.startsWith("п.") ? "В договоре · " : ""}{item.location}</button>
+          <p>{item.quote || "Обязательное условие не найдено"}</p></div>
+        <div>{evidence && !item.source.startsWith("Правила компании") ? <button onClick={()=>showEvidence(sourceTab)}>{sourceLabel}</button> :
+          <strong>{item.source}</strong>}
+          {evidence && <p>{evidence}</p>}</div>
+      </div>
+      <div className="proposal">
+        <button className="proposal-heading" disabled={locked || busy} onClick={() => edit("edit")}>
+          {locked ? <FileText size={17}/> : <Pencil size={17}/>}
+          {item.edited_suggestion ? "Редакция сотрудника" : severity === "clarify" ? "Что уточнить" : "Предлагаемая правка"}
+        </button>
+        <p>{item.edited_suggestion || item.suggestion}</p>
+      </div>
+      {item.note && <p className="note"><MessageSquareText size={16}/>{item.note}</p>}
+      {!locked && <div className="flex wrap actions">
+        {status === "pending" ? <>
+          <button className="btn primary" disabled={busy} onClick={() => change({...item, status:"accepted"})}><Check/>Принять</button>
+          <button className="btn" disabled={busy} onClick={() => edit("dismiss")}>Отклонить</button>
+        </> : <button className="btn" disabled={busy} onClick={() => change({...item,status:"pending"})}><Undo2/>Пересмотреть</button>}
+      </div>}
+    </div>}
+  </article>;
+}
+
+function ExportDialog({report, close}) {
+  const [working,setWorking] = useState("");
+  const [error,setError] = useState("");
+  const [protocol,setProtocol] = useState(false);
+  const files = protocol ? [["protocol-pdf","PDF","Для чтения и печати"],["protocol-docx","Word","Для редактирования"]] : [["pdf","PDF","Для чтения и печати"],["docx","Word","Для редактирования"],["json","JSON","Исходные материалы и результаты"]];
+  if(!protocol && report.findings.some(f=>f.status==="accepted")) files.push(["changes-docx","Договор с исправлениями","Word с пометками и комментариями по тексту договора. Исходная вёрстка не переносится."]);
+  async function download(ext) {
+    setWorking(ext);
+    setError("");
+    try {
+      const response = await requestApi("reports/" + report.id + "/export/" + ext);
+      if (!response.ok) {
+        const detail = await response.json().catch(()=>null);
+        setError(detail?.error || "Отчёт не удалось скачать. Повторите попытку.");
+        return;
+      }
+      const url = URL.createObjectURL(await response.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = report.title.replace(/[\\/:*?"<>|]/g,"_").slice(0,100) + (ext==="changes-docx" ? " — исправления.docx" : (protocol ? " — протокол разногласий." : " — отчёт.") + ext.replace("protocol-",""));
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      close();
+    } catch {
+      setError("Не удалось скачать отчёт. Проверьте соединение и повторите попытку.");
+    } finally {setWorking("");}
+  }
+  return <Dialog title="Скачать отчёт" onClose={close} busy={!!working}>
+    <div className="tabs account-tabs">
+      <button aria-pressed={!protocol} disabled={!!working} onClick={()=>setProtocol(false)}>Отчёт</button>
+      <button aria-pressed={protocol} disabled={!!working} onClick={()=>setProtocol(true)}>Протокол разногласий</button>
+    </div>
+    <div className="modal-body">
+      {protocol ? <p className="subtle">{report.findings.some(item=>item.status==="accepted")
+        ? "В протокол войдут только принятые замечания и предложенные правки."
+        : "Пока нет принятых замечаний. В протоколе не будет предложенных правок."}</p> :
+        report.decision === "pending" && <p className="subtle">Решение по договору пока не принято.</p>}
+      {files.map(([ext,name,desc]) =>
+        <button key={ext} className="file-format" disabled={!!working} onClick={() => download(ext)}>
+          {ext === "json" ? <FileJson/> : <FileText/>}<span><strong>{name}</strong><small>{desc}</small></span>
+          {working === ext ? <Busy/> : <Download size={18}/>}
+        </button>
+      )}
+      {error && <p className="message error" role="alert">{error}</p>}
+    </div>
+  </Dialog>;
+}
+
+function AssignmentDialog({report, close, onSaved}) {
+  const revoke = !!report.assignee_id;
+  const [members,setMembers] = useState(null);
+  const [target,setTarget] = useState("");
+  const [busy,setBusy] = useState(false);
+  const [error,setError] = useState("");
+  React.useEffect(() => {
+    if (!revoke) api("approvers").then(setMembers).catch(e=>setError(e.message));
+  },[revoke]);
+  async function send() {
+    setBusy(true);
+    setError("");
+    try {
+      const result = await api("reports/" + report.id + "/assign","POST",{
+        revision:report.revision, assignee_id:revoke ? null : target
+      });
+      onSaved(result);
+      close();
+    } catch (e) {setError(e.message);}
+    finally {setBusy(false);}
+  }
+  return <Dialog title={revoke ? "Отозвать доступ" : "Передать на согласование"} onClose={close} busy={busy}>
+    <div className="modal-body assignment-options">
+      <strong>{report.title}</strong>
+      {revoke ? <p>Пользователь «{report.assignee_name}» потеряет доступ к проверке. Все сохранённые правки и решения останутся в отчёте.</p> :
+        !members ? !error && <Busy>Загружаем список…</Busy> : !members.length ?
+        <p>Нет доступных согласующих. Попросите администратора назначить согласующего.</p> :
+        <>
+          <label className="label">Согласующий
+            <select value={target} onChange={event=>setTarget(event.target.value)} disabled={busy}>
+              <option value="">Выберите сотрудника</option>
+              {members.map(person => <option value={person.id} key={person.id}>{person.name} · № {person.id.slice(0,8).toUpperCase()}</option>)}
+            </select>
+          </label>
+          <p className="subtle">Сверьте номер с профилем получателя. Сотрудник сможет просмотреть материалы, скачать отчёт и принять решение. Вы сможете следить за проверкой и отозвать доступ.</p>
+        </>}
+      {error && <p className="message error" role="alert">{error}</p>}
+    </div>
+    <div className="dialog-foot flex end wrap">
+      <button className="btn" onClick={close} disabled={busy}>Отмена</button>
+      <button className="btn primary" disabled={busy || (!revoke && !target)} onClick={send}>
+        {busy ? "Сохраняем…" : revoke ? "Отозвать" : "Передать"}
+      </button>
+    </div>
+  </Dialog>;
+}
+
+export default function Review({user,report, setReport, onNew, detail, original}) {
+  const {id,findings,decision} = report;
+  const [scope,setScope] = useState("all");
+  const [pendingOnly,setPendingOnly] = useState(false);
+  const visible = findings.filter(f=>(scope==="all" || scope===f.severity) && (!pendingOnly || f.status==="pending"));
+  const [selected, setSelected] = useState((findings.find(f => f.status === "pending") || findings[0])?.code);
+  const [section, setSection] = useState("contract");
+  const [jump,setJump] = useState(0);
+  const [dialog, setDialog] = useState(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [choice, setChoice] = useState("");
+  const [comment, setComment] = useState(report.comment);
+  const reviewPanel = useRef(null);
+  const total = findings.length;
+  const done = findings.filter(f => f.status !== "pending").length;
+  const pending = findings.find(f=>f.status==="pending");
+  const hiddenPending = pending && !visible.some(f=>f.status==="pending");
+  const accepted = findings.filter(f=>f.status==="accepted");
+  const finalized = decision !== "pending";
+  const owner = report.owner_id === user.id;
+  const delegated = Boolean(report.assignee_id);
+  const approval = report.approval;
+  const routed = approval?.status === "active";
+  const archived = !!report.next_id;
+  const readOnly = archived || owner && delegated;
+  const dirty = comment.trim()!==report.comment;
+  const canEdit = !finalized && !readOnly;
+  useUnsavedChanges(canEdit && dirty);
+  React.useEffect(()=>{
+    if (!dirty || busy || error || dialog || !canEdit) return;
+    const flush = ()=>save(null,"pending",true);
+    const timer=setTimeout(flush,850);
+    window.addEventListener("hashchange",flush,{once:true});
+    return ()=>{clearTimeout(timer);window.removeEventListener("hashchange",flush);};
+  },[comment,busy,error,dialog,canEdit,dirty,report.revision]);
+  const refreshAssignment = React.useCallback(async ()=>{
+    try {
+      const current = await api("reports/"+id);
+      if (current.revision<report.revision) return;
+      setReport(previous=>previous?.id===id && previous.revision<=current.revision ? current : previous);
+      if (current.revision===report.revision) return;
+      setComment(current.comment);
+      setError("");
+    } catch (e) {
+      if (e.status===404 && !owner) {
+        setReport(previous=>previous?.id===id ? null : previous);
+        if (location.hash==="#review/"+id || location.hash==="#review") location.hash="history";
+      } else setError(e.message);
+    }
+  },[id,report.revision,owner,setReport]);
+  React.useEffect(()=>{
+    if (archived || dialog || busy || dirty) return;
+    const refresh = ()=>{if (!document.hidden) refreshAssignment();};
+    const timer=setInterval(refresh,20000);
+    window.addEventListener("focus",refresh);
+    return ()=>{clearInterval(timer);window.removeEventListener("focus",refresh);};
+  },[archived,dialog,busy,dirty,refreshAssignment]);
+  function applyAssignment(result) {
+    setReport(result);
+    setComment(result.comment);
+    setChoice("");
+    setError("");
+    setDialog(null);
+  }
+  function openApproval(action,stageIndex) {
+    setDialog({kind:"approval",action,stageIndex});
+  }
+  function filter(level,pending) {
+    setScope(level);setPendingOnly(pending);
+    const first = findings.find(f=>(level==="all" || level===f.severity) && (!pending || f.status==="pending"));
+    setSelected(first?.code);
+    setSection("contract");setJump(n=>n+1);
+  }
+  function showEvidence(key) {
+    setSection(key);
+    setJump(n => n + 1);
+  }
+  function visitSource(key) {
+    showEvidence(key);
+    if (window.innerWidth<970) requestAnimationFrame(()=>{
+      const doc = document.querySelector(".document");
+      doc?.focus({preventScroll:true});
+      doc?.scrollIntoView({behavior:scrollBehavior()});
+    });
+  }
+  function scrollBehavior() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+  }
+  function pick(code) {
+    if (!visible.some(f=>f.code===code)) {setScope("all");setPendingOnly(false);}
+    setSelected(code);
+    requestAnimationFrame(() => {
+      const found = Array.from(reviewPanel.current?.querySelectorAll("[data-code]") || [])
+        .find(node=>node.dataset.code===code);
+      found?.querySelector(".issue-toggle")?.focus({preventScroll:true});
+      found?.scrollIntoView({behavior:scrollBehavior(),block:"start"});
+    });
+  }
+  async function save(change, nextDecision = "pending", auto=false) {
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const rows = findings.map(item => {
+        const {code,status,note,edited_suggestion} = item.code === change?.code ? change : item;
+        return {code,status,note,edited_suggestion};
+      });
+      const updated = await api("reports/" + id, "PATCH", {
+        revision:report.revision, decision:nextDecision, comment:comment.trim(), findings:rows,
+      });
+      setReport(current=>current?.id===id ? updated : current);
+      if (!auto) setDialog(null);
+      if (!change && !auto) setChoice("");
+      if (change && change.status !== "pending" && findings.find(f => f.code === change.code)?.status === "pending") {
+        const next = rows.find(row => row.status === "pending" && visible.some(item=>item.code===row.code));
+        setSelected(next?.code);
+        if (next) showEvidence("contract");
+      }
+    } catch (e) {
+      setError(e.message);
+    } finally {setBusy(false);}
+  }
+  return <>
+    <div className="page-title">
+      <div className="review-title">
+        <h1>{report.title}</h1>
+        <div className="review-meta flex wrap">
+          <span>{formatDate(report.created_at)}</span>
+          <span>Версия {report.version || 1}</span>
+          <span>{methods[report.mode]}</span>
+          {owner && report.parent_id && <button className="text-button" onClick={()=>setDialog({kind:"compare"})}><GitCompare size={16}/>Сравнить версии</button>}
+        </div>
+      </div>
+      <div className="flex toolbar">
+        <button className="btn" disabled={busy || dirty} onClick={() => setDialog({kind:"export"})}><Download/>Скачать отчёт</button>
+        {owner && !archived && !delegated &&
+          <button className="btn" onClick={()=>onNew(report.inputs,id)} disabled={busy || dirty}><Files/>Новая версия</button>}
+        <button className="btn primary" onClick={() => onNew(null)}><Plus/>Новая проверка</button>
+      </div>
+    </div>
+    {archived && <div className="panel assignment"><span>Вы открыли предыдущую версию. Решение и замечания сохранены.</span>
+      <a className="text-button" href={"#review/" + report.next_id}>Открыть следующую версию<ArrowRight size={16}/></a>
+    </div>}
+    {report.warning && <p className="message" role="status">{report.warning}</p>}
+    {delegated && !routed && <div className="panel assignment">
+      <span>{owner ? <>Проверка передана сотруднику <b>{report.assignee_name}</b>. Доступен просмотр.</> :
+        <>Вам на согласование от <b>{report.owner_name}</b>.</>}</span>
+      {owner && <>
+        <button className="text-button" onClick={refreshAssignment}><RefreshCw size={15}/>Обновить</button>
+        <button className="text-button" onClick={()=>setDialog({kind:"assign"})}>Отозвать доступ</button>
+      </>}
+    </div>}
+    {approval && <ApprovalPanel route={approval} owner={owner} activeReviewer={!owner && report.assignee_id===user.id}
+      locked={busy || dirty} onAction={openApproval} onRefresh={refreshAssignment}/>}
+    <Inspector report={report} original={original} selected={selected} visit={row=>{
+      showEvidence("contract");pick(row.code);
+    }}><Assistant report={report}/></Inspector>
+    <div className="workspace">
+      <Document report={report} section={section} selected={selected} jump={jump} pick={pick}
+        navigate={key => {setJump(0);setSection(key);}} edit={owner && !archived && !delegated && !busy && !dirty ? () => onNew(report.inputs,id) : null}/>
+      <section ref={reviewPanel} className="panel checks" aria-label="Результат проверки">
+        <div className="checks-head flex between">
+          <h2>Замечания <span className="count">{total}</span></h2>
+          {total > 0 && <div className="tracker"><span role="status">{done} из {total} рассмотрено</span>
+            <progress aria-label="Рассмотрено замечаний" max={total} value={done}/></div>}
+        </div>
+        {total>0 && <div className="finding-filters flex between wrap">
+          <select value={scope} onChange={event=>filter(event.target.value,pendingOnly)} aria-label="Уровень риска">
+            <option value="all">Все уровни риска</option>
+            {Object.entries(level).map(([key,title])=>{
+              const count=findings.filter(f=>f.severity===key).length;
+              return count>0 && <option key={key} value={key}>{title} · {count}</option>;
+            })}
+          </select>
+          <label><input type="checkbox" checked={pendingOnly} onChange={event=>filter(scope,event.target.checked)}/>Осталось рассмотреть</label>
+        </div>}
+        <div className="issues">
+          {total>0 && !visible.length && <div className="empty">
+            <p>Нет замечаний по выбранным условиям.</p>
+            <button className="text-button" onClick={()=>filter("all",false)}>Сбросить фильтры</button>
+          </div>}
+          {visible.map(item => <Finding key={item.code} item={item} active={selected === item.code}
+            expand={() => {
+              if (item.code === selected) setSelected(null);
+              else {setSelected(item.code);showEvidence("contract");}
+            }}
+            edit={kind => {setError(""); setDialog({item,kind});}} showEvidence={visitSource}
+            change={item => save(item)} locked={finalized || readOnly} busy={busy}/>)}
+          {!total && <div className="clean">
+            <FileCheck2 size={32}/><h3>Отклонений не найдено</h3>
+            <p>Перед решением сверьте сумму прописью, вид акта и обязательства сторон.</p>
+          </div>}
+        </div>
+        {!!error && !dialog && <p role="alert" className="message error">{error}</p>}
+        <div className="decision">
+          <h3>Решение по договору</h3>
+          {total>0 && done===total && <p className="decision-counts">
+            <span>Принято <b>{accepted.length}</b></span>
+            <span>Отклонено <b>{total-accepted.length}</b></span>
+          </p>}
+          {hiddenPending && <div className="hidden-findings" role="status">
+            <p>Остальные замечания скрыты фильтром.</p>
+            <button type="button" className="text-button" onClick={()=>{showEvidence("contract");pick(pending.code);}}>
+              Перейти к нерассмотренным<ArrowRight size={15}/>
+            </button>
+          </div>}
+          {finalized ? <>
+            <p className="recorded" role="status"><CircleCheck size={19}/>{approval?.status==="approved" ? "Согласован" : "Решено " + decisions[decision].toLowerCase()}</p>
+            {report.comment && <p className="note">{report.comment}</p>}
+            {!delegated && !archived && !["approved","returned"].includes(approval?.status) &&
+              <button className="text-button" disabled={busy} onClick={() => save(null)}><CornerUpLeft size={16}/>Вернуть на рассмотрение</button>}
+          </> : routed ? <p className="subtle">{owner ? "Ожидается решение текущего согласующего." :
+            "Рассмотрите замечания и примите решение в маршруте согласования."}</p> :
+          readOnly ? <p className="subtle">{archived ? "Решение по этой версии не принято." : "Ожидается решение согласующего."}</p> : <>
+            <select aria-label="Решение по договору" value={choice} onChange={event => setChoice(event.target.value)}>
+              <option value="">Выберите решение</option>
+              {["forward","return"].map(value => <option key={value} value={value}>{decisions[value]}</option>)}
+            </select>
+            {(choice || comment) && <textarea maxLength="4000" rows="2" placeholder="Комментарий к решению" aria-label="Комментарий к решению"
+              value={comment} onChange={event => {setError("");setComment(event.target.value);}}/>}
+            {comment && !error && <span className="subtle save-state" role="status">{busy || dirty ? "Сохраняем комментарий…" : "Комментарий сохранён"}</span>}
+            {choice && done !== total && !hiddenPending && <p className="subtle">Сначала рассмотрите все замечания.</p>}
+            {choice && done === total && <p role="status" className="subtle">
+              {choice==="forward" && accepted.length>0 && <strong className="decision-caution">
+                Принятые правки ещё не внесены в исходный договор. </strong>}
+              Решение сохранится в отчёте. Договор никому не отправится.
+            </p>}
+            <button className="btn primary" disabled={!choice || done !== total || busy} onClick={() => save(null, choice)}>
+              Применить решение
+            </button>
+          </>}
+          {owner && !approval && !delegated && !finalized && !archived && <div className="approval-entry flex wrap">
+            <button className="text-button" onClick={()=>setDialog({kind:"assign"})} disabled={busy || dirty}>
+              <UserRoundCheck size={17}/>Передать сотруднику
+            </button>
+            <button className="text-button" onClick={()=>openApproval("start")} disabled={busy || dirty}>
+              <GitPullRequest size={17}/>Настроить маршрут
+            </button>
+          </div>}
+          <button className="method-link" onClick={detail}>Что проверено</button>
+        </div>
+      </section>
+    </div>
+    {dialog?.kind === "compare" ? <Comparison report={report} close={()=>setDialog(null)}/> :
+    dialog?.kind === "assign" ? <AssignmentDialog report={report} close={()=>setDialog(null)}
+      onSaved={applyAssignment}/> :
+    dialog?.kind === "approval" ? <ApprovalDialog report={report} action={dialog.action} stageIndex={dialog.stageIndex}
+      remaining={total-done} onClose={()=>setDialog(null)} onSaved={applyAssignment}
+      onRevoked={()=>{setReport(null);location.hash="history";}}/> :
+    dialog?.kind === "export" ? <ExportDialog report={report} close={() => setDialog(null)}/> : dialog &&
+      <ChangeDialog {...dialog} busy={busy} error={error} close={() => {setError("");setDialog(null);}} save={save}/>}
+  </>;
+}

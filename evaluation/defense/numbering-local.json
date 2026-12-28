@@ -1,0 +1,614 @@
+{
+  "dataset": "194d74218f95e0068192fed158e4023f279601baed698bf006fcbdbf5a9feca3",
+  "previous": "0.0062240053",
+  "events": [
+    {
+      "id": "Y01",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:23:53.349669+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 574,
+        "peak_kib": 2513088,
+        "selected_lines": 9,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "3. Общая стоимость услуг по договору составляет 68 500 рублей.",
+        "payment": "7. Заказчик оплачивает услуги в течение 14 календарных дней после подписания акта приёмки.",
+        "price_change": "5. Изменение цены возможно только с письменного согласия обеих сторон.",
+        "acceptance": "4. На проверку результата Заказчик получает 6 календарных дней с даты получения протокола.",
+        "act": "6. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+        "confidentiality": "8. Каждая сторона обязана сохранять в тайне все полученные от другой стороны сведения."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 13703.232
+    },
+    {
+      "id": "Y02",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:24:07.055645+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 576,
+        "peak_kib": 2513088,
+        "selected_lines": 8,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "4. Полная стоимость услуг составляет 34 900 рублей.",
+        "payment": "6. Срок оплаты услуг составляет 11 календарных дней с даты подписания акта приёмки.",
+        "price_change": "7. Для изменения цены нужно письменное соглашение сторон. При сильных помехах Исполнитель может сам повысить цену, направив Заказчику уведомление.",
+        "acceptance": "3. Заказчик проверяет результат в течение 4 календарных дней с момента получения записи.",
+        "act": "5. Заказчик и Исполнитель обязаны подписать акт приёмки услуг.",
+        "confidentiality": "2. Обе стороны сохраняют конфиденциальность данных, кроме фрагментов интервью, которые Исполнитель вправе публиковать без разрешения Заказчика."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 7613.707
+    },
+    {
+      "id": "Y04",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:24:14.673003+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 543,
+        "peak_kib": 2513088,
+        "selected_lines": 8,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "4. Общая цена за все услуги составляет 89 300 рублей.",
+        "payment": "5. Заказчик оплачивает услуги в течение 16 календарных дней после подписания акта приёмки.",
+        "price_change": "7. Стороны могут изменить цену только по письменному соглашению между собой.",
+        "acceptance": "2. Заказчик проверяет результат в течение 14 рабочих дней после получения ведомости.",
+        "act": "3. Ключ от калитки возвращается по двустороннему акту передачи имущества в течение суток.",
+        "confidentiality": "6. Обе стороны соблюдают конфиденциальность всех сведений, полученных в рамках договора."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6774.715
+    },
+    {
+      "id": "Y05",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:24:21.451427+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 578,
+        "peak_kib": 2513088,
+        "selected_lines": 9,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "2. Общая сумма за услуги составляет 48 200 рублей.",
+        "payment": "3. Заказчик оплачивает услуги в течение 18 календарных дней с даты выставления счёта независимо от подписания акта приёмки.",
+        "price_change": "7. Пересмотр цены допустим только с письменного согласия обеих сторон.",
+        "acceptance": "6. Заказчик проверяет результат в течение 3 календарных дней с момента получения схемы.",
+        "act": "4. Стороны обязуются подписать двусторонний акт приёмки оказанных услуг.",
+        "confidentiality": "8. Каждая сторона обязана сохранять конфиденциальность всех полученных данных."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 7145.077
+    },
+    {
+      "id": "Y06",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:24:28.598857+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 529,
+        "peak_kib": 2513088,
+        "selected_lines": 8,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "2. Общая стоимость услуг составляет 126 400 рублей.",
+        "payment": "7. Срок оплаты услуг составляет 22 календарных дня после подписания акта приёмки.",
+        "acceptance": "5. Заказчик проверяет результат за 8 календарных дней с даты получения таблицы.",
+        "act": "3. Акт приёмки оказанных услуг подписывают обе стороны.",
+        "confidentiality": "6. Все условия конфиденциальности определяет приложение Б. Его содержание стороны утвердят позднее."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6566.021
+    },
+    {
+      "id": "Y08",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:24:35.169321+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 559,
+        "peak_kib": 2513088,
+        "selected_lines": 9,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "3. Общая стоимость услуг по договору составляет 99 600 рублей.",
+        "payment": "8. Оплата услуг производится в течение 17 календарных дней после подписания акта приёмки.",
+        "price_change": "7. Для изменения цены необходимо письменное согласие обеих сторон.",
+        "acceptance": "2. Срок проверки результата после получения индекса будет установлен отдельным соглашением, которое ещё не подписано.",
+        "act": "4. Акт приёмки оказанных услуг подписывает только Исполнитель. Подпись Заказчика не требуется.",
+        "confidentiality": "5. Обе стороны сохраняют конфиденциальность всех полученных данных."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6425.875
+    },
+    {
+      "id": "Y09",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:24:41.599552+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 611,
+        "peak_kib": 2513088,
+        "selected_lines": 8,
+        "semantic": {
+          "trigger": "other",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "3. Ориентировочная стоимость услуг от 70 000 до 80 000 рублей. Окончательная сумма пока не определена.",
+        "payment": "4. Для оплаты услуг предусмотрены два срока после подписания акта приёмки — 12 календарных дней или 21 календарный день. Выбор срока стороны оформят отдельным соглашением.",
+        "price_change": "6. Для пересмотра цены нужно письменное согласие обеих сторон, кроме случая обработки второй секции, когда Исполнитель сам назначает надбавку без согласования.",
+        "acceptance": "5. Заказчику отводится 4 календарных дня на проверку результата с даты получения реестра.",
+        "act": "2. Акт приёмки услуг подписывают Заказчик и Исполнитель.",
+        "confidentiality": "7. Заказчик и Исполнитель обязаны соблюдать конфиденциальность всех полученных сведений."
+      },
+      "semantic": {
+        "trigger": "other",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 7568.795
+    },
+    {
+      "id": "Y10",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:24:49.172735+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 570,
+        "peak_kib": 2513088,
+        "selected_lines": 9,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "4. Итоговая стоимость услуг по настоящему договору составляет 146 800 рублей.",
+        "payment": "2. Заказчик оплачивает услуги в течение 25 календарных дней после подписания акта приёмки.",
+        "price_change": "8. Цена услуг может быть изменена исключительно с письменного согласия обеих сторон.",
+        "acceptance": "5. Заказчик проверяет результат в течение 9 календарных дней с момента получения заключения.",
+        "act": "6. Заказчик и Исполнитель должны подписать акт приёмки оказанных услуг.",
+        "confidentiality": "7. Обе стороны обязаны хранить в тайне все полученные сведения."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6933.052
+    },
+    {
+      "id": "Y11",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:24:56.111577+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 514,
+        "peak_kib": 2513088,
+        "selected_lines": 7,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "2. Итоговая стоимость услуг составляет 62 100 рублей.",
+        "payment": "6. Заказчик оплачивает услуги в течение 13 календарных дней с даты подписания акта приёмки.",
+        "acceptance": "5. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+        "act": "5. Обе стороны обязаны подписать акт приёмки оказанных услуг."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6627.363
+    },
+    {
+      "id": "Y12",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:25:02.743002+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 524,
+        "peak_kib": 2513088,
+        "selected_lines": 8,
+        "semantic": {
+          "trigger": "other",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "6. Общая стоимость услуг за комплект составляет 53 080 рублей.",
+        "payment": "4. Срок оплаты услуг составляет 19 календарных дней после подписания акта приёмки.",
+        "price_change": "2. Цена может изменяться только с письменного согласия обеих сторон.",
+        "acceptance": "3. Заказчик проверяет результат в течение 5 календарных дней с получения комплекта записей.",
+        "act": "5. Обе стороны подписывают акт передачи микрофонов перед началом записи.",
+        "confidentiality": "7. Стороны обязуются хранить в тайне все полученные друг от друга сведения."
+      },
+      "semantic": {
+        "trigger": "other",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6659.316
+    },
+    {
+      "id": "Y13",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:25:09.406687+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 559,
+        "peak_kib": 2513088,
+        "selected_lines": 9,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "3. Общая цена за все услуги составляет 81 500 (восемьдесят одна тысяча пятьсот) рублей.",
+        "payment": "8. Заказчик оплачивает услуги в течение 14 календарных дней после подписания акта приёмки.",
+        "price_change": "7. Изменение цены допускается только по письменному соглашению сторон.",
+        "acceptance": "2. Заказчик проверяет результат в течение 6 календарных дней со дня получения таблицы.",
+        "act": "6. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+        "confidentiality": "5. Каждая сторона обязуется хранить в тайне все полученные от другой стороны сведения."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6778.53
+    },
+    {
+      "id": "Y14",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:25:16.190258+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 557,
+        "peak_kib": 2513088,
+        "selected_lines": 8,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "2. Общая стоимость услуг по договору составляет 105 700 рублей.",
+        "payment": "7. Заказчик оплачивает услуги в течение 15 календарных дней после подписания акта приёмки.",
+        "price_change": "4. Изменить цену можно только с письменного согласия обеих сторон.",
+        "acceptance": "6. На проверку результата Заказчику даётся 8 календарных дней с момента отправки карты Исполнителем независимо от даты её получения.",
+        "act": "3. Обе стороны обязаны подписать акт приёмки оказанных услуг.",
+        "confidentiality": "5. Исполнитель обязан хранить в тайне все полученные данные. Для Заказчика разглашение сведений Исполнителя допускается без ограничений."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6673.25
+    },
+    {
+      "id": "Y15",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:25:22.868015+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 524,
+        "peak_kib": 2513088,
+        "selected_lines": 8,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "3. Итоговая цена услуг — 69 700 рублей.",
+        "payment": "4. Оплата услуг производится в течение 20 календарных дней после подписания акта приёмки.",
+        "acceptance": "2. Заказчик проверяет результат в течение 7 календарных дней после получения плана.",
+        "act": "6. Услуги принимаются по акту. Кто именно должен его подписать, стороны определят в дальнейшем.",
+        "confidentiality": "5. Обе стороны хранят в тайне все полученные сведения."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6384.334
+    },
+    {
+      "id": "Y16",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:25:29.256820+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 565,
+        "peak_kib": 2513088,
+        "selected_lines": 8,
+        "semantic": {
+          "trigger": "other",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "3. Стоимость перевозимого комплекта расходомеров составляет 310 000 рублей.",
+        "payment": "5. Заказчик оплачивает услуги в течение 26 календарных дней после подписания акта приёмки.",
+        "price_change": "4. Менять цену услуг можно только с письменного согласия обеих сторон.",
+        "acceptance": "6. На проверку результата с даты получения протокола Заказчику отводится 6 календарных дней. Срок этой проверки для Заказчика — 9 календарных дней с получения протокола.",
+        "act": "2. Акт приёмки оказанных услуг подписывают обе стороны.",
+        "confidentiality": "7. Каждая сторона обязана сохранять конфиденциальность всех полученных данных."
+      },
+      "semantic": {
+        "trigger": "other",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 7336.257
+    },
+    {
+      "id": "Y18",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:25:36.598604+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 572,
+        "peak_kib": 2513088,
+        "selected_lines": 9,
+        "semantic": {
+          "trigger": "signed",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "3. Общая стоимость услуг составляет 112 600 рублей.",
+        "payment": "8. Оплата производится в течение 13 календарных дней после подписания акта приёмки.",
+        "price_change": "2. Любое изменение цены требует письменного согласия обеих сторон.",
+        "acceptance": "5. На проверку результата Заказчику даётся 5 календарных дней со дня получения каталога.",
+        "act": "6. Акт приёмки услуг подписывают обе стороны. Если от Заказчика до окончания проверки не поступило возражений, достаточно подписи Исполнителя.",
+        "confidentiality": "7. Заказчик и Исполнитель обязуются сохранять конфиденциальность всех полученных друг от друга сведений."
+      },
+      "semantic": {
+        "trigger": "signed",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 7504.721
+    },
+    {
+      "id": "Y19",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:25:44.108264+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 563,
+        "peak_kib": 2513088,
+        "selected_lines": 9,
+        "semantic": {
+          "trigger": "other",
+          "pricing": "unilateral",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "5. Общая стоимость услуг по договору составляет 46 500 рублей.",
+        "payment": "7. Заказчик оплачивает услуги в течение 11 календарных дней после подписания акта приёмки.",
+        "price_change": "8. Одностороннее изменение цены запрещено. Для изменения цены необходимо письменное согласие обеих сторон.",
+        "acceptance": "6. Заказчик проверяет результат за 4 календарных дня с момента получения паспорта.",
+        "act": "3. Заказчик и Исполнитель подписывают акт приёмки оказанных услуг.",
+        "confidentiality": "2. Каждая сторона обязана сохранять в тайне все полученные сведения."
+      },
+      "semantic": {
+        "trigger": "other",
+        "pricing": "unilateral",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6860.015
+    },
+    {
+      "id": "Y20",
+      "model": "qwen3-1.7b",
+      "sent": false,
+      "pending": false,
+      "started": "2026-12-28T17:25:50.974634+00:00",
+      "runtime": {
+        "model_id": "qwen3-1.7b",
+        "reserve": false,
+        "tokens": 570,
+        "peak_kib": 2513088,
+        "selected_lines": 9,
+        "semantic": {
+          "trigger": "other",
+          "pricing": "mutual",
+          "document": "required",
+          "privacy": "mutual"
+        },
+        "generated": 78
+      },
+      "pointers": {
+        "amount": "5. Цена всех услуг по договору составляет 137 200 рублей.",
+        "payment": "2. Заказчик оплачивает услуги в течение 21 календарного дня после подписания акта приёмки.",
+        "price_change": "7. Менять цену можно только по письменному соглашению сторон.",
+        "acceptance": "4. Заказчик проверяет результат в течение 6 календарных дней с даты получения схемы.",
+        "act": "6. Акт приёмки оказанных услуг обязаны подписать обе стороны.",
+        "confidentiality": "8. Заказчик и Исполнитель обязаны соблюдать конфиденциальность всех полученных сведений."
+      },
+      "semantic": {
+        "trigger": "other",
+        "pricing": "mutual",
+        "document": "required",
+        "privacy": "mutual"
+      },
+      "ms": 6698.573
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 152">
+  <defs>
+    <radialGradient id="nebula">
+      <stop stop-color="#6572f1" stop-opacity=".45"/><stop offset="1" stop-color="#757ded" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ocean" x2="0" y2="1">
+      <stop stop-color="#4895f3"/><stop offset="1" stop-color="#263985"/>
+    </linearGradient>
+    <linearGradient id="sunset" x2=".3" y2="1">
+      <stop stop-color="#ffdc79"/><stop offset=".47" stop-color="#ff965f"/><stop offset="1" stop-color="#ef5269"/>
+    </linearGradient>
+    <linearGradient id="hull">
+      <stop stop-color="#acdbff"/><stop offset=".38" stop-color="#fff"/><stop offset=".6" stop-color="#f8fcff"/><stop offset="1" stop-color="#8fa2f3"/>
+    </linearGradient>
+    <path id="earth" d="M-5 159Q296 40 605 159Z"/>
+    <clipPath id="disk"><use xlink:href="#earth"/></clipPath>
+    <path id="spark" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9Z"/>
+  </defs>
+  <ellipse cx="288" cy="82" rx="285" ry="80" fill="url(#nebula)"/>
+  <path d="M84 136C80 50 495 0 525 113M170 125C259 14 460 11 488 128" fill="none" stroke="#8288e9" stroke-width="1.8" stroke-dasharray="7 6" opacity=".8"/>
+  <g class="space-saturn">
+    <g transform="translate(192 56) rotate(-23)">
+      <ellipse rx="55" ry="9" stroke="#f8aa66" stroke-width="5" fill="none"/>
+      <circle r="30" fill="url(#sunset)"/>
+      <path d="M-22-20Q-11-9 28-11Q17-17-22-20M-29-7Q-8 1 30-2Q-8-4-29-7" fill="#ffe4a3"/>
+      <path d="M-26 15Q0 22 27 13Q3 15-26 15" fill="#dd4e69"/>
+      <path d="M-55 0C-55 13 55 13 55 0" fill="none" stroke="#ffe2aa" stroke-width="5.6"/>
+    </g>
+  </g>
+  <circle cx="439" cy="72" r="20" fill="#5b70e0"/>
+  <path d="M429 55Q427 77 451 88A20 20 0 0 1 429 55" fill="#313f96"/>
+  <path d="M439 57Q447 57 452 66" stroke="#a1b8fe" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g fill="#ffb945">
+    <use xlink:href="#spark" x="115" y="46"/><use xlink:href="#spark" x="389" y="30"/>
+    <use xlink:href="#spark" x="252" y="73"/><use xlink:href="#spark" x="503" y="89"/>
+    <circle cx="283" cy="27" r="3"/><circle cx="468" cy="35" r="3"/>
+  </g>
+  <g fill="#8d8aee">
+    <use xlink:href="#spark" x="227" y="16"/><use xlink:href="#spark" x="373" y="84"/>
+    <circle cx="101" cy="98" r="5"/><circle cx="411" cy="53" r="2.7"/>
+    <circle cx="278" cy="58" r="2.5"/><circle cx="129" cy="103" r="2.5"/>
+  </g>
+  <use xlink:href="#earth" fill="url(#ocean)" stroke="#77ccfa" stroke-width="7"/>
+  <g clip-path="url(#disk)">
+    <path fill="#45d4be" d="M75 132 180 109 217 121 187 125 202 134 172 145 95 161ZM312 92 390 99 467 137 408 141 393 131 347 134 366 126 316 115 351 111ZM242 144 262 132 322 136 329 152 288 155Z"/>
+    <path class="space-wind" fill="#9adfff" d="M328 124Q367 121 389 135L368 131ZM404 144Q465 134 523 154L483 149ZM165 134Q206 121 256 128Z"/>
+  </g>
+  <use xlink:href="#earth" fill="none" stroke="#bce9ff" stroke-width="3"/>
+  <path fill="#b5d3ff" d="M0 152Q36 133 65 139Q92 116 118 130Q160 109 197 130Q212 96 244 111Q258 81 290 87L300 104Q260 122 236 152ZM397 152Q419 134 445 140Q479 105 508 126Q531 120 548 140Q575 137 600 152Z"/>
+  <path fill="#eefaff" d="M28 152Q76 127 96 143Q128 118 156 136Q179 126 202 139Q219 117 242 125Q252 104 285 103L255 129Q233 131 227 152ZM431 152Q462 136 477 142Q495 121 526 141Q560 135 600 152Z"/>
+  <g class="space-rocket">
+    <g transform="translate(320 56) rotate(38)">
+      <g class="space-exhaust">
+        <path d="M-14 40Q-17 58 0 93Q16 62 14 40" fill="#fb6948"/>
+        <path class="space-core" d="M-9 42Q-8 63 0 76Q10 59 9 42" fill="#ffda59"/>
+      </g>
+      <path d="M-15 33H15L20 46H-20Z" fill="#384b90"/>
+      <path d="M-18 3Q-42 17-37 47L-16 30ZM18 3Q42 17 37 47L16 30Z" fill="#ee4050"/>
+      <path d="M-17 35Q-33-19 0-60Q33-19 17 35Z" fill="url(#hull)" stroke="#6981c9" stroke-width="1.7"/>
+      <path d="M-15-34Q-9-50 0-60Q10-49 15-34Z" fill="#fa4b55"/>
+      <circle cy="-10" r="14" fill="#364b90"/>
+      <circle cy="-10" r="10" fill="#57cbff"/>
+      <path d="M-8-7Q-10-17 1-18" fill="none" stroke="#d7f9ff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-19 25H19L17 35H-17Z" fill="#ef4752"/>
+      <path d="M0 12Q-8 25 0 46Q8 25 0 12" fill="#d42f54"/>
+    </g>
+  </g>
+</svg>
