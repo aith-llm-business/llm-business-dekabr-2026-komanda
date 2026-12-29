@@ -58,12 +58,17 @@ def test_isolated_cyrillic_document(monkeypatch, ext):
 
 def test_resource_limits_in_disposable_interpreter():
     command = """
-import resource, sys
+import resource, sys, sysconfig
 sys.path.insert(0,sys.argv[1])
+sys.path.append(sysconfig.get_path("purelib"))
 from review.isolated_import import _limit_posix, MEMORY_BYTES, TIMEOUT
 _limit_posix()
-memory = resource.RLIMIT_DATA if sys.platform == 'darwin' else resource.RLIMIT_AS
-for kind, maximum in [(memory, MEMORY_BYTES), (resource.RLIMIT_CPU, TIMEOUT),
+if sys.platform == 'darwin':
+    import psutil
+    bounds = (resource.RLIMIT_DATA, psutil.Process().memory_info().vms + MEMORY_BYTES)
+else:
+    bounds = (resource.RLIMIT_AS, MEMORY_BYTES)
+for kind, maximum in [bounds, (resource.RLIMIT_CPU, TIMEOUT),
                       (resource.RLIMIT_CORE, 0), (resource.RLIMIT_FSIZE, 0),
                       (resource.RLIMIT_NPROC, 0)]:
     soft, hard = resource.getrlimit(kind)

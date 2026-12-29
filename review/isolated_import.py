@@ -26,18 +26,29 @@ def _limit_posix():
     cap(resource.RLIMIT_FSIZE, 0)
     cap(resource.RLIMIT_NPROC, 0)
     cap(resource.RLIMIT_CPU, int(TIMEOUT))
-    # В macOS виртуальное адресное пространство включает большие области системных
-    # библиотек. Ограничиваем сегмент данных и проверяем фактическую память снаружи.
-    cap(resource.RLIMIT_DATA if sys.platform == "darwin" else resource.RLIMIT_AS, MEMORY_BYTES)
+    if sys.platform == "darwin":
+        # Mach VM учитывает уже зарезервированные области Python и библиотек.
+        # Задаём предел прироста, а родитель до передачи файла и во время
+        # разбора отдельно ограничивает общий RSS теми же 256 МиБ.
+        import psutil
+        baseline = psutil.Process().memory_info()
+        if baseline.rss > MEMORY_BYTES:
+            raise MemoryError
+        cap(resource.RLIMIT_DATA, baseline.vms + MEMORY_BYTES)
+    else:
+        cap(resource.RLIMIT_AS, MEMORY_BYTES)
 
 
 def _worker():
     # В Windows ограничения назначает родитель до записи. В Unix устанавливаем
     # лимиты в новом интерпретаторе до чтения данных, без preexec_fn в сервере.
     if os.name == "posix":
+        sys.path.append(sys.argv[1])
         _limit_posix()
     filename = json.loads(sys.stdin.buffer.readline(16384))
-    sys.path.extend((sys.argv[1], str(Path(__file__).resolve().parents[1])))
+    if os.name != "posix":
+        sys.path.append(sys.argv[1])
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
     from review.documents import MAX_BYTES, extract_text
 
     raw = sys.stdin.buffer.read(MAX_BYTES + 1)

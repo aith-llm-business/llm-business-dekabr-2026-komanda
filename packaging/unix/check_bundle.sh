@@ -41,5 +41,6 @@ python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/pytest
 import sys
 sys.path[:0] = sys.argv[1:3]
 import review, pytest
-sys.exit(pytest.main(["-q", "tests/test_posix_import.py", "tests/test_posix_storage.py"]))
+sys.exit(pytest.main(["-q", "tests/test_posix_import.py", "tests/test_posix_storage.py",
+                      "tests/test_posix_weights.py"]))
 ' "$app" "$RUNNER_TEMP/pytest"
