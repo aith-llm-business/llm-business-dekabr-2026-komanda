@@ -4,8 +4,6 @@ import json
 from subprocess import TimeoutExpired
 from math import isfinite
 
-from flask import abort, request, send_file
-
 from . import documents
 from .isolated_import import _run
 
@@ -45,6 +43,8 @@ def render(options, raw):
 
 
 def install(app, find_report):
+    from flask import abort, request, send_file
+
     @app.post("/api/reports/<report_id>/preview/<int:page>")
     def preview(report_id, page):
         report = find_report(report_id)

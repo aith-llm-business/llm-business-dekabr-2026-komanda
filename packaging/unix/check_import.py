@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import sysconfig
+from time import monotonic
 
 
 def check(app):
@@ -29,8 +30,10 @@ def check(app):
         print("Импорт", fmt, "код", direct.returncode, "байты", len(direct.stdout), flush=True)
         direct.check_returncode()
         assert direct.stdout == ("+" + expected).encode()
+        start = monotonic()
         measured = isolated_import._run_posix(payload)
         assert direct.stdout == measured
+        print(f"Изолированный импорт {fmt} за {monotonic() - start:.2f} с", flush=True)
 
 
 if __name__ == "__main__":

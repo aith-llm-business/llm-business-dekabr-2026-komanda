@@ -5,22 +5,13 @@ import re
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
-from xml.sax.saxutils import escape
+from typing import TYPE_CHECKING
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
-from docx import Document
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-from docx.shared import Mm, Pt, RGBColor
-from lxml import etree
-from pypdf import PdfReader, apply_configuration
-from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import mm
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Table, TableStyle, Spacer
+# Каждый файл читается в отдельном процессе с ограниченным временем.
+# Подключаем только парсер своего формата. Экспорт загружается по запросу.
+if TYPE_CHECKING:
+    from pypdf import PdfReader
 
 
 MAX_BYTES = 5 * 1024 * 1024
@@ -55,6 +46,9 @@ def _docx_text(raw: bytes) -> str:
 
 
 def _word_body(source) -> str:
+    from docx.oxml.ns import qn
+    from lxml import etree
+
     # Читаем по частям и освобождаем пройденные узлы, сохраняя порядок абзацев и ячеек.
     parser = etree.iterparse(
         source, events=("start", "end"), resolve_entities=False, no_network=True,
@@ -99,6 +93,8 @@ def _word_body(source) -> str:
 
 
 def _pdf_text(raw: bytes) -> str:
+    from pypdf import PdfReader, apply_configuration
+
     if not raw.startswith(b"%PDF-"):
         raise _InputError("Проверьте формат PDF.")
     # Ограничения действуют только на разбор текущего файла. Внешний декодер отключён.
@@ -114,7 +110,7 @@ def _pdf_text(raw: bytes) -> str:
         return _pdf_pages(reader)
 
 
-def _pdf_pages(reader: PdfReader) -> str:
+def _pdf_pages(reader: "PdfReader") -> str:
     if reader.is_encrypted:
         raise _InputError("PDF защищён паролем. Загрузите копию без защиты.")
     if len(reader.pages) > 100:
@@ -272,6 +268,9 @@ def _clean(value: str) -> str:
 
 
 def _register_fonts() -> None:
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+
     if "Sverka" in pdfmetrics.getRegisteredFontNames():
         return
     windows = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
@@ -290,6 +289,13 @@ def _register_fonts() -> None:
 
 
 def make_pdf(report: dict, *, protocol=False) -> bytes:
+    from xml.sax.saxutils import escape
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.units import mm
+    from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Table, TableStyle, Spacer
+
     _register_fonts()
     output = BytesIO()
     document = SimpleDocTemplate(
@@ -360,6 +366,11 @@ def make_pdf(report: dict, *, protocol=False) -> bytes:
 
 
 def make_docx(report: dict, *, protocol=False) -> bytes:
+    from docx import Document
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    from docx.shared import Mm, Pt, RGBColor
+
     doc = Document()
     doc.core_properties.author = "Сверка"
     doc.core_properties.title = _clean(report["title"])[:255]
