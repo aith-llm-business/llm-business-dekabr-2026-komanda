@@ -5,14 +5,7 @@ out="$1"
 test "${GITHUB_ACTIONS:-}" = true
 case "$(uname -s)" in
     Darwin)
-        # На выделенной машине создаётся отдельная разблокированная связка.
-        store="$RUNNER_TEMP/sverka-ci.keychain-db"
-        key="$(openssl rand -hex 32)"
-        security create-keychain -p "$key" "$store"
-        security unlock-keychain -p "$key" "$store"
-        unset key
-        security list-keychains -d user -s "$store"
-        security default-keychain -d user -s "$store"
+        test -f "$RUNNER_TEMP/sverka-ci.keychain-db"
         mount="$RUNNER_TEMP/SverkaVolume"
         hdiutil attach -nobrowse -readonly -mountpoint "$mount" "$out"/*.dmg
         trap 'hdiutil detach "$mount" || true' EXIT

@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
+          - os: macos-26
             target: macOS-Apple-Silicon
             extension: dmg
           - os: macos-26-intel
@@ -41,6 +41,16 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends squashfs-tools gnome-keyring dbus-x11 xvfb xauth libxft2 libxss1
+      - name: Создать временную связку ключей для тестов
+        if: runner.os == 'macOS'
+        run: |
+          store="$RUNNER_TEMP/sverka-ci.keychain-db"
+          key="$(openssl rand -hex 32)"
+          security create-keychain -p "$key" "$store"
+          security unlock-keychain -p "$key" "$store"
+          unset key
+          security list-keychains -d user -s "$store"
+          security default-keychain -d user -s "$store"
       - name: Собрать нативный пакет
         run: |
           uname -sm

@@ -281,6 +281,9 @@ def main():
         run(python, "-I", "-B", "-X", "utf8", HERE / "check_import.py", ROOT)
     dependencies(cache, app, jsbin)
     sources(app, cache)
+    if MAC and os.environ.get("GITHUB_ACTIONS") == "true":
+        run(python, "-I", "-B", "-X", "utf8", HERE / "verify.py", app)
+        run(app / "runtime/bin/node", HERE / "check_engine.mjs", app)
     picture = bundle / ("Contents/Resources/Sverka.icns" if MAC else "sverka.png")
     run(python, "-I", "-B", "-c",
         "import sys; sys.path.insert(0,sys.argv[1]); from build import icon; icon(sys.argv[2])", HERE, picture)

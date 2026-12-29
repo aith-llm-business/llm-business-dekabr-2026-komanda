@@ -10,6 +10,8 @@ import re
 import secrets
 import sys
 import tempfile
+import traceback
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 TITLE = "Договор M01"
@@ -40,14 +42,26 @@ def check_ui(client, with_model):
 
 def inputs(client):
     from review import isolated_import
+    run_worker = isolated_import._run_posix
+
+    def trace_worker(payload):
+        # Диагностика только для комплекта M01 в изолированном тесте.
+        try:
+            return run_worker(payload)
+        except Exception:
+            traceback.print_exc()
+            raise
+
     folder = next((ROOT / "Тестовые документы").glob("01. */M01"))
     data = {"title": TITLE, "deal": {"amount": 56250, "payment_days": 15, "acceptance_days": 5}}
     for ext in ("docx", "pdf"):
         for stem, field in (("01 Договор", "contract"), ("02 Шаблон", "template"), ("03 Регламент", "policy")):
             path = folder / f"{stem}.{ext}"
             raw = path.read_bytes()
-            result = client.post("/api/import", data={"file": (BytesIO(raw), path.name)})
-            require(result.status_code == 200, f"Ошибка импорта {path.name} ({result.status_code}).")
+            with patch.object(isolated_import, "_run_posix", trace_worker):
+                result = client.post("/api/import", data={"file": (BytesIO(raw), path.name)})
+            if result.status_code != 200:
+                raise RuntimeError(f"Ошибка импорта {path.name} ({result.status_code}): {result.get_json(silent=True)}")
             text = result.json["text"]
             require(len(text) > 100, f"Неполный импорт {path.name}.")
             if ext == "docx":

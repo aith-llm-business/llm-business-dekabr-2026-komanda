@@ -125,12 +125,15 @@ def _run_posix(payload):
                         try:
                             if watch.memory_info().rss > MEMORY_BYTES:
                                 raise RuntimeError
-                        except psutil.NoSuchProcess:
-                            if process.poll() is None:
-                                raise RuntimeError from None
-                            watch = None
                         except psutil.Error:
-                            raise RuntimeError from None
+                            # В macOS процесс может исчезнуть из таблицы Mach
+                            # до того, как waitpid заметит его завершение.
+                            # Без наблюдения разрешаем только подтверждённый выход.
+                            try:
+                                process.wait(timeout=min(0.1, left))
+                            except subprocess.TimeoutExpired:
+                                raise RuntimeError("RSS недоступен") from None
+                            watch = None
                     for key, event in selector.select(min(0.05, left)):
                         if event == selectors.EVENT_WRITE:
                             try:
@@ -151,7 +154,7 @@ def _run_posix(payload):
                             if len(output) > 9_000_128:  # PNG и номер страницы
                                 raise RuntimeError
             if process.returncode:
-                raise RuntimeError
+                raise RuntimeError(f"Код завершения импортёра {process.returncode}")
             return bytes(output)
         finally:
             if process.poll() is None:
