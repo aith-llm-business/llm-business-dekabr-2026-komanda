@@ -149,6 +149,37 @@ def dependencies(cache, app, jsbin):
         'import {getLlama} from "node-llama-cpp"; console.log(typeof getLlama);', cwd=app)
 
 
+def configure_mac_engine(app, engine):
+    """Учебные замеры используют исходный worker. Настраиваем только его копию в .app."""
+    worker = app / "review/worker.mjs"
+    client = app / "review/llm.py"
+
+    def replace(path, old, new, count=1):
+        source = path.read_text("utf8")
+        if source.count(old) != count:
+            raise RuntimeError(f"Изменилась точка настройки в {path.name}")
+        path.write_text(source.replace(old, new), "utf8")
+
+    # Не перегружаем малые машины шестью потоками. Оставляем процессор
+    # для интерфейса и обмена с моделью при наличии нескольких ядер.
+    replace(worker, "const threads = Math.min(10,",
+            "import {availableParallelism} from 'node:os';\n"
+            "const threads = Math.min(10, Math.max(1, availableParallelism() - 1),")
+    if engine == "mac-arm64-metal":
+        replace(worker, "gpu: false, build: 'never'", "gpu: 'metal', build: 'never'")
+        # У виртуального дисплея может быть Metal без аппаратного ускорителя.
+        replace(worker, "const model = await llama.loadModel({modelPath: process.argv[2]});",
+                "const devices = await llama.getGpuDeviceNames();\n"
+                "const useGpu = devices.some(name => name && !/virtual|software/i.test(name));\n"
+                "const model = await llama.loadModel({modelPath: process.argv[2],\n"
+                "  ...(useGpu ? {} : {gpuLayers: 0})});")
+    # Первичная загрузка GGUF и инициализация Metal предшествуют генерации.
+    # Срок работы с документом в отдельном импортёре остаётся 12 секунд.
+    replace(worker, "AbortSignal.timeout(85000)", "AbortSignal.timeout(150000)", 2)
+    for secs in (98, 100):
+        replace(client, f"_responses.get(timeout={secs})", "_responses.get(timeout=210)")
+
+
 def sources(app, cache):
     for pattern in ["run.py", "models.json", "package.json", "review/*.py", "review/*.mjs", "review/roles.json",
                     "examples/*.json", "frontend/dist/**/*", "evaluation/*.json", "evaluation/v*/**/*.json",
@@ -160,14 +191,8 @@ def sources(app, cache):
                 shutil.copyfile(item, dest)
     for name in ("launcher.py", "desktop.py", "weights.py"):
         shutil.copyfile(HERE / name, app / name)
-    if ENGINE == "mac-arm64-metal":
-        # Единственный движок для Apple Silicon собирается с Metal. Сохраняем
-        # исходный CPU-сценарий замеров без изменений в остальных сборках.
-        worker = app / "review/worker.mjs"
-        script = worker.read_text("utf8")
-        if script.count("gpu: false, build: 'never'") != 1:
-            raise RuntimeError("Проверьте настройку движка Apple Silicon.")
-        worker.write_text(script.replace("gpu: false, build: 'never'", "gpu: 'metal', build: 'never'"), "utf8")
+    if MAC:
+        configure_mac_engine(app, ENGINE)
     (app / "fonts").mkdir()
     for name, digest in FONT_HASHES.items():
         shutil.copyfile(acquire(cache, name, FONTS + name, digest), app / "fonts" / name)
