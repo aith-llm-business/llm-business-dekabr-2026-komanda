@@ -1,0 +1,615 @@
+[
+  {
+    "id": "M01",
+    "subject": "Карта погрузочных площадок",
+    "deal": {
+      "amount": 56250,
+      "payment_days": 15,
+      "acceptance_days": 5
+    },
+    "expected": []
+  },
+  {
+    "id": "M02",
+    "subject": "Выверка указателей музея",
+    "deal": {
+      "amount": 73000,
+      "payment_days": 20,
+      "acceptance_days": 7
+    },
+    "expected": []
+  },
+  {
+    "id": "M03",
+    "subject": "Учёт возвратной тары",
+    "deal": {
+      "amount": 89750,
+      "payment_days": 10,
+      "acceptance_days": 3
+    },
+    "expected": []
+  },
+  {
+    "id": "M04",
+    "subject": "Оцифровка нотных тетрадей",
+    "deal": {
+      "amount": 58500,
+      "payment_days": 30,
+      "acceptance_days": 10
+    },
+    "expected": []
+  },
+  {
+    "id": "M05",
+    "subject": "Акустика камерного зала",
+    "deal": {
+      "amount": 75250,
+      "payment_days": 25,
+      "acceptance_days": 6
+    },
+    "expected": []
+  },
+  {
+    "id": "M06",
+    "subject": "Съёмка образцов керамики",
+    "deal": {
+      "amount": 92000,
+      "payment_days": 14,
+      "acceptance_days": 5
+    },
+    "expected": [
+      {
+        "code": "amount",
+        "point": "2.1",
+        "source": "deal",
+        "ref": "amount",
+        "reason": "Стоимость фотосъёмки завышена на 18 000 рублей.",
+        "action": "Указать согласованную стоимость 92 000 рублей.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M07",
+    "subject": "Маркировка стеллажей",
+    "deal": {
+      "amount": 108750,
+      "payment_days": 15,
+      "acceptance_days": 7
+    },
+    "expected": [
+      {
+        "code": "payment",
+        "point": "2.2",
+        "source": "deal",
+        "ref": "payment_days",
+        "reason": "На оплату отведено 35 дней вместо 15.",
+        "action": "Зафиксировать срок 15 календарных дней после подписания акта.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M08",
+    "subject": "Инструкция для экскурсоводов",
+    "deal": {
+      "amount": 77500,
+      "payment_days": 20,
+      "acceptance_days": 3
+    },
+    "expected": [
+      {
+        "code": "acceptance",
+        "point": "3.1",
+        "source": "deal",
+        "ref": "acceptance_days",
+        "reason": "Проверка экскурсионного сценария занимает 12 дней вместо 3.",
+        "action": "Сократить срок приёмки до 3 календарных дней.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M09",
+    "subject": "Разметка видеокаталога",
+    "deal": {
+      "amount": 94250,
+      "payment_days": 10,
+      "acceptance_days": 10
+    },
+    "expected": [
+      {
+        "code": "confidentiality",
+        "point": "4.1",
+        "source": "policy",
+        "ref": "2.3",
+        "reason": "Разрешено раскрытие сведений без согласия Заказчика.",
+        "action": "Установить одинаковое требование письменного согласия для обеих сторон.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M10",
+    "subject": "Обследование витрин",
+    "deal": {
+      "amount": 111000,
+      "payment_days": 30,
+      "acceptance_days": 6
+    },
+    "expected": [
+      {
+        "code": "price_change",
+        "point": "2.3",
+        "source": "policy",
+        "ref": "2.1",
+        "reason": "Исполнитель может повысить цену без согласования.",
+        "action": "Разрешить изменение цены только по письменному соглашению сторон.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M11",
+    "subject": "Проверка упаковки для доставки",
+    "deal": {
+      "amount": 127750,
+      "payment_days": 25,
+      "acceptance_days": 5
+    },
+    "expected": [
+      {
+        "code": "confidentiality",
+        "point": "4.1",
+        "source": "policy",
+        "ref": "2.3",
+        "reason": "Исключение для партнёров позволяет передавать сведения без согласия.",
+        "action": "Применить к партнёрам общий порядок раскрытия сведений.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M12",
+    "subject": "Расшифровка интервью",
+    "deal": {
+      "amount": 96500,
+      "payment_days": 14,
+      "acceptance_days": 7
+    },
+    "expected": [
+      {
+        "code": "price_change",
+        "point": "2.3",
+        "source": "template",
+        "ref": "2.3",
+        "reason": "Опубликованные Исполнителем тарифы меняют цену в обход соглашения.",
+        "action": "Убрать автоматическое применение новых тарифов.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M13",
+    "subject": "Анализ загрузки причала",
+    "deal": {
+      "amount": 113250,
+      "payment_days": 15,
+      "acceptance_days": 3
+    },
+    "expected": [
+      {
+        "code": "payment",
+        "point": "2.2",
+        "source": "template",
+        "ref": "2.2",
+        "reason": "Число дней совпадает, но отсчёт начинается от выставления счёта.",
+        "action": "Отсчитывать срок от подписания акта обеими сторонами.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M14",
+    "subject": "Учёт декораций театра",
+    "deal": {
+      "amount": 130000,
+      "payment_days": 20,
+      "acceptance_days": 10
+    },
+    "expected": [
+      {
+        "code": "act",
+        "point": "3.3",
+        "source": "policy",
+        "ref": "2.2",
+        "reason": "При молчании Заказчика достаточно одной подписи.",
+        "action": "Сохранить требование о двух подписях и при отсутствии замечаний.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M15",
+    "subject": "Перевод каталога светильников",
+    "deal": {
+      "amount": 146750,
+      "payment_days": 10,
+      "acceptance_days": 6
+    },
+    "expected": [
+      {
+        "code": "acceptance",
+        "point": "3.1",
+        "source": "policy",
+        "ref": "1.2",
+        "reason": "Количество дней верно, но использованы рабочие дни.",
+        "action": "Определить срок проверки перевода как 6 календарных дней со дня получения.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M16",
+    "subject": "Паспортизация станков",
+    "deal": {
+      "amount": 115500,
+      "payment_days": 30,
+      "acceptance_days": 5
+    },
+    "expected": [
+      {
+        "code": "amount",
+        "point": "2.1",
+        "source": "deal",
+        "ref": "amount",
+        "reason": "Цифрами указано 115 500 рублей, прописью — 125 000.",
+        "action": "Подтвердить цену и привести оба написания к одному значению.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M17",
+    "subject": "Регламент диспетчерской",
+    "deal": {
+      "amount": 132250,
+      "payment_days": 25,
+      "acceptance_days": 7
+    },
+    "expected": [
+      {
+        "code": "price_change",
+        "point": "2.3",
+        "source": "template",
+        "ref": "2.3",
+        "reason": "Шаблон допускает повышение цены одной стороной при продлении. Пункт 2.1 регламента это запрещает.",
+        "action": "Уточнить у владельца документов, какую редакцию шаблона применять. Сохранить запрет до ответа.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M18",
+    "subject": "Исследование книжной выкладки",
+    "deal": {
+      "amount": 149000,
+      "payment_days": 14,
+      "acceptance_days": 3
+    },
+    "expected": [
+      {
+        "code": "acceptance",
+        "point": "3.2",
+        "source": "deal",
+        "ref": "acceptance_days",
+        "reason": "В п. 3.1 указано 3 календарных дня, а в п. 3.2 — 9 календарных дней.",
+        "action": "Уточнить единый срок приёмки и устранить повторное условие.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M19",
+    "subject": "Вычитка брендбука",
+    "deal": {
+      "amount": 165750,
+      "payment_days": 15,
+      "acceptance_days": 10
+    },
+    "expected": [
+      {
+        "code": "confidentiality",
+        "point": "4.1",
+        "source": "template",
+        "ref": "4.1",
+        "reason": "Шаблон разрешает свободное раскрытие, хотя пункт 2.3 регламента требует письменного согласия.",
+        "action": "Запросить действующий шаблон и подтвердить порядок раскрытия.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M20",
+    "subject": "Сравнение маршрутов развоза",
+    "deal": {
+      "amount": 134500,
+      "payment_days": 20,
+      "acceptance_days": 6
+    },
+    "expected": [
+      {
+        "code": "payment",
+        "point": "2.4",
+        "source": "deal",
+        "ref": "payment_days",
+        "reason": "Для одного платежа пункты 2.2 и 2.4 задают разные сроки — 20 и 28 дней.",
+        "action": "Подтвердить приоритет срока из карточки и удалить дублирующий пункт.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M21",
+    "subject": "Подготовка музейных этикеток",
+    "deal": {
+      "amount": 151250,
+      "payment_days": 10,
+      "acceptance_days": 5
+    },
+    "expected": [
+      {
+        "code": "confidentiality",
+        "point": "",
+        "source": "template",
+        "ref": "4.1",
+        "reason": "В разделе 4 описана передача файлов, но нет обязанности сторон сохранять сведения в тайне.",
+        "action": "Запросить пункт о взаимной конфиденциальности и условиях передачи третьим лицам.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M22",
+    "subject": "Обмер выставочных стендов",
+    "deal": {
+      "amount": 168000,
+      "payment_days": 30,
+      "acceptance_days": 7
+    },
+    "expected": [
+      {
+        "code": "act",
+        "point": "",
+        "source": "template",
+        "ref": "3.2",
+        "reason": "В разделе 3 упомянут лишь акт передачи имущества. Отсчёт оплаты от акта не задаёт порядок его оформления.",
+        "action": "Добавить обязанность обеих сторон подписать акт приёмки услуг.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M23",
+    "subject": "Редактура учебного курса",
+    "deal": {
+      "amount": 184750,
+      "payment_days": 25,
+      "acceptance_days": 3
+    },
+    "expected": [
+      {
+        "code": "payment",
+        "point": "",
+        "source": "deal",
+        "ref": "payment_days",
+        "reason": "В разделе 2 есть способ расчёта, но нет срока оплаты.",
+        "action": "Подтвердить и включить срок 25 календарных дней после подписания акта.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M24",
+    "subject": "Сверка рецептур пекарни",
+    "deal": {
+      "amount": 153500,
+      "payment_days": 14,
+      "acceptance_days": 10
+    },
+    "expected": [
+      {
+        "code": "price_change",
+        "point": "",
+        "source": "policy",
+        "ref": "2.1",
+        "reason": "В разделе 2 определён состав цены, порядок её изменения отсутствует.",
+        "action": "Включить запрет одностороннего изменения цены.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M25",
+    "subject": "Раскладка деталей набора",
+    "deal": {
+      "amount": 170250,
+      "payment_days": 15,
+      "acceptance_days": 6
+    },
+    "expected": [
+      {
+        "code": "acceptance",
+        "point": "",
+        "source": "deal",
+        "ref": "acceptance_days",
+        "reason": "В разделе 3 не установлена продолжительность проверки набора.",
+        "action": "Подтвердить срок 6 календарных дней с получения результата и включить его в договор.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M26",
+    "subject": "Исследование шума в мастерской",
+    "deal": {
+      "amount": 187000,
+      "payment_days": 20,
+      "acceptance_days": 5
+    },
+    "expected": [
+      {
+        "code": "amount",
+        "point": "2.1",
+        "source": "deal",
+        "ref": "amount",
+        "reason": "Оплата услуг занижена на 5 000 рублей. Оценка шумомера не входит в расчёт.",
+        "action": "Установить общую стоимость услуг 187 000 рублей.",
+        "kind": "deviation"
+      },
+      {
+        "code": "acceptance",
+        "point": "3.1",
+        "source": "deal",
+        "ref": "acceptance_days",
+        "reason": "На приёмку отведено 8 дней вместо 5.",
+        "action": "Согласовать срок приёмки 5 календарных дней.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M27",
+    "subject": "Учёт текстиля гостиницы",
+    "deal": {
+      "amount": 203750,
+      "payment_days": 10,
+      "acceptance_days": 7
+    },
+    "expected": [
+      {
+        "code": "price_change",
+        "point": "2.3",
+        "source": "policy",
+        "ref": "2.1",
+        "reason": "Порядок пересмотра цены отложен до согласования отсутствующего приложения.",
+        "action": "Запросить приложение № 2 и проверить запрет одностороннего изменения цены.",
+        "kind": "clarify"
+      },
+      {
+        "code": "confidentiality",
+        "point": "4.1",
+        "source": "template",
+        "ref": "4.1",
+        "reason": "Обязанность сохранять сведения в тайне возложена лишь на Исполнителя.",
+        "action": "Распространить обязанность на Заказчика.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M28",
+    "subject": "Карта внутренних перемещений",
+    "deal": {
+      "amount": 172500,
+      "payment_days": 30,
+      "acceptance_days": 3
+    },
+    "expected": [
+      {
+        "code": "payment",
+        "point": "2.2",
+        "source": "deal",
+        "ref": "payment_days",
+        "reason": "Вместо 30 календарных дней установлено 12 рабочих. Срок устранения замечаний относится к Исполнителю.",
+        "action": "Закрепить оплату в течение 30 календарных дней после подписания акта.",
+        "kind": "deviation"
+      },
+      {
+        "code": "act",
+        "point": "3.3",
+        "source": "policy",
+        "ref": "2.2",
+        "reason": "Приёмка без акта разрешена, а срок оплаты в п. 2.2 привязан к нему.",
+        "action": "Требовать двусторонний акт в каждом случае приёмки.",
+        "kind": "deviation"
+      }
+    ]
+  },
+  {
+    "id": "M29",
+    "subject": "Сопоставление архивных снимков",
+    "deal": {
+      "amount": 189250,
+      "payment_days": 25,
+      "acceptance_days": 10
+    },
+    "expected": [
+      {
+        "code": "amount",
+        "point": "2.1",
+        "source": "deal",
+        "ref": "amount",
+        "reason": "Приведены две суммы без однозначного критерия выбора.",
+        "action": "Подтвердить единую стоимость услуг по карточке — 189 250 рублей.",
+        "kind": "clarify"
+      },
+      {
+        "code": "price_change",
+        "point": "2.3",
+        "source": "template",
+        "ref": "2.3",
+        "reason": "Для повышения цены достаточно уведомления Заказчика.",
+        "action": "Требовать письменное соглашение сторон.",
+        "kind": "deviation"
+      },
+      {
+        "code": "acceptance",
+        "point": "3.1",
+        "source": "deal",
+        "ref": "acceptance_days",
+        "reason": "Проверку реестра отложили до будущего согласования срока.",
+        "action": "Подтвердить срок 10 календарных дней с передачи результата.",
+        "kind": "clarify"
+      }
+    ]
+  },
+  {
+    "id": "M30",
+    "subject": "Подготовка схемы рассадки",
+    "deal": {
+      "amount": 206000,
+      "payment_days": 14,
+      "acceptance_days": 6
+    },
+    "expected": [
+      {
+        "code": "payment",
+        "point": "2.2",
+        "source": "template",
+        "ref": "2.2",
+        "reason": "Срок оплаты отсчитывается от передачи материалов, даже если акт ещё не подписан.",
+        "action": "Начинать отсчёт с подписания акта обеими сторонами.",
+        "kind": "deviation"
+      },
+      {
+        "code": "act",
+        "point": "3.3",
+        "source": "policy",
+        "ref": "2.2",
+        "reason": "Приёмка оформляется одной подписью.",
+        "action": "Включить подпись Заказчика в процедуру приёмки.",
+        "kind": "deviation"
+      },
+      {
+        "code": "confidentiality",
+        "point": "4.1",
+        "source": "policy",
+        "ref": "2.3",
+        "reason": "Соглашение № 7 не приложено, объём обязательств сторон проверить нельзя.",
+        "action": "Запросить соглашение и проверить ограничения для обеих сторон.",
+        "kind": "clarify"
+      }
+    ]
+  }
+]
