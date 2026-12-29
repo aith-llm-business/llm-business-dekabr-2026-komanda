@@ -27,7 +27,11 @@ case "$(uname -s)" in
 esac
 py="$app/runtime/bin/python3"
 "$py" -I -B -X utf8 packaging/unix/check_import.py "$app"
-"$py" -I -B -X utf8 packaging/unix/verify.py "$app"
+if [[ "$(uname -s)" == Darwin ]]; then
+    "$py" -I -B -X utf8 packaging/unix/verify.py "$app" --fetch-model
+else
+    "$py" -I -B -X utf8 packaging/unix/verify.py "$app"
+fi
 "$app/runtime/bin/node" packaging/unix/check_engine.mjs "$app"
 python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/pytest" --only-binary=:all: pytest==9.0.2
 "$py" -I -B -X utf8 -c '

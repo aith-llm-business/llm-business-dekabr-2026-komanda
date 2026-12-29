@@ -10,6 +10,8 @@ import re
 import secrets
 import sys
 import tempfile
+from threading import Event
+from time import sleep
 import traceback
 from unittest.mock import patch
 
@@ -148,10 +150,28 @@ def verify(data_dir, weights):
             llm.close()
 
 
+def fetch_for_test(program, folder):
+    from weights import ensure
+
+    for attempt in range(3):
+        try:
+            ensure(program, folder, LIGHT, lambda *_: None, Event())
+            return (folder / "models").resolve(strict=True)
+        except RuntimeError as error:
+            if not str(error).startswith(("Загрузка прервана.", "Получена только часть модели.")):
+                raise
+            if attempt < 2:
+                sleep(3)
+    print("::warning::Источник весов недоступен. Генерация Qwen не проверена.", flush=True)
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("program", type=Path)
-    parser.add_argument("--weights", type=Path, help="Каталог с файлом Qwen3-1.7B-Q4_K_M.gguf.")
+    model = parser.add_mutually_exclusive_group()
+    model.add_argument("--weights", type=Path, help="Каталог с файлом Qwen3-1.7B-Q4_K_M.gguf.")
+    model.add_argument("--fetch-model", action="store_true", help="Загрузить Qwen3 1.7B во временный каталог.")
     args = parser.parse_args()
     program = args.program.resolve(strict=True)
     expected = (program / "runtime/bin/python3").resolve(strict=True)
@@ -165,6 +185,8 @@ def main():
         data_dir = Path(folder).resolve()
         if weights:
             (data_dir / "models").symlink_to(weights, target_is_directory=True)
+        elif args.fetch_model:
+            weights = fetch_for_test(program, data_dir)
         desktop.configure(data_dir, LIGHT if weights else "rules")
         verify(data_dir, weights)
 

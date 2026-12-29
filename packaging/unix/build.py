@@ -21,6 +21,7 @@ from urllib.request import urlopen
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 VERSION = "1.1.0"
+MAC_MIN = "14.0"  # minos обоих нативных движков @node-llama-cpp
 RELEASE = "20261215"
 NODE = "24.15.0"
 FONTS = "https://raw.githubusercontent.com/matplotlib/matplotlib/v3.10.8/lib/matplotlib/mpl-data/fonts/ttf/"
@@ -242,12 +243,12 @@ def macos(out, bundle):
     contents = bundle / "Contents"
     executable = contents / "MacOS/Sverka"
     executable.parent.mkdir()
-    run("clang", "-O2", "-mmacosx-version-min=13.0", HERE / "start.c", "-o", executable)
+    run("clang", "-O2", "-mmacosx-version-min=" + MAC_MIN, HERE / "start.c", "-o", executable)
     meta = dict(CFBundleName="Сверка", CFBundleDisplayName="Сверка",
                 CFBundleIdentifier="ru.sverka.desktop", CFBundleExecutable="Sverka",
                 CFBundleShortVersionString=VERSION, CFBundleVersion=VERSION,
                 CFBundlePackageType="APPL", CFBundleIconFile="Sverka.icns",
-                NSHighResolutionCapable=True, LSMinimumSystemVersion="13.0",
+                NSHighResolutionCapable=True, LSMinimumSystemVersion=MAC_MIN,
                 CFBundleDevelopmentRegion="ru", CFBundleLocalizations=["ru"])
     (contents / "Info.plist").write_bytes(plistlib.dumps(meta))
     run("codesign", "--force", "--sign", "-", "--timestamp=none", bundle)
