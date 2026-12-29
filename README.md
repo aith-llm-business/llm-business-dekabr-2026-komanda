@@ -2,7 +2,15 @@
 
 Локальный сервис для первичной проверки договоров оказания услуг. Проект команды из пяти человек по курсу ИТМО «Применение больших языковых моделей в бизнес-задачах». Введённые условия сравниваются с учебными документами компании. Все примеры синтетические.
 
-## Быстрый запуск для команды
+## Установка на Windows без терминала
+
+[Скачать Сверку 1.0.0 для Windows x64 · 85,4 МБ](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.0.0/Sverka-Setup.exe) · [Инструкция PDF](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.0.0/Sverka-User-Guide.pdf) · [Тестовые документы ZIP](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.0.0/Sverka-Test-Documents.zip)
+
+Скачайте установщик из [выпуска 1.0.0](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/tag/v1.0.0). Установщик без цифровой подписи издателя. Перед запуском сверьте [контрольную сумму](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.0.0/SHA256SUMS.txt). В мастере выберите папку и режим проверки. Для установки с ИИ потребуется скачать одну локальную модель. Режим правил устанавливается без интернета.
+
+С ярлыка открывается браузер. Программа работает на компьютере участника, у каждого своя база. Для завершения работы воспользуйтесь значком рядом с часами. [Режимы проверки, обновление и сборка EXE](packaging/windows/README.md).
+
+## Запуск из исходников для разработки
 
 Понадобятся Windows x64, PowerShell 7, Git, Python 3.10 с `py.exe` и Node.js 24 с npm. Откройте PowerShell в папке для проектов. Если репозиторий уже скачан, начните с [инструкции для существующей копии](docs/team-start.md).
 
