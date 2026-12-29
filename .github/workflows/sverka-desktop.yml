@@ -20,10 +20,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-26
+          - os: macos-15
             target: macOS-Apple-Silicon
             extension: dmg
-          - os: macos-26-intel
+          - os: macos-15-intel
             target: macOS-Intel
             extension: dmg
           - os: ubuntu-24.04

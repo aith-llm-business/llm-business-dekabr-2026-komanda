@@ -34,16 +34,7 @@ case "$(uname -s)" in
 esac
 py="$app/runtime/bin/python3"
 "$py" -I -B -X utf8 packaging/unix/verify.py "$app"
-(
-  cd "$app"
-  ./runtime/bin/node --input-type=module -e '
-    import {getLlama} from "node-llama-cpp";
-    const gpu = process.platform === "darwin" && process.arch === "arm64" ? "metal" : false;
-    const llama = await getLlama({gpu, build:"never", skipDownload:true, progressLogs:false});
-    console.log("llama.cpp OK", process.arch, llama.gpu);
-    await llama.dispose();
-  '
-)
+"$app/runtime/bin/node" packaging/unix/check_engine.mjs "$app"
 python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/pytest" --only-binary=:all: pytest==9.0.2
 "$py" -I -B -X utf8 -c '
 import sys
