@@ -276,6 +276,9 @@ def main():
     app = bundle / ("Contents/Resources/app" if MAC else "usr/sverka")
     app.mkdir(parents=True)
     python, jsbin = runtime(cache, app)
+    if MAC:
+        # Обнаруживаем различия системных ограничений до долгой упаковки.
+        run(python, "-I", "-B", "-X", "utf8", HERE / "check_import.py", ROOT)
     dependencies(cache, app, jsbin)
     sources(app, cache)
     picture = bundle / ("Contents/Resources/Sverka.icns" if MAC else "sverka.png")

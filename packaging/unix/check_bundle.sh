@@ -33,6 +33,7 @@ case "$(uname -s)" in
     *) exit 2 ;;
 esac
 py="$app/runtime/bin/python3"
+"$py" -I -B -X utf8 packaging/unix/check_import.py "$app"
 "$py" -I -B -X utf8 packaging/unix/verify.py "$app"
 "$app/runtime/bin/node" packaging/unix/check_engine.mjs "$app"
 python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/pytest" --only-binary=:all: pytest==9.0.2
