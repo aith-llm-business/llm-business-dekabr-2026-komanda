@@ -23,6 +23,8 @@ PAGE = "https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/re
 
 
 class Guide:
+    headers = ("WINDOWS x64", "WINDOWS x64")
+
     def __init__(self, path):
         _register_fonts()
         self.c = Canvas(str(path), pagesize=A4, pageCompression=True)
@@ -71,17 +73,17 @@ class Guide:
         self.line(52.5, 46, 55, 48.5, "#FFFFFF", 1.65)
         self.line(55, 48.5, 60.5, 43, "#FFFFFF", 1.65)
         self.label(74, 51, "Сверка", 18, INK, True)
-        self.label(RIGHT, 49, "РУКОВОДСТВО   /   WINDOWS x64", 9.5, SLATE, True, True)
+        self.label(RIGHT, 49, "РУКОВОДСТВО   /   " + self.headers[page-1], 9.5, SLATE, True, True)
         self.line(LEFT, 72, RIGHT, 72)
         self.label(LEFT, 113, title, 26, INK, True)
         self.label(LEFT, 137, lead, 11.9, SLATE)
         self.line(LEFT, 786, RIGHT, 786)
         link = self.label(LEFT, 807, "Открыть выпуски «Сверки» на GitHub", 10, BLUE, True)
         self.c.linkURL(PAGE, (LEFT, H - 811, LEFT + link, H - 796), relative=0, thickness=0)
-        self.label(RIGHT, 807, f"0{page}   /   02", 10, SLATE, True, True)
+        self.label(RIGHT, 807, f"0{page}   /   0{len(self.headers)}", 10, SLATE, True, True)
 
     def setup(self):
-        self.header(1, "Установка и первый вход",
+        self.header(1, "Установка на Windows",
                     "У каждого участника своя локальная копия. Python и Node.js уже в комплекте.")
         self.step(1, 180, "Скачайте файлы одного выпуска")
         self.block(74, 204,
@@ -126,7 +128,7 @@ class Guide:
         self.c.showPage()
 
     def test(self):
-        self.header(2, "Первая проверка договора",
+        self.header(len(self.headers), "Первая проверка договора",
                     "M06  /  Съёмка образцов керамики. Для теста используйте только вымышленные данные.")
         self.step(1, 179, "Откройте комплект M06")
         self.block(74, 203,
@@ -163,7 +165,7 @@ class Guide:
         self.label(56, 694, "Что останется на компьютере", 12.5, INK, True)
         self.block(56, 714,
                    "После удаления приложения папки instance с данными и models с моделями остаются.",
-                   "Ключ базы связан с профилем Windows. Перед сменой компьютера создайте переносимую",
+                   "Ключ связан с системным профилем. Перед сменой компьютера создайте переносимую",
                    "резервную копию с паролем и проверьте её восстановление.",
                    size=10.8)
         self.c.showPage()

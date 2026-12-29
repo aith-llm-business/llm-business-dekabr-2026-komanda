@@ -2,13 +2,22 @@
 
 Локальный сервис для первичной проверки договоров оказания услуг. Проект команды из пяти человек по курсу ИТМО «Применение больших языковых моделей в бизнес-задачах». Введённые условия сравниваются с учебными документами компании. Все примеры синтетические.
 
-## Установка на Windows без терминала
+## Скачать и запустить
 
-[Скачать Сверку 1.0.0 для Windows x64 · 85,4 МБ](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.0.0/Sverka-Setup.exe) · [Инструкция PDF](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.0.0/Sverka-User-Guide.pdf) · [Тестовые документы ZIP](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.0.0/Sverka-Test-Documents.zip)
+[Выпуск 1.1.0](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/tag/v1.1.0) · [Инструкция в PDF](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-User-Guide.pdf) · [30 комплектов документов](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-Test-Documents.zip) · [Контрольные суммы SHA-256](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/SHA256SUMS.txt)
 
-Скачайте установщик из [выпуска 1.0.0](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/tag/v1.0.0). Установщик без цифровой подписи издателя. Перед запуском сверьте [контрольную сумму](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.0.0/SHA256SUMS.txt). В мастере выберите папку и режим проверки. Для установки с ИИ потребуется скачать одну локальную модель. Режим правил устанавливается без интернета.
+| Компьютер | Скачать | Первый запуск |
+| --- | --- | --- |
+| Windows x64 | [Установщик EXE 1.0.0](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-Setup.exe) | Пройдите шаги мастера и запустите «Сверку» с ярлыка. |
+| macOS 14+ · чип Apple | [DMG для Apple Silicon](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-macOS-Apple-Silicon.dmg) | Перенесите «Сверку» в «Программы». |
+| macOS 14+ · процессор Intel | [DMG для Intel](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-macOS-Intel.dmg) | Перенесите «Сверку» в «Программы». |
+| Linux x86_64 | [AppImage](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-Linux-x64.AppImage) | Разрешите запуск файла в свойствах. Нужен Secret Service. |
 
-С ярлыка открывается браузер. Программа работает на компьютере участника, у каждого своя база. Для завершения работы воспользуйтесь значком рядом с часами. [Режимы проверки, обновление и сборка EXE](packaging/windows/README.md).
+Распакуйте ZIP с примерами отдельно. Начните с комплекта M06 и проверки без модели. При выборе ИИ потребуется один раз скачать веса. Интерфейс откроется в браузере, база хранится на вашем компьютере. Подключение к компьютеру разработчика, Python, Node.js и ключи Disputa для запуска готовой программы не требуются.
+
+Перед запуском сверьте контрольную сумму. У Windows-установщика нет подписи издателя. Сборки для Mac имеют локальную подпись ad hoc, без Developer ID и нотариализации. Если запуск заблокирован, не отключайте защиту системы. Обратитесь к команде.
+
+[Установка, обновление и сборка для macOS и Linux](docs/desktop.md) · [Установка и сборка для Windows](packaging/windows/README.md)
 
 ## Запуск из исходников для разработки
 
@@ -37,7 +46,9 @@ pwsh -NoProfile -File .\Setup.ps1 -WithoutModel
 
 ## Хранилище и доступ
 
-Рабочая версия рассчитана на Windows x64 и локальный диск NTFS. База защищена SQLCipher. Сохраняйте пару `instance/reviews.sqlite3` и `instance/reviews.sqlite3.dpapi`. При первом обновлении распознанная база прежней версии переносится автоматически с проверкой каждой записи. В `instance/recovery-…` остаётся зашифрованная копия состояния до обновления схемы. Копия также зависит от профиля Windows. Не удаляйте файл ключа и не переустанавливайте систему до подготовки и проверки [переносимой копии с отдельным паролем](docs/portable-backup.md).
+База защищена SQLCipher. На macOS и Linux ключ защищён системным хранилищем пользователя, [пути и порядок обновления](docs/desktop.md#данные-и-обновления) зависят от ОС.
+
+**Windows x64.** Используйте локальный диск NTFS. Сохраняйте пару `instance/reviews.sqlite3` и `instance/reviews.sqlite3.dpapi`. При первом обновлении распознанная база прежней версии переносится автоматически с проверкой каждой записи. В `instance/recovery-…` остаётся зашифрованная копия состояния до обновления схемы. Копия также зависит от профиля Windows. Не удаляйте файл ключа и не переустанавливайте систему до подготовки и проверки [переносимой копии с отдельным паролем](docs/portable-backup.md).
 
 В «Личном кабинете» можно завершить другие сеансы с подтверждением пароля. Администратор на вкладке «Пользователи» может закрыть и восстановить доступ. Закрытие отзывает сеансы сотрудника, документы и назначения сохраняются. После восстановления сотрудник входит снова. Файлы, которые уже были сохранены отдельно, остаются у их получателей.
 
