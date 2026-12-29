@@ -1,4 +1,4 @@
-"""Перенос между профилями Windows с отдельным паролем. Только интерактивная консоль."""
+"""Перенос между профилями с отдельным паролем. Только интерактивная консоль."""
 
 import argparse
 import getpass
@@ -29,7 +29,7 @@ def _validate_password(password):
 
 def _ask():
     if not sys.stdin.isatty():
-        raise BackupError("Откройте интерактивную консоль Windows.")
+        raise BackupError("Откройте интерактивную консоль.")
     with warnings.catch_warnings():
         warnings.simplefilter("error", getpass.GetPassWarning)
         password = getpass.getpass("Пароль переносимой копии (ввод скрыт) ")
@@ -40,7 +40,7 @@ def _ask():
 
 
 def _require_new(path):
-    if any(os.path.lexists(str(path) + suffix) for suffix in ("", ".dpapi", *JOURNALS)):
+    if any(os.path.lexists(str(path) + suffix) for suffix in ("", ".dpapi", ".keyring", *JOURNALS)):
         raise BackupError("Выберите новое имя. Файл назначения или его служебные файлы уже существуют.")
 
 
@@ -87,7 +87,7 @@ def _verify(db):
 
 
 def copy_local(source: Path, output: Path, *, check_source=False):
-    """Проверенный снимок в новом файле с собственным ключом Windows."""
+    """Проверенный снимок в новом файле с собственным защищённым ключом."""
     _require_new(output)
     if not source.is_file() or source.is_symlink() or database.key_path(source).is_symlink():
         raise BackupError("Проверьте исходную базу и её файл ключа.")
@@ -139,15 +139,15 @@ def _restore(source, output, password):
 
 
 def transfer(action: str, source: Path, destination: Path, password: str = ""):
-    """Никогда не записывать в существующие файлы. Подготовка на том же разделе NTFS."""
+    """Никогда не записывать в существующие файлы. Подготовка на том же разделе."""
     if action != "restore-local":
         _validate_password(password)
     source, destination = source.absolute(), destination.absolute()
-    if action not in ("export", "restore", "restore-local") or os.name != "nt":
-        raise BackupError("Нужна команда export, restore или restore-local в Windows.")
+    if action not in ("export", "restore", "restore-local"):
+        raise BackupError("Нужна команда export, restore или restore-local.")
     if not source.is_file() or source.is_symlink() or not destination.parent.is_dir():
         raise BackupError("Проверьте исходный файл и каталог назначения.")
-    if any(path.is_reserved() or ":" in path.name or path.name.endswith((" ", "."))
+    if any((os.name == "nt" and path.is_reserved()) or ":" in path.name or path.name.endswith((" ", "."))
            for path in (source, destination)):
         raise BackupError("Укажите обычные имена файлов.")
     _require_new(destination)
@@ -161,19 +161,18 @@ def transfer(action: str, source: Path, destination: Path, password: str = ""):
             else:
                 copy_local(source, output, check_source=True)
         except (sql.Error, database.StorageError):
-            raise BackupError("Проверьте пароль, исходный файл, профиль Windows и место на диске.") from None
+            raise BackupError("Проверьте пароль, исходный файл, профиль пользователя и место на диске.") from None
         if any(os.path.lexists(str(output) + suffix) for suffix in JOURNALS):
             raise BackupError("Запись не завершена.")
-        # В Windows rename отказывает при существующем назначении.
         with database._initializing(destination):
             _require_new(destination)
             if action != "export":
-                database.key_path(output).rename(database.key_path(destination))
+                database._publish(database.key_path(output), database.key_path(destination))
             try:
-                output.rename(destination)
+                database._publish(output, destination)
             except OSError:
                 if action != "export":
-                    database.key_path(destination).rename(database.key_path(output))
+                    database._publish(database.key_path(destination), database.key_path(output))
                 raise
 
 
@@ -194,7 +193,7 @@ def main():
     except Exception:
         parser.exit(1, "Перенос не завершён. Проверьте пути и права доступа к локальным файлам.\n")
     print("Копия проверена и сохранена." if args.action == "export"
-          else "База восстановлена с новым ключом Windows. Войдите в аккаунт заново.")
+          else "База восстановлена с новым ключом. Войдите в аккаунт заново.")
 
 
 if __name__ == "__main__":

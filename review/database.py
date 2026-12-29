@@ -3,6 +3,8 @@
 import os
 import secrets
 import shutil
+import stat
+import sys
 import tempfile
 from contextlib import closing, contextmanager
 from hashlib import sha256
@@ -11,7 +13,10 @@ from uuid import uuid4
 
 import sqlcipher3 as sql
 
-from .windows_keys import KeyProtectionError, protect, unprotect
+if os.name == "nt":
+    from .windows_keys import KeyProtectionError, protect, unprotect
+else:
+    from .posix_keys import KeyProtectionError, lock, protect, unprotect
 
 HEADER = b"SQLite format 3\0"
 OPTIONAL_TABLES = {
@@ -27,7 +32,16 @@ class StorageError(RuntimeError):
 
 
 def key_path(path: Path) -> Path:
-    return Path(str(path) + ".dpapi")
+    return Path(str(path) + (".dpapi" if os.name == "nt" else ".keyring"))
+
+
+def _publish(source: Path, destination: Path):
+    """Публикация нового файла в пределах одного тома без перезаписи назначения."""
+    if os.name == "nt":
+        source.rename(destination)
+        return
+    os.link(source, destination, follow_symlinks=False)
+    source.unlink()
 
 
 def _raw(key: bytes) -> str:
@@ -42,7 +56,13 @@ def _read_key(path):
 
 
 def _private(path):
-    """Закрытая DACL только для создаваемых нами файлов, без смены прав родительской папки."""
+    """Закрываем доступ только к созданному объекту, права родительских папок сохраняем."""
+    if os.name == "posix":
+        info = path.lstat()
+        if not (stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode)):
+            raise StorageError("Неподходящий тип файла хранилища.")
+        os.chmod(path, 0o700 if stat.S_ISDIR(info.st_mode) else 0o600)
+        return
     import ntsecuritycon
     import win32security as ws
 
@@ -72,6 +92,10 @@ def win32security_token():
 @contextmanager
 def _initializing(path):
     # Два запуска на разных портах должны дождаться одной и той же миграции.
+    if os.name == "posix":
+        with lock(str(path.resolve())):
+            yield
+        return
     import win32event
 
     name = sha256(os.path.normcase(str(path.resolve())).encode()).hexdigest()
@@ -109,11 +133,18 @@ def _open(path, key, timeout):
 def connect(path: Path, timeout=8):
     path = Path(path)
     try:
+        if os.name == "posix":
+            for entry in path, key_path(path):
+                info = entry.lstat()
+                if (not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077):
+                    raise StorageError("Используйте личные файлы хранилища без ссылок и доступа других пользователей.")
         if path.stat().st_size < 4096:
             raise StorageError("Файл базы пуст или повреждён. Проверьте резервную копию.")
         return _open(path, _read_key(path), timeout)
-    except (OSError, KeyProtectionError, sql.Error):
-        raise StorageError("База недоступна. Проверьте файл, его ключ и профиль Windows.") from None
+    except KeyProtectionError as error:
+        raise StorageError(str(error)) from None
+    except (OSError, sql.Error):
+        raise StorageError("База недоступна. Проверьте файл, его ключ и профиль пользователя.") from None
 
 
 def _check(db):
@@ -174,7 +205,7 @@ def _convert(path, staged, key):
             _verify_copy(old, copy)
         # Отдельная проверенная зашифрованная копия до любых изменений схемы.
         folder = path.parent / ("recovery-" + uuid4().hex)
-        folder.mkdir()
+        folder.mkdir(mode=0o700)
         backup = folder / path.name
         _clone(staged, backup)
         _clone(key_path(staged), key_path(backup))
@@ -204,7 +235,7 @@ def _install(path):
             f.flush()
             os.fsync(f.fileno())
         if _read_key(staged) != key:
-            raise StorageError("Windows не смогла восстановить ключ.")
+            raise StorageError("Система не смогла восстановить ключ.")
         staged.touch(exist_ok=False)
         _private(staged)
         if existed:
@@ -217,27 +248,39 @@ def _install(path):
         for base in (staged, path):
             if any(Path(str(base)+suffix).exists() for suffix in ("-wal", "-shm", "-journal")):
                 raise StorageError("Остались служебные файлы базы. Закройте другие экземпляры приложения.")
-        # Windows rename не заменяет существующий файл ключа. При отказе исходная БД остаётся.
-        key_path(staged).rename(key_path(path))
+        # При отказе исходная БД остаётся. Файл ключа никогда не заменяем.
+        _publish(key_path(staged), key_path(path))
         try:
             if existed:
                 os.replace(staged, path)
             else:
-                staged.rename(path)
+                _publish(staged, path)
         except OSError:
-            key_path(path).rename(key_path(staged))
+            _publish(key_path(path), key_path(staged))
             raise
 
 
 def initialize(path: Path):
-    if os.name != "nt":
-        raise StorageError("Для этого хранилища нужен профиль Windows с DPAPI.")
+    if os.name != "nt" and sys.platform not in ("darwin", "linux"):
+        raise StorageError("Эта операционная система не поддерживается.")
     path = Path(path).absolute()
-    path.parent.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     if path.is_symlink() or key_path(path).is_symlink():
         raise StorageError("Для защиты хранилища используйте обычные файлы.")
+    if os.name == "nt" and os.path.lexists(str(path) + ".keyring"):
+        raise StorageError("Для переноса базы из macOS или Linux восстановите переносимую резервную копию.")
+    if os.name == "posix" and os.path.lexists(str(path) + ".dpapi"):
+        raise StorageError("Для переноса базы из Windows восстановите переносимую резервную копию.")
     try:
         with _initializing(path):
+            if os.name == "posix":
+                for entry in path, key_path(path):
+                    if os.path.lexists(entry):
+                        info = entry.lstat()
+                        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_uid != os.getuid():
+                            raise StorageError("Для защиты хранилища используйте личные обычные файлы без ссылок.")
             _install(path)
-    except (OSError, sql.Error, KeyProtectionError):
-        raise StorageError("Хранилище недоступно. Проверьте профиль Windows, место и права на папку.") from None
+    except KeyProtectionError as error:
+        raise StorageError(str(error)) from None
+    except (OSError, sql.Error):
+        raise StorageError("Хранилище недоступно. Проверьте профиль пользователя, место и права на папку.") from None

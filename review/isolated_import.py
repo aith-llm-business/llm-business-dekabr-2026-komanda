@@ -1,4 +1,4 @@
-"""Ограничение памяти и времени разбора PDF и DOCX в отдельном процессе Windows."""
+"""Ограничение памяти и времени разбора PDF и DOCX в отдельном процессе."""
 
 import json
 import os
@@ -14,8 +14,28 @@ FAILED = "Не удалось безопасно прочитать докуме
 EXPIRED = "Чтение файла заняло слишком много времени. Сократите документ или вставьте текст."
 
 
+def _limit_posix():
+    import resource
+
+    def cap(kind, value):
+        soft, hard = resource.getrlimit(kind)
+        limit = min(n for n in (soft, hard, value) if n != resource.RLIM_INFINITY)
+        resource.setrlimit(kind, (limit, limit))
+
+    cap(resource.RLIMIT_CORE, 0)
+    cap(resource.RLIMIT_FSIZE, 0)
+    cap(resource.RLIMIT_NPROC, 0)
+    cap(resource.RLIMIT_CPU, int(TIMEOUT))
+    # В macOS виртуальное адресное пространство включает большие области системных
+    # библиотек. Ограничиваем сегмент данных и проверяем фактическую память снаружи.
+    cap(resource.RLIMIT_DATA if sys.platform == "darwin" else resource.RLIMIT_AS, MEMORY_BYTES)
+
+
 def _worker():
-    # Интерпретатор запущен с -I -S. До назначения лимитов родитель ничего не передаёт.
+    # В Windows ограничения назначает родитель до записи. В Unix устанавливаем
+    # лимиты в новом интерпретаторе до чтения данных, без preexec_fn в сервере.
+    if os.name == "posix":
+        _limit_posix()
     filename = json.loads(sys.stdin.buffer.readline(16384))
     sys.path.extend((sys.argv[1], str(Path(__file__).resolve().parents[1])))
     from review.documents import MAX_BYTES, extract_text
@@ -57,7 +77,82 @@ def _limit(job, pid):
         handle.Close()
 
 
+def _run_posix(payload):
+    import selectors
+    import signal
+    from time import monotonic
+
+    command = [sys.executable, "-I", "-S", "-B", "-X", "utf8", str(Path(__file__).resolve()),
+               sysconfig.get_path("purelib")]
+    end = monotonic() + TIMEOUT
+    with subprocess.Popen(command, env={}, close_fds=True, start_new_session=True,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.DEVNULL, bufsize=0) as process:
+        try:
+            watch = None
+            if sys.platform == "darwin":
+                try:
+                    import psutil
+                except ImportError:
+                    raise RuntimeError from None
+                try:
+                    watch = psutil.Process(process.pid)
+                except psutil.Error:
+                    raise RuntimeError from None
+            data, output = memoryview(payload), bytearray()
+            with selectors.DefaultSelector() as selector:
+                # Срок действует и на запись входного файла, и на чтение ответа.
+                for stream, event in ((process.stdin, selectors.EVENT_WRITE),
+                                      (process.stdout, selectors.EVENT_READ)):
+                    os.set_blocking(stream.fileno(), False)
+                    selector.register(stream, event)
+                while selector.get_map() or process.poll() is None:
+                    left = end - monotonic()
+                    if left <= 0:
+                        raise subprocess.TimeoutExpired(command, TIMEOUT)
+                    if watch is not None and process.poll() is None:
+                        try:
+                            if watch.memory_info().rss > MEMORY_BYTES:
+                                raise RuntimeError
+                        except psutil.NoSuchProcess:
+                            if process.poll() is None:
+                                raise RuntimeError from None
+                            watch = None
+                        except psutil.Error:
+                            raise RuntimeError from None
+                    for key, event in selector.select(min(0.05, left)):
+                        if event == selectors.EVENT_WRITE:
+                            try:
+                                data = data[os.write(key.fd, data[:65536]):]
+                            except BlockingIOError:
+                                continue
+                            if not data:
+                                selector.unregister(key.fileobj)
+                                process.stdin.close()
+                        else:
+                            try:
+                                chunk = os.read(key.fd, 65536)
+                            except BlockingIOError:
+                                continue
+                            if not chunk:
+                                selector.unregister(key.fileobj)
+                            output.extend(chunk)
+                            if len(output) > 9_000_128:  # PNG и номер страницы
+                                raise RuntimeError
+            if process.returncode:
+                raise RuntimeError
+            return bytes(output)
+        finally:
+            if process.poll() is None:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+
+
 def _run(payload):
+    if sys.platform in {"linux", "darwin"}:
+        return _run_posix(payload)
     import win32job
 
     # Стартовый exe виртуальной среды Windows сам создаёт дочерний процесс.

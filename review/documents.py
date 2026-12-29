@@ -276,6 +276,7 @@ def _register_fonts() -> None:
         return
     windows = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
     for folder, regular, bold in (
+        (Path(__file__).resolve().parents[1] / "fonts", "DejaVuSans.ttf", "DejaVuSans-Bold.ttf"),
         (windows, "segoeui.ttf", "segoeuib.ttf"),
         (windows, "arial.ttf", "arialbd.ttf"),
         (Path("/usr/share/fonts/truetype/dejavu"), "DejaVuSans.ttf", "DejaVuSans-Bold.ttf"),

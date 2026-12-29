@@ -13,7 +13,7 @@ import warnings
 from waitress import create_server, wasyncore
 
 from review.server import create_app, DIST, ROOT, _new_report
-from review import llm, disputa
+from review import llm, disputa, run_modes
 from review.database import StorageError
 from review.run_modes import WORK_DB, COURSE_DB, DEMO_DB, DEMO_COOKIE
 
@@ -83,10 +83,12 @@ def _course_key():
         raise SystemExit("Скрытый ввод прерван или недоступен.") from None
 
 
-def main():
+def main(listener=None, stop_requested=None):
     args = parse_args()
+    if listener is not None and listener.getsockname() != ("127.0.0.1", args.port):
+        raise SystemExit("Для запуска нужен локальный сокет выбранного порта.")
     url = f"http://127.0.0.1:{args.port}/"
-    marker = Path(__file__).resolve().parent / "instance" / f"stop-{args.port}"
+    marker = run_modes.INSTANCE / f"stop-{args.port}"
     if args.stop:
         if already_running(args.port):
             marker.touch()
@@ -96,7 +98,7 @@ def main():
                 time.sleep(0.1)
             raise SystemExit("Сервер занят. Проверьте его состояние после окончания обработки.")
         return
-    if already_running(args.port):
+    if listener is None and already_running(args.port):
         if args.db or args.no_browser or args.closed_registration or args.course:
             raise SystemExit("На этом порту уже работает «Сверка». Укажите другой порт.")
         print("Сверка уже запущена", url)
@@ -119,7 +121,8 @@ def main():
         app.config["SVERKA_SESSION_COOKIE"] = DEMO_COOKIE
     channels = {}
     try:
-        server = create_server(app, map=channels, host="127.0.0.1", port=args.port, threads=4,
+        bind = {"sockets": [listener]} if listener is not None else {"host": "127.0.0.1", "port": args.port}
+        server = create_server(app, map=channels, **bind, threads=4,
                                max_request_body_size=6 * 1024 * 1024, inbuf_overflow=6 * 1024 * 1024,
                                connection_limit=24, channel_timeout=90, max_request_header_size=32_768)
     except OSError:
@@ -135,7 +138,7 @@ def main():
         if not args.no_browser:
             webbrowser.open(url)
         # Останавливаем сокеты из того же потока, который их опрашивает.
-        while channels and not marker.exists():
+        while channels and not marker.exists() and not (stop_requested and stop_requested.is_set()):
             wasyncore.loop(map=channels, timeout=0.25, count=1)
     except KeyboardInterrupt:
         pass

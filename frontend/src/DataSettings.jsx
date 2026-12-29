@@ -199,7 +199,7 @@ function Backups({busy,setBusy}) {
 
   return <section className="storage-section">
     <h2><DatabaseBackup size={20} aria-hidden="true"/>Автоматические резервные копии</h2>
-    <p className="subtle">Копия создаётся раз в сутки, пока «Сверка» запущена. Для восстановления нужен тот же профиль Windows.</p>
+    <p className="subtle">Копия создаётся раз в сутки, пока «Сверка» запущена. Для восстановления нужны тот же профиль пользователя и доступ к системному хранилищу ключей.</p>
     {!data && !error ? <Busy>Проверяем состояние…</Busy> : data && <>
       <dl className="storage-summary">
         <dt>Состояние</dt><dd>{state[data.state]}</dd>

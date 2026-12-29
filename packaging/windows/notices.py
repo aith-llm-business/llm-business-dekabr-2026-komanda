@@ -104,13 +104,16 @@ def write_notices(stage: Path, root: Path) -> None:
         "Лицензия Node.js — runtime/NODE-LICENSE.txt\n"
         "Условия для весов моделей приведены на страницах соответствующих моделей.",
         "1. Сервер и обработка документов",
-        *_python(runtime / "Lib" / "site-packages"),
+        *_python(runtime / ("Lib/site-packages" if (runtime / "Lib/site-packages").exists()
+                            else "lib/python3.14/site-packages")),
         "2. Интерфейс",
         *(_npm(ui / name, ui / name) for name in UI),
         "3. Локальный движок моделей",
         *(_npm(p, root / "node_modules" / p.relative_to(modules)) for p in _modules(modules)),
     ]
-    for path in sorted((modules / "@node-llama-cpp" / "win-x64").glob("bins/*/_nlcBuildMetadata.json")):
+    if (stage / "fonts/LICENSE_DEJAVU").exists():
+        sections.append("Шрифты DejaVu Sans — fonts/LICENSE_DEJAVU")
+    for path in sorted((modules / "@node-llama-cpp").glob("*/bins/*/_nlcBuildMetadata.json")):
         cpp = json.loads(path.read_bytes())["buildOptions"]["llamaCpp"]
         sections.append(f"{BAR}\nllama.cpp   {cpp['release']}\n"
                         f"https://github.com/{cpp['repo']}/tree/{cpp['release']}")

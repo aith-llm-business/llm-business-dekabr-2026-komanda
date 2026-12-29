@@ -1,6 +1,7 @@
-"""Автоматические снимки зашифрованной базы в текущем профиле Windows."""
+"""Автоматические снимки зашифрованной базы в текущем профиле пользователя."""
 
 from datetime import datetime, timezone
+import os
 from pathlib import Path
 import re
 import stat
@@ -21,7 +22,7 @@ MAX_AGE = 7 * INTERVAL
 POLL_SECONDS = 60
 SNAPSHOT = re.compile(r"snapshot-(\d{10})-([a-f0-9]{32})")
 FILE_NAME = "reviews.sqlite3"
-KEY_NAME = FILE_NAME + ".dpapi"
+KEY_NAME = database.key_path(Path(FILE_NAME)).name
 
 
 def _regular(path: Path, *, directory=False):
@@ -57,7 +58,7 @@ class AutomaticBackups:
     def _folder(self, create=False):
         if create:
             try:
-                self.root.mkdir()
+                self.root.mkdir(mode=0o700)
             except FileExistsError:
                 pass
             else:
@@ -209,7 +210,10 @@ def install(app, db_path):
 
     @app.post("/api/admin/automatic-backups")
     def update_automatic_backups():
-        from pywintypes import error as WindowsError
+        if os.name == "nt":
+            from pywintypes import error as WindowsError
+        else:
+            WindowsError = OSError
 
         store = app.extensions["reports"]
         with store.connect() as db:

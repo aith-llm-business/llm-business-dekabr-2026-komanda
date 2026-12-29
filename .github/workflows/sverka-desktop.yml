@@ -1,0 +1,63 @@
+name: Сборка Сверки для macOS и Linux
+
+on:
+  push:
+    branches: [sverka-team]
+    paths:
+      - ".github/workflows/sverka-desktop.yml"
+      - "packaging/unix/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-26
+            target: macOS-Apple-Silicon
+            extension: dmg
+          - os: macos-26-intel
+            target: macOS-Intel
+            extension: dmg
+          - os: ubuntu-24.04
+            target: Linux-x64
+            extension: AppImage
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.12"
+      - name: Подготовить окружение Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends squashfs-tools gnome-keyring dbus-x11 xvfb xauth libxft2 libxss1
+      - name: Собрать нативный пакет
+        run: |
+          uname -sm
+          python3 -B packaging/unix/build.py "$RUNNER_TEMP/package" --target "${{ matrix.target }}"
+      - name: Проверить образ, сервер, систему ключей и документы
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run -a dbus-run-session -- bash packaging/unix/check_bundle.sh "$RUNNER_TEMP/package"
+          else
+            bash packaging/unix/check_bundle.sh "$RUNNER_TEMP/package"
+          fi
+      - name: Сохранить проверенный пакет
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Sverka-${{ matrix.target }}
+          path: ${{ runner.temp }}/package/Sverka-${{ matrix.target }}.${{ matrix.extension }}
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7

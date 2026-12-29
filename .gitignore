@@ -26,6 +26,7 @@ Thumbs.db
 evaluation/*.local.json
 models/*.part
 *.dpapi
+*.keyring
 *.sverka
 *.db-wal
 *.db-shm
