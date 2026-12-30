@@ -106,7 +106,7 @@ function findingCard(item, doc) {
     evidence(item.source, item.source_quote || 'Значение не указано.', source)
   );
   const action = element('p', '', 'suggestion');
-  action.append(element('strong', 'Что сделать'), item.suggestion);
+  action.append(element('strong', 'Предложение'), item.suggestion);
   card.append(tags, element('h3', item.title), element('p', item.reason), quotes, action);
   return card;
 }
@@ -153,7 +153,7 @@ function display(report) {
   intro.append(
     element('p', doc.title, 'caption'),
     element('h2', 'Результат проверки'),
-    element('p', report.summary),
+    element('p', 'Рекомендация — ' + report.summary),
     element('strong', 'Замечаний — ' + report.findings.length, 'count')
   );
   box.append(intro, decisionPanel(report));
