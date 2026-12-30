@@ -1,0 +1,259 @@
+[
+  {
+    "id": "T01",
+    "name": "Вернуть проект с нарушением срока оплаты, односторонним изменением цены и пропущенным актом",
+    "document": "01",
+    "deal": {"amount": 480000, "payment_days": 30, "acceptance_days": 5},
+    "decision": "revise",
+    "expected": {
+      "status": "revise",
+      "findings": {
+        "payment": {"risk": "high", "clause": "2.2"},
+        "price_change": {"risk": "high", "clause": "2.3"},
+        "act": {"risk": "medium", "clause": null}
+      }
+    }
+  },
+  {
+    "id": "T02",
+    "name": "Передать договор, в котором все шесть условий соблюдены",
+    "document": "02",
+    "deal": {"amount": 480000, "payment_days": 30, "acceptance_days": 5},
+    "decision": "ready",
+    "expected": {
+      "status": "ready",
+      "findings": {}
+    }
+  },
+  {
+    "id": "T03",
+    "name": "Уточнить рабочие дни вместо календарных и выбор между двумя сроками приёмки",
+    "document": "03",
+    "deal": {"amount": 480000, "payment_days": 30, "acceptance_days": 5},
+    "decision": "clarify",
+    "expected": {
+      "status": "clarify",
+      "findings": {
+        "payment": {"risk": "high", "clause": "2.2"},
+        "acceptance": {"risk": "medium", "clause": "3.1"}
+      }
+    }
+  },
+  {
+    "id": "T04",
+    "name": "Указать одновременно расхождения в цене и сроке приёмки",
+    "document": "04",
+    "deal": {"amount": 600000, "payment_days": 30, "acceptance_days": 7},
+    "decision": "revise",
+    "expected": {
+      "status": "revise",
+      "findings": {
+        "amount": {"risk": "high", "clause": "2.1"},
+        "acceptance": {"risk": "medium", "clause": "3.1"}
+      }
+    }
+  },
+  {
+    "id": "T05",
+    "name": "Вернуть проект из-за раскрытия сведений при совпадающих числах",
+    "document": "05",
+    "deal": {"amount": 95000, "payment_days": 10, "acceptance_days": 5},
+    "decision": "revise",
+    "expected": {
+      "status": "revise",
+      "findings": {
+        "confidentiality": {"risk": "medium", "clause": "4.1"}
+      }
+    }
+  },
+  {
+    "id": "T06",
+    "name": "Запросить отсутствующее приложение с ценой, даже когда сумма сделки известна",
+    "document": "06",
+    "deal": {"amount": 350000, "payment_days": 14, "acceptance_days": 5},
+    "decision": "clarify",
+    "expected": {
+      "status": "clarify",
+      "findings": {
+        "amount": {"risk": "high", "clause": "2.1"}
+      }
+    }
+  },
+  {
+    "id": "T07",
+    "name": "Сверить № 27-У после подтверждения суммы, сохранив замечание о приёмке",
+    "document": "04",
+    "deal": {"amount": 650000, "payment_days": 30, "acceptance_days": 7},
+    "decision": "revise",
+    "expected": {
+      "status": "revise",
+      "findings": {
+        "acceptance": {"risk": "medium", "clause": "3.1"}
+      }
+    }
+  },
+  {
+    "id": "T08",
+    "name": "Передать № 27-У после подтверждения суммы и срока приёмки",
+    "document": "04",
+    "deal": {"amount": 650000, "payment_days": 30, "acceptance_days": 12},
+    "decision": "ready",
+    "expected": {
+      "status": "ready",
+      "findings": {}
+    }
+  },
+  {
+    "id": "T09",
+    "name": "Обнаружить расхождение в один рубль и записать выбор сотрудника запросить уточнение",
+    "document": "02",
+    "deal": {"amount": 480001, "payment_days": 30, "acceptance_days": 5},
+    "decision": "clarify",
+    "expected": {
+      "status": "revise",
+      "findings": {
+        "amount": {"risk": "high", "clause": "2.1"}
+      }
+    }
+  },
+  {
+    "id": "T10",
+    "name": "Зафиксировать расхождение на один день оплаты",
+    "document": "02",
+    "deal": {"amount": 480000, "payment_days": 29, "acceptance_days": 5},
+    "decision": "revise",
+    "expected": {
+      "status": "revise",
+      "findings": {
+        "payment": {"risk": "high", "clause": "2.2"}
+      }
+    }
+  },
+  {
+    "id": "T11",
+    "name": "Зафиксировать расхождение на один день приёмки",
+    "document": "02",
+    "deal": {"amount": 480000, "payment_days": 30, "acceptance_days": 6},
+    "decision": "revise",
+    "expected": {
+      "status": "revise",
+      "findings": {
+        "acceptance": {"risk": "medium", "clause": "3.1"}
+      }
+    }
+  },
+  {
+    "id": "T12",
+    "name": "Запросить пропущенную сумму сделки, не подставляя цену из договора",
+    "document": "02",
+    "deal": {"amount": null, "payment_days": 30, "acceptance_days": 5},
+    "decision": "clarify",
+    "expected": {
+      "status": "clarify",
+      "findings": {
+        "amount": {"risk": "high", "clause": null}
+      }
+    }
+  },
+  {
+    "id": "T13",
+    "name": "Запросить срок оплаты, сохранив замечание о разглашении",
+    "document": "05",
+    "deal": {"amount": 95000, "payment_days": null, "acceptance_days": 5},
+    "decision": "clarify",
+    "expected": {
+      "status": "clarify",
+      "findings": {
+        "payment": {"risk": "high", "clause": null},
+        "confidentiality": {"risk": "medium", "clause": "4.1"}
+      }
+    }
+  },
+  {
+    "id": "T14",
+    "name": "Запросить пропущенный срок приёмки",
+    "document": "02",
+    "deal": {"amount": 480000, "payment_days": 30, "acceptance_days": null},
+    "decision": "clarify",
+    "expected": {
+      "status": "clarify",
+      "findings": {
+        "acceptance": {"risk": "medium", "clause": null}
+      }
+    }
+  },
+  {
+    "id": "T15",
+    "name": "Проверить минимальные допустимые числа и обнаружить три отклонения",
+    "document": "02",
+    "deal": {"amount": 1, "payment_days": 1, "acceptance_days": 1},
+    "decision": "revise",
+    "expected": {
+      "status": "revise",
+      "findings": {
+        "amount": {"risk": "high", "clause": "2.1"},
+        "payment": {"risk": "high", "clause": "2.2"},
+        "acceptance": {"risk": "medium", "clause": "3.1"}
+      }
+    }
+  },
+  {
+    "id": "T16",
+    "name": "Проверить максимальные допустимые числа и обнаружить три отклонения",
+    "document": "02",
+    "deal": {"amount": 999999999, "payment_days": 365, "acceptance_days": 365},
+    "decision": "revise",
+    "expected": {
+      "status": "revise",
+      "findings": {
+        "amount": {"risk": "high", "clause": "2.1"},
+        "payment": {"risk": "high", "clause": "2.2"},
+        "acceptance": {"risk": "medium", "clause": "3.1"}
+      }
+    }
+  },
+  {
+    "id": "T17",
+    "name": "Заблокировать проверку при нулевом сроке оплаты",
+    "document": "02",
+    "deal": {"amount": 480000, "payment_days": 0, "acceptance_days": 5},
+    "decision": null,
+    "expected": {
+      "status": "invalid",
+      "findings": {}
+    }
+  },
+  {
+    "id": "T18",
+    "name": "Заблокировать проверку при сроке приёмки свыше 365 дней",
+    "document": "02",
+    "deal": {"amount": 480000, "payment_days": 30, "acceptance_days": 366},
+    "decision": null,
+    "expected": {
+      "status": "invalid",
+      "findings": {}
+    }
+  },
+  {
+    "id": "T19",
+    "name": "Заблокировать проверку при цене сверх лимита на один рубль",
+    "document": "02",
+    "deal": {"amount": 1000000000, "payment_days": 30, "acceptance_days": 5},
+    "decision": null,
+    "expected": {
+      "status": "invalid",
+      "findings": {}
+    }
+  },
+  {
+    "id": "T20",
+    "name": "Заблокировать проверку при дробном сроке оплаты без округления",
+    "document": "02",
+    "deal": {"amount": 480000, "payment_days": 29.5, "acceptance_days": 5},
+    "decision": null,
+    "expected": {
+      "status": "invalid",
+      "findings": {}
+    }
+  }
+]

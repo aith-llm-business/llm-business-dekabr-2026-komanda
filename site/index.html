@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сверка · Проверка договора</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect x='1' y='6' width='24' height='29' rx='6' fill='%2387b8ff'/%3E%3Crect x='8' y='1' width='27' height='30' rx='6' fill='%232857d6'/%3E%3Cpath d='M14 11H28M14 16H21M17 22L20 25L28 17' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="description" content="Сверьте учебный договор с параметрами сделки и внутренними документами. Подготовьте протокол для согласования.">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="container bar">
+      <div class="brand">
+        <svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="6" width="24" height="29" rx="6" fill="#87b8ff"/>
+          <rect x="8" y="1" width="27" height="30" rx="6" fill="#2857d6"/>
+          <path d="M14 11H28M14 16H21M17 22L20 25L28 17" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Сверка
+      </div>
+      <span class="training">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5M22 9v7"/></svg>
+        Учебный режим
+      </span>
+      <button id="help" type="button" aria-label="Как пользоваться" title="Как пользоваться">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.1 2.5c-1 .7-1.7 1-1.7 2M12 16.5h.02"/></svg>
+        <span>Как пользоваться</span>
+      </button>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Проверка договора</h1>
+    <p class="lead">Сверьте договор с шаблоном, регламентом и условиями сделки.</p>
+    <noscript>Включите JavaScript в браузере для работы с документами.</noscript>
+    <div class="workspace">
+      <section class="pane reader" aria-label="Материалы проверки">
+        <div class="tabs">
+          <div role="tablist" aria-label="Документы">
+            <button type="button" role="tab" id="contract" aria-selected="true" aria-controls="viewer">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10zM13 3v7h7M8 11h2M8 15h8"/></svg>
+              Договор
+            </button>
+            <button type="button" role="tab" id="template" aria-selected="false" aria-controls="viewer" tabindex="-1">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M10 9v12"/></svg>
+              Шаблон
+            </button>
+            <button type="button" role="tab" id="policy" aria-selected="false" aria-controls="viewer" tabindex="-1">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20q-4-3-10-2V5q6-1 10 2 4-3 10-2v13q-6-1-10 2V7"/></svg>
+              Регламент
+            </button>
+          </div>
+          <button type="button" id="expand" class="square" title="Развернуть документ" aria-label="Развернуть документ" disabled>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+          </button>
+        </div>
+        <div id="viewer" role="tabpanel" aria-labelledby="contract" tabindex="0">
+          <article class="paper">Загружаем документы…</article>
+        </div>
+      </section>
+      <form class="pane setup" id="setup" novalidate autocomplete="off">
+        <div class="setup-heading">
+          <h2>Параметры сделки</h2>
+          <svg width="125" height="94" viewBox="0 0 125 94" aria-hidden="true" fill="none">
+            <defs>
+              <linearGradient id="cover" x2=".95" y2="1"><stop stop-color="#75acff"/><stop offset="1" stop-color="#2152cc"/></linearGradient>
+              <linearGradient id="seal" x2=".35" y2="1"><stop stop-color="#598bff"/><stop offset="1" stop-color="#1848c7"/></linearGradient>
+            </defs>
+            <g stroke="#c6daff"><circle cx="65" cy="50" r="42"/><circle cx="65" cy="50" r="55" stroke-dasharray="2 4"/></g>
+            <rect x="23" y="24" width="49" height="63" rx="7" transform="rotate(-13 23 24)" fill="url(#cover)"/>
+            <g transform="rotate(10 65 43)">
+              <rect x="40" y="16" width="53" height="66" rx="7" fill="#0c3fb8" opacity=".14"/>
+              <rect x="40" y="12" width="53" height="66" rx="7" fill="white" stroke="#bfd3fe"/>
+              <path d="M50 25H67M50 63H61" stroke="#4f86ff" stroke-width="4" stroke-linecap="round"/>
+              <path d="M50 36H83M50 43H83M50 50H74" stroke="#c8dafb" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <circle cx="90" cy="67" r="17" fill="url(#seal)" stroke="#eff6ff" stroke-width="2"/>
+            <path d="m83 67 5 5 9-10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <fieldset id="fields" disabled>
+          <legend class="sr">Условия для сравнения</legend>
+          <label for="document">Договор оказания услуг</label>
+          <div class="select"><select id="document"><option>Загрузка…</option></select></div>
+          <label for="amount">Сумма сделки</label>
+          <div class="number">
+            <input id="amount" type="number" inputmode="numeric" min="1" max="999999999" step="1" placeholder="Не указана" aria-describedby="hint">
+            <span>₽</span>
+          </div>
+          <div class="terms">
+            <div>
+              <label for="payment_days">Срок оплаты</label>
+              <div class="number">
+                <input id="payment_days" type="number" inputmode="numeric" min="1" max="365" step="1" placeholder="—" aria-describedby="days hint">
+                <span>дн.</span>
+              </div>
+            </div>
+            <div>
+              <label for="acceptance_days">Срок приёмки</label>
+              <div class="number">
+                <input id="acceptance_days" type="number" inputmode="numeric" min="1" max="365" step="1" placeholder="—" aria-describedby="days hint">
+                <span>дн.</span>
+              </div>
+            </div>
+          </div>
+          <small id="days">Сроки в календарных днях</small>
+          <button class="primary" id="check" type="submit">
+            <span>Проверить договор</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        </fieldset>
+        <p id="error" role="alert" hidden></p>
+        <button type="button" id="retry" hidden>Повторить загрузку</button>
+        <p id="hint">Используйте только учебные данные. Если значение неизвестно, оставьте поле пустым.</p>
+      </form>
+    </div>
+    <div id="notice" class="sr" role="status"></div>
+    <section id="result" aria-label="Результат проверки" tabindex="-1" hidden></section>
+  </main>
+
+  <dialog id="modal" aria-labelledby="dialog-title">
+    <header>
+      <h2 id="dialog-title"></h2>
+      <form method="dialog">
+        <button class="square" type="submit" aria-label="Закрыть" autofocus>
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg>
+        </button>
+      </form>
+    </header>
+    <div id="dialog-body" tabindex="0"></div>
+  </dialog>
+  <template id="guide">
+    <ol>
+      <li><b>Выберите договор.</b> В учебном наборе шесть договоров оказания услуг. Откройте вкладки «Шаблон» и «Регламент», чтобы посмотреть основания для сверки.</li>
+      <li><b>Проверьте параметры сделки.</b> Попробуйте изменить сумму или сроки. Например, у договора № 25-У поменяйте срок оплаты с 30 на 15 дней.</li>
+      <li><b>Нажмите «Проверить договор».</b> Система сравнит сумму, сроки оплаты и приёмки, условия изменения цены, оформление акта и конфиденциальность. Для этих учебных документов языковая модель заранее выделила фрагменты. Система заново сверяет их с условиями сделки при каждом запуске.</li>
+      <li><b>Изучите замечания и выберите решение.</b> Проверьте цитаты в исходных документах. Передать на согласование можно только договор без замечаний.</li>
+      <li><b>Скачайте протокол.</b> Решение попадёт в текстовый файл. Сервис не отправляет договор и не меняет его текст. При изменении исходных данных потребуется новая проверка.</li>
+    </ol>
+  </template>
+</body>
+</html>
