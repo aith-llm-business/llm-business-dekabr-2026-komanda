@@ -1,7 +1,7 @@
 import React, {useRef, useState} from "react";
 import {UserRoundCheck, Check, CircleCheck, CircleAlert, CircleHelp, CircleX, ChevronDown, Pencil, GitCompare, ArrowRight, Files, RefreshCw, GitPullRequest,
   FileCheck2, Undo2, Download, Plus, FileText, FileJson, MessageSquareText, CornerUpLeft} from "lucide-react";
-import {api, requestApi, Busy, Dialog, decisions, formatDate, methods, useUnsavedChanges} from "./common";
+import {api, requestApi, Busy, Dialog, decisions, formatDate, methods, useUnsavedChanges, UnsavedChanges} from "./common";
 import Document from "./Document";
 import Assistant from "./Assistant";
 import Inspector from "./Inspector";
@@ -12,11 +12,19 @@ import {ApprovalDialog, ApprovalPanel} from "./Approval";
 const level = {high:"Высокий риск",medium:"Отклонение",clarify:"Нужно уточнить"};
 const stateLabel = {accepted:"Принято", dismissed:"Отклонено", pending:"Ожидает решения"};
 
-function ChangeDialog({item, kind, close, save, busy, error}) {
+function ChangeDialog({item, kind, close, save, busy, error, closeGuard}) {
   const dismiss = kind === "dismiss";
   const [note, setNote] = useState(item.note);
   const [edit, setEdit] = useState(item.edited_suggestion || item.suggestion);
-  return <Dialog title={dismiss ? "Отклонить замечание" : "Редакция сотрудника"} onClose={close} busy={busy}>
+  const [confirm,setConfirm] = useState(false);
+  const changed = note !== item.note || edit !== (item.edited_suggestion || item.suggestion);
+  useUnsavedChanges(changed);
+  const requestClose = () => changed ? setConfirm(true) : close();
+  React.useLayoutEffect(()=>{
+    closeGuard.current = changed ? requestClose : null;
+    return () => {closeGuard.current=null;};
+  },[changed,closeGuard]);
+  return <><Dialog title={dismiss ? "Отклонить замечание" : "Редакция сотрудника"} onClose={requestClose} busy={busy}>
     <form onSubmit={event => {
       event.preventDefault();
       save({...item, note:note.trim(), edited_suggestion: edit === item.suggestion ? "" : edit.trim(),
@@ -34,13 +42,14 @@ function ChangeDialog({item, kind, close, save, busy, error}) {
         {error && <p className="message error" role="alert">{error}</p>}
       </div>
       <div className="dialog-foot flex end">
-        <button type="button" className="btn" onClick={close} disabled={busy}>Отмена</button>
+        <button type="button" className="btn" onClick={requestClose} disabled={busy}>Отмена</button>
         <button className="btn primary" disabled={busy || (dismiss || item.status === "dismissed") && !note.trim() || !dismiss && !edit.trim()}>
           {dismiss ? "Отклонить замечание" : "Сохранить"}
         </button>
       </div>
     </form>
-  </Dialog>;
+  </Dialog>
+  {confirm && <UnsavedChanges resume={()=>setConfirm(false)} discard={close}/>}</>;
 }
 
 function sourceEvidence(item) {
@@ -88,7 +97,8 @@ function Finding({item, active, expand, showEvidence, edit, change, locked, busy
         {status === "pending" ? <>
           <button className="btn primary" disabled={busy} onClick={() => change({...item, status:"accepted"})}><Check/>Принять</button>
           <button className="btn" disabled={busy} onClick={() => edit("dismiss")}>Отклонить</button>
-        </> : <button className="btn" disabled={busy} onClick={() => change({...item,status:"pending"})}><Undo2/>Пересмотреть</button>}
+        </> : <button className="btn" disabled={busy} onClick={() => status==="dismissed" && item.note
+          ? edit("reconsider") : change({...item,status:"pending"})}><Undo2/>Пересмотреть</button>}
       </div>}
     </div>}
   </article>;
@@ -189,7 +199,7 @@ function AssignmentDialog({report, close, onSaved}) {
   </Dialog>;
 }
 
-export default function Review({user,report, setReport, onNew, detail, original}) {
+export default function Review({user,report, setReport, onNew, detail, original, beforeLeave}) {
   const {id,findings,decision} = report;
   const [scope,setScope] = useState("all");
   const [pendingOnly,setPendingOnly] = useState(false);
@@ -203,6 +213,10 @@ export default function Review({user,report, setReport, onNew, detail, original}
   const [choice, setChoice] = useState("");
   const [comment, setComment] = useState(report.comment);
   const reviewPanel = useRef(null);
+  const closeGuard = useRef(null);
+  const saving = useRef(null);
+  const latestComment = useRef(comment);
+  React.useLayoutEffect(()=>{latestComment.current=comment;},[comment]);
   const total = findings.length;
   const done = findings.filter(f => f.status !== "pending").length;
   const pending = findings.find(f=>f.status==="pending");
@@ -217,18 +231,28 @@ export default function Review({user,report, setReport, onNew, detail, original}
   const readOnly = archived || owner && delegated;
   const dirty = comment.trim()!==report.comment;
   const canEdit = !finalized && !readOnly;
-  useUnsavedChanges(canEdit && dirty);
+  useUnsavedChanges(canEdit && (dirty || busy));
+  React.useLayoutEffect(()=>{
+    beforeLeave.current = async () => {
+      if (closeGuard.current) {
+        if (!saving.current) closeGuard.current();
+        return false;
+      }
+      if (saving.current) return await saving.current;
+      if (!canEdit || !dirty) return true;
+      return save(null,"pending",true);
+    };
+    return () => {beforeLeave.current=null;};
+  });
   React.useEffect(()=>{
     if (!dirty || busy || error || dialog || !canEdit) return;
-    const flush = ()=>save(null,"pending",true);
-    const timer=setTimeout(flush,850);
-    window.addEventListener("hashchange",flush,{once:true});
-    return ()=>{clearTimeout(timer);window.removeEventListener("hashchange",flush);};
+    const timer=setTimeout(()=>save(null,"pending",true),850);
+    return ()=>clearTimeout(timer);
   },[comment,busy,error,dialog,canEdit,dirty,report.revision]);
   const refreshAssignment = React.useCallback(async ()=>{
     try {
       const current = await api("reports/"+id);
-      if (current.revision<report.revision) return;
+      if (current.revision<report.revision || saving.current || latestComment.current.trim()!==report.comment) return;
       setReport(previous=>previous?.id===id && previous.revision<=current.revision ? current : previous);
       if (current.revision===report.revision) return;
       setComment(current.comment);
@@ -288,8 +312,12 @@ export default function Review({user,report, setReport, onNew, detail, original}
       found?.scrollIntoView({behavior:scrollBehavior(),block:"start"});
     });
   }
-  async function save(change, nextDecision = "pending", auto=false) {
-    if (busy) return;
+  function save(change, nextDecision = "pending", auto=false) {
+    if (saving.current) return saving.current;
+    saving.current=write(change,nextDecision,auto).finally(()=>{saving.current=null;});
+    return saving.current;
+  }
+  async function write(change, nextDecision, auto) {
     setBusy(true);
     setError("");
     try {
@@ -308,8 +336,10 @@ export default function Review({user,report, setReport, onNew, detail, original}
         setSelected(next?.code);
         if (next) showEvidence("contract");
       }
+      return latestComment.current.trim()===comment.trim();
     } catch (e) {
       setError(e.message);
+      return false;
     } finally {setBusy(false);}
   }
   return <>
@@ -397,7 +427,7 @@ export default function Review({user,report, setReport, onNew, detail, original}
             </button>
           </div>}
           {finalized ? <>
-            <p className="recorded" role="status"><CircleCheck size={19}/>{approval?.status==="approved" ? "Согласован" : "Решено " + decisions[decision].toLowerCase()}</p>
+            <p className={"recorded "+decision} role="status">{decision==="return" ? <CornerUpLeft size={19}/> : <CircleCheck size={19}/>}{approval?.status==="approved" ? "Согласован" : "Решено " + decisions[decision].toLowerCase()}</p>
             {report.comment && <p className="note">{report.comment}</p>}
             {!delegated && !archived && !["approved","returned"].includes(approval?.status) &&
               <button className="text-button" disabled={busy} onClick={() => save(null)}><CornerUpLeft size={16}/>Вернуть на рассмотрение</button>}
@@ -411,6 +441,10 @@ export default function Review({user,report, setReport, onNew, detail, original}
             {(choice || comment) && <textarea maxLength="4000" rows="2" placeholder="Комментарий к решению" aria-label="Комментарий к решению"
               value={comment} onChange={event => {setError("");setComment(event.target.value);}}/>}
             {comment && !error && <span className="subtle save-state" role="status">{busy || dirty ? "Сохраняем комментарий…" : "Комментарий сохранён"}</span>}
+            {dirty && error && <div className="flex wrap">
+              <button className="btn" disabled={busy} onClick={()=>save(null,"pending",true)}>Повторить сохранение</button>
+              <button className="text-button" disabled={busy} onClick={()=>setDialog({kind:"discard"})}>Отменить ввод</button>
+            </div>}
             {choice && done !== total && !hiddenPending && <p className="subtle">Сначала рассмотрите все замечания.</p>}
             {choice && done === total && <p role="status" className="subtle">
               {choice==="forward" && accepted.length>0 && <strong className="decision-caution">
@@ -433,13 +467,28 @@ export default function Review({user,report, setReport, onNew, detail, original}
         </div>
       </section>
     </div>
-    {dialog?.kind === "compare" ? <Comparison report={report} close={()=>setDialog(null)}/> :
+    {dialog?.kind === "discard" ? <UnsavedChanges resume={()=>setDialog(null)} discard={()=>{
+      setDialog(null);setComment(report.comment);setError("");setChoice("");
+      requestAnimationFrame(refreshAssignment);
+    }}/> :
+    dialog?.kind === "reconsider" ? <Dialog title="Пересмотреть замечание?" busy={busy} onClose={()=>setDialog(null)}>
+      <div className="modal-body">
+        <p>Замечание снова потребует решения. Причина отклонения будет удалена из отчёта.</p>
+        <p className="note">{dialog.item.note}</p>
+        {error && <p className="message error" role="alert">{error}</p>}
+      </div>
+      <div className="dialog-foot flex end wrap">
+        <button className="btn" disabled={busy} onClick={()=>setDialog(null)}>Отмена</button>
+        <button className="btn primary" disabled={busy} onClick={()=>save({...dialog.item,status:"pending",note:""})}>Пересмотреть</button>
+      </div>
+    </Dialog> :
+    dialog?.kind === "compare" ? <Comparison report={report} close={()=>setDialog(null)}/> :
     dialog?.kind === "assign" ? <AssignmentDialog report={report} close={()=>setDialog(null)}
       onSaved={applyAssignment}/> :
     dialog?.kind === "approval" ? <ApprovalDialog report={report} action={dialog.action} stageIndex={dialog.stageIndex}
       remaining={total-done} onClose={()=>setDialog(null)} onSaved={applyAssignment}
       onRevoked={()=>{setReport(null);location.hash="history";}}/> :
     dialog?.kind === "export" ? <ExportDialog report={report} close={() => setDialog(null)}/> : dialog &&
-      <ChangeDialog {...dialog} busy={busy} error={error} close={() => {setError("");setDialog(null);}} save={save}/>}
+      <ChangeDialog {...dialog} closeGuard={closeGuard} busy={busy} error={error} close={() => {setError("");setDialog(null);}} save={save}/>}
   </>;
 }

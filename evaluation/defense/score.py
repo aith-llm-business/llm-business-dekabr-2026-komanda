@@ -11,6 +11,7 @@ from zipfile import ZipFile
 from evaluation.metrics import CODES, summarize
 from evaluation.run import read_cases, digest, fingerprint, save_json
 from evaluation.stage9.current import ROOT, SOURCE, measure
+from evaluation.defense import release
 from evaluation.defense.remote import MODELS, charge, SET_HASH, CODE_HASH
 from evaluation.defense.direct import Z_HASH
 from evaluation.defense.numbering import ELIGIBLE, PEERS
@@ -299,7 +300,12 @@ def check_snapshots():
 
 
 def calculate():
+    """Исторические метрики с повторной проверкой исходниками выпуска 1.1.0."""
     check_snapshots()
+    return release.reproduce()
+
+
+def _calculate():
     result = {"billing":billing(), "series":{}, "numbering":numbering(),
               "release_sha256":fingerprint([ROOT/file for file in SOURCE])}
     for series, signature in (("y", SET_HASH), ("z", Z_HASH)):
@@ -326,6 +332,7 @@ def calculate():
 
 if __name__ == "__main__":
     report = calculate()
+    print("Исторический расчёт для выпуска 1.1.0, SHA-256", report["release_sha256"])
     save_json(BASE/"metrics.json",report)
     save_json(BASE/"combined-z.json",combined("z"))
     print(report["billing"])

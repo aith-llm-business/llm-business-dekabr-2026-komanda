@@ -2,7 +2,7 @@
 from decimal import Decimal
 import os
 
-from evaluation.defense import score
+from evaluation.defense import release, score
 from evaluation.stage9.current import statistics
 
 
@@ -11,7 +11,7 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def check_local(model_id, file_name, report):
+def check_local(model_id, file_name, report, sources):
     log = score.load(file_name)
     config = log["configuration"]
     cases = score.read_cases(score.BASE.parent / "series_z/first-pass.json")
@@ -19,7 +19,7 @@ def check_local(model_id, file_name, report):
     require(log["complete"] and log["total"] == len(cases), "Неполный прогон")
     require(config["file_sha256"] == score.Z_HASH and config["dataset_sha256"] == score.digest(cases),
             "Набор не совпадает с серией Z")
-    require(config["source_files"] == list(score.SOURCE)
+    require(config["source_files"] == list(sources)
             and config["code_sha256"] == report["release_sha256"], "Другая версия кода")
     require(config["model_sha256"] == {model_id: score.llm.MODELS[model_id]["sha256"]},
             "Другая версия весов")
@@ -39,8 +39,33 @@ def check_local(model_id, file_name, report):
     return measures
 
 
+def check_current(sources, historical_sha):
+    """Сравнение текущих правил на знакомых сериях, без моделей и перезаписи журналов."""
+    paths = [score.ROOT / name for name in score.SOURCE]
+    current_sha = score.fingerprint(paths)
+    print("Текущие исходники, SHA-256", current_sha)
+    if current_sha != historical_sha:
+        changed = sorted(name for name in set(sources) | set(score.SOURCE)
+                         if name not in sources or name not in score.SOURCE
+                         or (score.ROOT / name).read_bytes() != sources[name])
+        print("Код отличается от выпуска 1.1.0.", ", ".join(changed) or "Изменился порядок файлов.")
+        print("Замеры моделей и времени относятся к историческим запускам.")
+    x_sha = score.load("../stage9/current-results.json")["configuration"]["file_sha256"]
+    for series, signature in (("x", x_sha), ("y", score.SET_HASH), ("z", score.Z_HASH)):
+        path = score.BASE.parent / f"series_{series}/first-pass.json"
+        require(score.sha256(path.read_bytes()).hexdigest() == signature, "Изменена серия " + series)
+        cases = score.read_cases(path)
+        rows = [score.measure(case, "rules") for case in cases]
+        checks = statistics(rows, cases, "rules")
+        print("Текущие правила на знакомой серии", series.upper(),
+              {k: checks[k] for k in ("tp", "fp", "fn", "typed_exact")})
+    require(score.fingerprint(paths) == current_sha, "Исходники изменились во время проверки правил")
+
+
 def main():
+    sources, historical_sha = release.snapshot()
     report = score.calculate()
+    require(report["release_sha256"] == historical_sha, "Другая сборка повторной проверки")
     require(report == score.load("metrics.json"), "Сводка и контрольный расчёт расходятся")
     require(score.combined("z") == score.load("combined-z.json"), "Проверьте объединение журналов Z")
     bill = report["billing"]
@@ -48,14 +73,13 @@ def main():
     require(count == 108 and Decimal(bill["total_usd"]) == Decimal("0.0137944371") - Decimal("0.005420770"),
             "Расход не совпал с зафиксированным изменением баланса")
     print("Сверены первые прогоны, повторы и расходы.", count, "запросов,", bill["total_usd"], "USD.")
-    cases = score.read_cases(score.BASE.parent / "series_x/first-pass.json")
-    rows = [score.measure(case, "rules") for case in cases]
-    checks = statistics(rows, cases, "rules")
-    print("Правила на X", {k: checks[k] for k in ("tp", "fp", "fn", "typed_exact")})
-    for model, path in [(score.llm.LIGHT, "confirmed-z-1.7b.json"), (score.llm.DEFAULT, "confirmed-z-4b.json")]:
-        check_local(model, path, report)
+    print("Исторический повторный прогон выпуска 1.1.0, SHA-256", historical_sha)
+    for model, path in release.CONFIRMED:
+        check_local(model, path, report, sources)
+    check_current(sources, historical_sha)
 
 
 if __name__ == "__main__":
     os.environ.pop("DISPUTA_API_KEY", None)
+    os.environ["SVERKA_ENCODER"] = "off"
     main()

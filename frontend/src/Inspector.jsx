@@ -108,7 +108,7 @@ function Original({report, original}) {
     if(!file) return;
     if(file.size>5*1024*1024){setError("Выберите PDF размером до 5 МБ.");return;}
     const controller=new AbortController();
-    let url;
+    const reader=new FileReader();
     async function read(){
       const body=new FormData();
       body.append("file",file);
@@ -116,23 +116,34 @@ function Original({report, original}) {
       if(!r.ok) throw new Error((await r.json()).error);
       const blob=await r.blob();
       if(controller.signal.aborted) return;
-      url=URL.createObjectURL(blob);
-      setResult({url,total:Number(r.headers.get("X-Pages"))});
+      const total=Number(r.headers.get("X-Pages"));
+      if(blob.type!=="image/png" || !blob.size || blob.size>9_000_000 ||
+         !Number.isInteger(total) || total<page) throw new Error("Не удалось показать страницу PDF.");
+      // Показываем только отрисованную страницу. Политика img-src разрешает
+      // локальные data: PNG, а адреса blob: в этом окне блокируются.
+      reader.onload=()=>{
+        if(!controller.signal.aborted) setResult({url:reader.result,total});
+      };
+      reader.onerror=()=>setError("Не удалось прочитать страницу PDF.");
+      reader.readAsDataURL(blob);
     }
     read().catch(e=>{if(!controller.signal.aborted)setError(e.message||"Не удалось показать PDF.");});
-    return ()=>{controller.abort();if(url)URL.revokeObjectURL(url);};
+    return ()=>{controller.abort();reader.abort();};
   },[file,page,report.id]);
   return <div className="modal-body pdf-sheet">
     <div className="flex between wrap">
       <label className="btn file-attach">Выбрать PDF<input type="file" accept=".pdf" aria-label="Выбрать PDF" onChange={e=>{
         if(e.target.files[0]){setFile(e.target.files[0]);setPage(1);}
+        e.target.value="";
       }}/></label>
       {result&&<div className="flex"><button aria-label="Предыдущая страница" className="icon-btn" disabled={page===1} onClick={()=>setPage(page-1)}><ChevronLeft/></button>
         {page} из {result.total}
         <button aria-label="Следующая страница" className="icon-btn" disabled={page>=result.total} onClick={()=>setPage(page+1)}><ChevronRight/></button></div>}
     </div>
     <p className="subtle">Текст файла сверяется с проверенной редакцией. На странице выделены найденные дословные цитаты. Исходный PDF не сохраняется.</p>
-    {error?<p role="alert" className="message error">{error}</p>:result?<img src={result.url} alt={"Страница договора "+page}/>:file&&<Busy>Открываем страницу…</Busy>}
+    {error?<p role="alert" className="message error">{error}</p>:result?
+      <img src={result.url} alt={"Страница договора "+page} onError={()=>setError("Не удалось показать страницу PDF.")}/>:
+      file&&<Busy>Открываем страницу…</Busy>}
   </div>;
 }
 

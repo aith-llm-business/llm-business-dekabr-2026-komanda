@@ -4,6 +4,8 @@ import {api, Busy, Dialog, formatDate} from "./common";
 import "./notifications.css";
 
 const eventLabels = {
+  delegated:"Вам передан договор на согласование",
+  forward:"Решено передать договор на внутреннее согласование",
   assigned:"Вам назначен этап согласования",
   advanced:"Этап согласования завершён",
   approved:"Договор согласован",

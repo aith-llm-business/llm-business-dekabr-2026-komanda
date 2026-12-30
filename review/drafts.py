@@ -83,7 +83,10 @@ def install(app, store):
             owner = accounts.require_user(db)["id"]
             stamp = datetime.now(timezone.utc).isoformat()
             if draft_id is not None:
-                check(db, owner, draft_id, body["revision"], parent)
+                # Сохранение может изменить связь, в том числе вернуть её после
+                # автосохранения отдельной проверки. Для отправки отчёта связь
+                # по-прежнему должна совпадать с уже сохранённой.
+                check(db, owner, draft_id, body["revision"], None)
             store._new_version(db, owner, parent)
             if draft_id is None:
                 draft_id = uuid4().hex

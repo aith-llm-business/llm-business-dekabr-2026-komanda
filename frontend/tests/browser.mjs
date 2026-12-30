@@ -201,6 +201,9 @@ try {
   await click("Отклонить");
   assert.ok(await button("Отклонить замечание").isDisabled());
   await page.locator("dialog textarea").fill("Изменение цены согласовано сторонами.");
+  await page.keyboard.press("Escape");
+  await click("Продолжить редактирование");
+  assert.equal(await page.locator("dialog textarea").inputValue(),"Изменение цены согласовано сторонами.");
   await click("Отклонить замечание");
   await wait("2 из 3 рассмотрено");
   const hiddenBy = original.findings.find(item=>item.severity!==original.findings[2].severity);
@@ -246,6 +249,36 @@ try {
   await page.getByLabel("Поиск по названию").fill("24-У");
   await page.locator(".history-row").click();
   await wait("3 из 3 рассмотрено");
+  const reason = page.getByLabel("Комментарий к решению");
+  await reason.fill("Проверить срок повторно.");
+  // Уходим до срабатывания таймера автосохранения.
+  await link("История");
+  await page.locator(".history-row").first().click();
+  await reason.waitFor();
+  assert.equal(await reason.inputValue(),"Проверить срок повторно.");
+  await click("Что проверено");
+  await wait("Конфиденциальность");
+  await page.goBack();
+  await page.locator(".history-row").first().waitFor();
+  await page.goForward();
+  await reason.waitFor();
+  assert.equal(await page.locator("dialog[open]").count(),0);
+  const dismissed = page.locator(".issue").filter({hasText:"Отклонено"});
+  await dismissed.locator(".issue-toggle[aria-expanded=false]").click();
+  await click("Пересмотреть");
+  const confirmation = page.getByRole("dialog",{name:"Пересмотреть замечание?"});
+  await confirmation.getByRole("button",{name:"Пересмотреть",exact:true}).click();
+  await wait("2 из 3 рассмотрено");
+  await click("Принять");
+  await wait("3 из 3 рассмотрено");
+  await page.reload();
+  await wait("3 из 3 рассмотрено");
+  const rechecked = page.locator(`.issue[data-code="${original.findings[1].code}"]`);
+  if (await rechecked.locator(".issue-toggle").getAttribute("aria-expanded")==="false")
+    await rechecked.locator(".issue-toggle").click();
+  await rechecked.locator(".issue-detail").waitFor();
+  assert.equal(await rechecked.locator(".note").count(),0);
+  assert.deepEqual(await page.locator(".decision-counts b").allTextContents(),["3","0"]);
   console.log("Пройдено — тема, сверка, правки, решение, сохранение, шесть выгрузок и история.");
 
   await cleanUI();
@@ -304,7 +337,35 @@ try {
   await customTitle.fill("Услуги по подготовке отчёта № 23-У");
   if (hasModel) await mode.selectOption("rules");
   const replay = await run();
-  assert.equal(replay.findings[0].code,"amount");
+  // В S01 итоговый бюджет равен сумме сделки. Сверяемся с исходной разметкой.
+  const s01 = JSON.parse(await readFile(root+"evaluation/challenge.json","utf8")).find(c=>c.id==="S01");
+  assert.equal(replay.inputs.contract,s01.data.contract);
+  assert.equal(replay.inputs.deal.amount,s01.data.deal.amount);
+  assert.deepEqual(replay.findings.map(item=>item.code),Object.keys(s01.expected));
+  // HTTP 200 и наличие img не гарантируют, что браузер показал страницу.
+  await page.goto(base+"/#assessment");
+  await click("Примеры");
+  await click("С отклонениями");
+  await page.locator("input[type=file]").setInputFiles(join(root,"docs/preview/24-U.pdf"));
+  await wait("24-U.pdf");
+  if (hasModel) await mode.selectOption("rules");
+  await run();
+  await click("Исходный PDF");
+  const checkPage = async number => {
+    const image=page.getByRole("img",{name:"Страница договора "+number,exact:true});
+    await image.waitFor();
+    assert.ok(await image.evaluate(async el=>{
+      await el.decode();
+      return el.naturalWidth>0 && el.naturalHeight>0;
+    }));
+  };
+  await checkPage(1);
+  await click("Следующая страница");
+  await checkPage(2);
+  await click("Предыдущая страница");
+  await checkPage(1);
+  await click("Закрыть");
+  console.log("Пройдено — просмотр многостраничного PDF и возврат на первую страницу.");
   await page.goto(base+"/#assessment");
   await click("Примеры");
   await click("Без замечаний");

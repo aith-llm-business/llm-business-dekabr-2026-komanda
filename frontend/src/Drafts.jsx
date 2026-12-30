@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {ArrowRight, ChevronDown, ChevronUp, FilePenLine} from "lucide-react";
-import {api, formatDate, numbers} from "./common";
+import {api, formatDate} from "./common";
+import {currentDraftError, matchesDraft, waitForDraft} from "./intake.mjs";
 import "./drafts.css";
 
 export function DraftList({items,resume}) {
@@ -25,24 +26,19 @@ export function DraftList({items,resume}) {
   </section>;
 }
 
-function different(a,b) {
-  return ["title","contract","template","policy"].some(key=>a[key]!==b[key]) ||
-    Object.keys(numbers).some(key=>String(a.deal[key])!==String(b.deal[key]));
-}
-
 // Отправляем только поля проверки. Файлы, состояние переключателей и разрешение
 // на внешний запрос остаются за пределами сохраняемого объекта.
 export function useDraftEditor({draft,resuming,original,values,parent,related,paused,canSave}) {
   const initialSlot=useRef(draft);
   const [saved,setSaved]=useState(resuming?draft:null);
   const [saving,setSaving]=useState(false);
-  const [failure,setFailure]=useState(null);
+  const [failed,setFailed]=useState(null);
+  const failure=currentDraftError(failed,values,related);
   const active=useRef(resuming?draft:null);
   const request=useRef(null);
   const mounted=useRef(true);
   const firstEdit=useRef(null);
-  const changed=different(values,saved?.inputs||original) ||
-    (saved?saved.parent_id:(parent??null))!==(related??null);
+  const changed=!!failure||!matchesDraft(saved||{inputs:original,parent_id:parent??null},values,related);
 
   useEffect(()=>{
     // Если редактор открыли до окончания запроса списка.
@@ -53,7 +49,7 @@ export function useDraftEditor({draft,resuming,original,values,parent,related,pa
     return ()=>{mounted.current=false;};
   },[]);
 
-  async function persist({copy=false,replace=false,remove=false}={}) {
+  async function persist({copy=false,replace=false,remove=false,linkOnly=false}={}) {
     if(request.current) await settled();
     const row=active.current;
     const slot=initialSlot.current;
@@ -61,7 +57,11 @@ export function useDraftEditor({draft,resuming,original,values,parent,related,pa
       if(!row) throw Error("Нет черновика для удаления.");
       return api(row.id?"drafts/"+row.id:"draft","DELETE",{revision:row.revision});
     }
-    const body={inputs:values,parent_id:related??null};
+    // Пока шло автосохранение, сотрудник мог вернуть прежнее значение.
+    // Решаем, нужна ли запись, только после ответа на предыдущий запрос.
+    const inputs=linkOnly?row.inputs:values;
+    if(!copy&&!failure&&row&&matchesDraft(row,inputs,related)) return row;
+    const body={inputs,parent_id:related??null};
     const create=copy||(!row&&!replace&&slot?.inputs);
     const target=row||slot;
     const task=async()=>{
@@ -78,14 +78,14 @@ export function useDraftEditor({draft,resuming,original,values,parent,related,pa
     setSaving(true);
     firstEdit.current=null;
     try {
-      request.current=task();
-      const result=await request.current;
+      request.current={promise:task(),values,related};
+      const result=await request.current.promise;
       active.current=result;
       setSaved(result);
-      setFailure(null);
+      setFailed(null);
       return result;
     } catch(error) {
-      setFailure(error);
+      setFailed({error,values,related});
       throw error;
     } finally {
       request.current=null;
@@ -103,9 +103,16 @@ export function useDraftEditor({draft,resuming,original,values,parent,related,pa
   },[draft,values,related,canSave,changed,paused,saving,failure]);
 
   async function settled(){
-    if(request.current) await request.current;
+    if(request.current) await waitForDraft(request.current,values,related);
     if(!mounted.current) throw Error("Редактор закрыт.");
     return active.current;
   }
-  return {saved,changed,saving,failure,persist,settled,existing:initialSlot.current?.inputs};
+  async function beforeSubmit(){
+    const row=await settled();
+    // При быстром возврате к предыдущей версии автосохранение ещё не успело
+    // обновить связь. Даже в ручном режиме в черновик не попадёт новый текст.
+    if(row&&related&&row.parent_id!==related) return persist({linkOnly:true});
+    return row;
+  }
+  return {saved,changed,saving,failure,persist,beforeSubmit,existing:initialSlot.current?.inputs};
 }

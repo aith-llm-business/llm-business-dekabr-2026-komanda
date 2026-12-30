@@ -65,6 +65,7 @@ _DAY = re.compile(
 )
 _AMOUNT_WORDS = (
     r"\b(?:стоимост|цен[аыуеой]|вознагражден|сумм[ауы]\s+(?:договора|сделки)|плата за услуги|"
+    r"(?:итоговый|окончательный) бюджет (?:услуг|работ) (?:равен|составляет)\b|"
     r"гонорар|итого (?:к оплате|за весь)|сумм[ауы] к (?:о|у)плате|"
     r"сумм[ауы] (?:за|по) (?:\w+ ){0,2}(?:услуг|работ)|"
     r"за [^.;!?]{0,60}\bвсе (?:\w+ ){0,2}услуг\w*[^.;!?]{0,35}(?:уплач|платит|оплач|выплач|перечисл|вносит)|"
@@ -107,6 +108,8 @@ _ACCEPT_WORDS = (
     r"(?:заказчик|результат|отчет).{0,40}(?:проверя|проверк)|"
     r"\bзаказчик\b[^.;!?]{0,105}\b(?:проверяет|рассматривает)\b[^.;!?]{0,90}\b(?:получени|представлен|результат|отчет)|"
     r"\bзаказчик\b[^.;!?]{0,60}\bполучени\w*[^.;!?]{0,45}\b(?:проверяет|рассматривает)\b|"
+    r"\b(?:заказчику на рассмотрение (?:результата|отчета)|"
+    r"на рассмотрение (?:результата|отчета)[^.;!?]{0,60}\bзаказчику)\b|"
     r"\bпроверить\b[^.;!?]{0,50}\bзаказчик\b|\bпроверку\b[^.;!?]{0,45}\bотводит|"
     r"\bсрок (?:этой |такой )?проверки\b[^.;!?]{0,65}(?:получен|заказчик)|"
     r"\b(?:на |срок )проверк[уи]\b[^.;!?]{0,50}\bзаказчик(?:ом|у)?\b"
@@ -130,7 +133,8 @@ def _outside_deal(code: str, text: str) -> bool:
     if code == "amount":
         return bool(re.search(
             r"\b(?:цена|стоимость) (?:\w+ ){0,5}(?:оборудования|имущества|материалов|инструмент\w*|"
-            r"комплекта|прибор\w*|техники|аппаратуры|товара|запасных частей)\b", text,
+            r"комплекта|прибор\w*|техники|аппаратуры|товара|запасных частей)\b|"
+            r"\b(?:оценочная|залоговая|балансовая) стоимость (?:переданн|выданн|возвращаем)\w+\b", text,
         ) and not re.search(r"\b(?:услуг\w*|договор[ау]|оказани\w*|выполнени\w*|комплекта работ)\b", text))
     if code == "acceptance":
         return bool(re.search(
@@ -154,7 +158,8 @@ def _is_numeric_clause(code: str, text: str) -> bool:
             r"\b(?:руб(?:ль|ля|лей)?|rur|rub|тыс|млн|евро|доллар\w*|eur|usd)\b|[₽€$]|у\.е\.", text
         ))
     if code == "acceptance" and re.search(
-        r"срок (?:приемки|проверки результата).{0,90}(?:отдельн\w* соглашен|позже|дополнительно|не определен|приложени)", text
+        r"срок (?:приемки|проверки результата).{0,90}(?:отдельн\w* соглашен|позже|дополнительно|"
+        r"не определен|приложени|согласуют после|будет согласован)", text
     ):
         return True
     if not re.search(r"\b(?:дн\w*|день|сут\w*|недел\w*|месяц\w*)\b", text):
@@ -309,13 +314,16 @@ def _numeric_finding(data, code, rows, references, hint):
     for candidate, part in candidates:
         value, error = _extract_number(code, part)
         if error:
-            if code == "acceptance" and len(candidates) == 1 and error == _NON_CALENDAR:
+            if len(candidates) == 1 and error == _NON_CALENDAR:
                 period = _DAY.search(part)
                 if period and period["unit"] and period["unit"].startswith(("рабоч", "банковск")):
-                    return _finding(data, code, severity, "Единица срока приёмки отличается", candidate,
-                                    source, str(target), f"Договор устанавливает {period[0]}, а в карточке — {expected}. "
-                                    "Сроки в разных единицах нельзя приравнивать.",
-                                    f"Укажите срок приёмки в календарных днях по карточке сделки ({expected}).")
+                    reason = (f"Договор устанавливает {period[0]}, а в карточке — {expected}. "
+                              "Сроки в разных единицах нельзя приравнивать.")
+                    correction = f"Укажите {title.lower()} в календарных днях по карточке сделки ({expected})."
+                    if code == "payment" and _as_days(period["number"]) == target:
+                        return question(reason, correction, candidate)
+                    return _finding(data, code, severity, f"{title} указан в других единицах", candidate,
+                                    source, str(target), reason, correction)
             return question(error, f"Проверьте формулировку по карточке сделки ({expected}).", candidate)
         measurements.append(value)
     if len(set(measurements)) > 1:
@@ -323,8 +331,10 @@ def _numeric_finding(data, code, rows, references, hint):
         for (candidate, _), value in zip(candidates, measurements, strict=True):
             distinct.setdefault(value, f"{candidate.location} — {_display(value, code)}")
         positions = ", ".join(list(distinct.values())[:4])
+        deviation = next(candidate for (candidate, _), value in zip(candidates, measurements, strict=True)
+                         if value != target)
         return question(f"Условия в договоре расходятся ({positions}).",
-                        f"Согласуйте одно значение с учётом карточки сделки ({expected}).")
+                        f"Согласуйте одно значение с учётом карточки сделки ({expected}).", deviation)
     actual = measurements[0]
     if actual != target:
         correction = {
@@ -371,6 +381,15 @@ def _numeric_finding(data, code, rows, references, hint):
                                 source, str(target), "Договор прямо исключает привязку оплаты к подписанию акта.",
                                 f"Срок оплаты услуг составляет {expected} со дня подписания акта.")
             if not _after_act(part):
+                if re.search(
+                    r"(?:после|со? (?:дня|даты|момента)) (?:получения|передачи) "
+                    r"(?:заказчиком |исполнителем )?(?:материалов|результата)\b", part,
+                ) and not _ACT.search(part):
+                    return _finding(data, code, severity, "Начало срока оплаты отличается", candidate,
+                                    source, str(target),
+                                    "Отсчёт привязан к передаче или получению результата. "
+                                    "По сделке срок начинается с подписания акта.",
+                                    f"Срок оплаты услуг составляет {expected} со дня подписания акта.")
                 return question("Не подтверждён отсчёт срока оплаты от подписания акта.",
                                 "Уточните, с какого события начинается срок оплаты.", candidate)
     return None
@@ -400,12 +419,43 @@ _CONDITIONS = {
 }
 
 
+def _published_rate(statement: str) -> bool:
+    """Новый тариф одной стороны начинает действовать при публикации."""
+    return bool(re.search(
+        r"\b(?:тариф\w*|расценк\w*|прейскурант\w*) (?:исполнителя|заказчика)\b"
+        r"(?:,? котор\w+)? (?:применя\w*|действу\w*|вступа\w* в силу) "
+        r"(?:автоматически|(?:с (?:даты|момента)|со дня|после) (?:их |его )?(?:публикации|опубликования))",
+        statement,
+    ) and not re.search(r"согласован|согласия|соглашени|утвержден|одобрен|не допуска|запрещ", statement))
+
+
+def _sharing_exception(text: str) -> bool:
+    """Проверяем исключение из запрета именно на передачу сведений."""
+    for match in re.finditer(
+        r"\b(?:ограничени\w*|запрет\w*|требовани\w*|правил\w*) "
+        r"не (?:распространя\w* на|каса\w*) |(?:исключение составля\w*|за исключением) ", text,
+    ):
+        exception = re.split(r"[.;!?]", text[match.end():], maxsplit=1)[0]
+        if (re.search(r"\b(?:передач|разглаш|раскрыти)\w* (?:\w+ ){0,3}(?:сведени|данн|информаци|материал)", exception)
+                and re.search(r"партнер|подрядчик|аффилирован|консультант|третьи[мх] лиц", exception)
+                and not re.search(r"(?:с |после |при |по )(?:\w+ ){0,3}(?:согласи|согласован|разрешени)", exception)):
+            return True
+    return False
+
+
 def _position(code: str, text: str, hinted: bool = False) -> str:
     # У запрета и разрешения могут быть разные предметы в пределах одного
     # пункта. Не переносим модальность соседнего предложения на изменение цены.
     if code == "price_change":
         statements = _STATEMENTS.split(text)
-        positions = {_stance(code, part, hinted) for part in statements}
+        positions = set()
+        for part in statements:
+            if _published_rate(part):
+                if re.search(r"\b(?:исключени|кроме)", part):
+                    return "waived"
+                positions.add("waived")
+            else:
+                positions.add(_stance(code, part, hinted))
         if "required" in positions and any(
             re.search(r"(?:вправе|может)[^.;!?]{0,40}(?:измен|повы[сш]|увелич|пересм)\w* ее\b", part)
             and re.search(r"односторонн|самостоятельно|без (?:\w+ ){0,2}согла", part)
@@ -445,6 +495,7 @@ def _stance(code: str, text: str, hinted: bool = False) -> str:
             return "required"
         if re.search(
             r"без (?:\w+ ){0,4}акт\w*|не (?:оформля|подписыв|составля|предусмотр|требу)|по желанию|"
+            r"не (?:вправе|может|могут) (?:подпис|оформ|состав)\w* акт\b|"
             r"не ?обязател|не явля\w* обязательн|не обязан\w* (?:подпис|оформ|состав)|"
             r"(?:подпис|оформ|состав)\w*[^.!?;]{0,65}\bакт\w*[^.!?;]{0,45}\bне обязан[ыа]?\b|"
             r"по усмотрению|безусловно принят\w* без|можно не (?:состав|подпис|оформ)|"
@@ -461,8 +512,17 @@ def _stance(code: str, text: str, hinted: bool = False) -> str:
             r"(?<!не )(?:только|лишь|исключительно) (?:исполнитель|заказчик) подписывает акт\b", text,
         ) and not re.search(r"перв(?:ым|ой)|затем|следом|по очереди|на первом этапе", text):
             return "waived"
-        if re.search(r"(?:односторонн\w*|единоличн\w*) акт|акт.{0,50}(?:односторонн|единоличн)|"
-                     r"(?<!не )достаточно (?:одной )?подписи (?:исполнителя|заказчика|одной стороны)", text):
+        if re.search(r"(?<!не )достаточно (?:одной )?подписи (?:исполнителя|заказчика|одной стороны)", text):
+            return "waived"
+        for statement in _STATEMENTS.split(text):
+            if not re.search(
+                r"(?:односторонн\w*|единоличн\w*) акт|акт\w*[^.;!?]{0,50}(?:односторонн|единоличн)|"
+                r"(?:единолично|в одностороннем порядке) (?:подпис|оформ|состав)\w* (?:\w+ ){0,3}акт\b",
+                statement,
+            ):
+                continue
+            if re.search(r"не (?:вправе|может|допуска|разреш|позвол|единолично)|нельзя|запрещ|недопустим", statement):
+                continue
             return "waived"
         # Для явно отложенного решения о подписях одного упоминания акта мало.
         if re.search(
@@ -472,7 +532,7 @@ def _stance(code: str, text: str, hinted: bool = False) -> str:
             r"[^.;!?]{0,70}(?:подпис|оформлени\w* акта)", text,
         ):
             return "uncertain"
-        if re.search(r"вправе|может|могут|при необходимости|если |по запросу", text):
+        if re.search(r"(?<!не )\b(?:вправе|может|могут)|при необходимости|если |по запросу", text):
             return "uncertain"
         if re.search(r"оформ|подпис|составл|подписями|подтвержд|фиксир|обязател|требу|составить|заверя|при наличии акта", text):
             return "required"
@@ -481,6 +541,8 @@ def _stance(code: str, text: str, hinted: bool = False) -> str:
     elif code == "confidentiality":
         if not re.search(r"конфиденц|разглаш|раскрыв|раскрыт|тайн\w*|третьи[мх] лиц|посторонн|публиков|публикаци|огласк|секрет", text):
             return "absent"
+        if _sharing_exception(text):
+            return "waived"
         # Прямое разрешение раскрыть сведения одной стороне сохраняет силу,
         # даже если в предыдущем предложении другая обязана хранить тайну.
         if re.search(r"не нес\w* (?:никаких )?обязанност\w* (?:по|в части)|"
@@ -513,7 +575,9 @@ def _stance(code: str, text: str, hinted: bool = False) -> str:
             r"не могут|не разгла|не подлежа|неразглашен|не сообща|хран\w* в (?:секрете|тайне)|не публиков", text,
         ):
             return "required"
-        if hinted and re.search(r"(?:стороны|участники)[^.;!?]{0,40}(?:защищают|охраняют|держат в тайне)", text):
+        if re.search(r"\b(?:стороны|участники|исполнитель|заказчик) (?:держат|держит) в тайне\b", text):
+            return "required"
+        if hinted and re.search(r"(?:стороны|участники)[^.;!?]{0,40}(?:защищают|охраняют)", text):
             return "required"
     else:
         if not re.search(r"\b(?:цен[аыуеой]|стоимост|тариф|вознагражден|расценк|сумм[ауые] (?:за |к оплате|договора)|пересмотр суммы\b)", text):
@@ -568,7 +632,7 @@ def _confidentiality_coverage(text: str) -> set[str]:
         r"ни (?:заказчик,? ни исполнитель|исполнитель,? ни заказчик)", text,
     ):
         return parties
-    return set(re.findall(r"\b(заказчик|исполнитель) (?:обяз|не |сохран|хран|соблюд|гарант)", text))
+    return set(re.findall(r"\b(заказчик|исполнитель) (?:обяз|не |сохран|хран|соблюд|гарант|держит)", text))
 
 
 def _condition_finding(data, code, rows, references, hint):
@@ -654,6 +718,19 @@ def _condition_finding(data, code, rows, references, hint):
                                  r"(?:исполнител|заказчик|одн)", row.normalized)
                     else "Проект допускает приёмку без обязательного акта."),
         }[code]
+        if code == "confidentiality":
+            # Для раскрытия сведений точнее цитировать прямое требование согласия.
+            consent = next(((name, item) for name, item, state in rules if state == "required"
+                            and re.search(r"без (?:\w+ ){0,3}согласия другой стороны", item.normalized)), None)
+            if consent:
+                name, rule = consent
+                source = f"{name} · {rule.location}"
+                form = "письменного " if "письменного согласия" in rule.normalized else ""
+                suggestion = f"Стороны не раскрывают сведения третьим лицам без {form}согласия другой стороны."
+            if _sharing_exception(row.normalized):
+                explanation = "Исключение из запрета позволяет передавать сведения отдельным получателям."
+        if code == "price_change" and any(_published_rate(part) for part in _STATEMENTS.split(row.normalized)):
+            explanation = "Новые расценки одной стороны вступают в силу без отдельного согласования с другой."
         return _finding(data, code, condition.severity, condition.title, row, source, rule.text,
                         explanation, suggestion)
     if code == "confidentiality" and "required" in present:

@@ -7,11 +7,18 @@ from flask import abort, jsonify, request
 from . import accounts
 from .validation import _object
 
-EVENTS = frozenset({"assigned", "advanced", "approved", "returned", "canceled", "comment"})
+EVENTS = frozenset({"assigned", "delegated", "advanced", "approved", "forward", "returned", "canceled", "comment"})
 PAGE_SIZE = 50
+# Повторная передача тому же сотруднику не должна возвращать в список
+# старое назначение. Комментарии и история решений остаются доступными.
 EVENT_SCOPE = """
     FROM notifications n JOIN reports r ON r.id=n.report_id
     WHERE n.recipient_id=:actor AND (r.owner_id=:actor OR r.assignee_id=:actor)
+        AND (n.event NOT IN ('assigned','delegated') OR NOT EXISTS (
+            SELECT 1 FROM notifications newer
+            WHERE newer.report_id=n.report_id AND newer.recipient_id=n.recipient_id
+                AND newer.event IN ('assigned','delegated') AND newer.rowid>n.rowid
+        ))
 """
 
 

@@ -268,7 +268,8 @@ def install(app, store):
                 """, (route["id"], next_position)).fetchone()
                 if following is None:
                     _close(db, route, "approved", "approved", comment, stamp)
-                    assignee, decision, final_comment = None, "forward", comment or None
+                    # Пустой ответ тоже заменяет комментарий к прежнему решению.
+                    assignee, decision, final_comment = None, "forward", comment
                     recipient, event = owner, "approved"
                     log = "Все этапы согласованы"
                 else:

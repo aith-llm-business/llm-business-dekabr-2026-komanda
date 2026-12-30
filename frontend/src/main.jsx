@@ -90,6 +90,8 @@ function Workspace({user,onChange,onLogout}) {
   const [draft,setDraft] = useState(null);
   const [drafts,setDrafts] = useState([]);
   const opening = React.useRef(null);
+  const beforeLeave = React.useRef(null);
+  const lastRoute = React.useRef(location.hash);
   const [refresh,setRefresh] = useState(0);
   function closeEditor() {
     setRefresh(n=>n+1);
@@ -130,10 +132,27 @@ function Workspace({user,onChange,onLogout}) {
   const [loading,setLoading] = useState(true);
 
   useEffect(() => {
-    const navigate = () => {setLocationState(route());setError("");window.scrollTo(0,0);};
+    let active = true;
+    let sequence = 0;
+    const navigate = async () => {
+      const current = ++sequence;
+      const target = location.hash;
+      // Дожидаемся записи в текущем отчёте до размонтирования редактора.
+      const allowed = !beforeLeave.current || await beforeLeave.current();
+      if (!active || current !== sequence || location.hash !== target) return;
+      if (!allowed) {
+        history.replaceState(null, "", location.pathname + location.search + lastRoute.current);
+        return;
+      }
+      lastRoute.current = target;
+      setDetails(false);
+      setLocationState(route());
+      setError("");
+      window.scrollTo(0,0);
+    };
     window.addEventListener("hashchange", navigate);
     api("status").then(state => setModel(state.model)).catch(e => setError(e.message));
-    return () => window.removeEventListener("hashchange",navigate);
+    return () => {active=false;window.removeEventListener("hashchange",navigate);};
   }, []);
   useEffect(()=>{
     const controller = new AbortController();
@@ -179,7 +198,9 @@ function Workspace({user,onChange,onLogout}) {
           {user.name.split(/\s+/).slice(0,2).map(p=>Array.from(p)[0]).join("").toUpperCase()}
         </a>
         {page !== "account" && <button className="icon-btn" title="Выйти" aria-label="Выйти"
-          onClick={() => onLogout().catch(e=>setError(e.message))}><LogOut size={18}/></button>}
+          onClick={async () => {
+            if (!beforeLeave.current || await beforeLeave.current()) onLogout().catch(e=>setError(e.message));
+          }}><LogOut size={18}/></button>}
       </div>
     </div></header>
     <WorkspaceTools user={user} begin={()=>newReview()}/>
@@ -194,7 +215,7 @@ function Workspace({user,onChange,onLogout}) {
           <Assessment onOpen={values=>newReview(values)}/>
         </React.Suspense> :
         loading || model === null ? !error && <div className="empty"><Busy>Открываем проверку…</Busy></div> :
-        report ? <Review user={user} key={report.id} original={original?.id===report.id?original.file:null} report={report} setReport={setReport} onNew={newReview} detail={() => setDetails(true)}/> :
+        report ? <Review user={user} key={report.id} beforeLeave={beforeLeave} original={original?.id===report.id?original.file:null} report={report} setReport={setReport} onNew={newReview} detail={() => setDetails(true)}/> :
         <ReviewStart draft={drafts.length?{...drafts[0],inputs:{title:drafts[0].title}}:null}
           resume={()=>resume(drafts[0]?.id)} begin={file => setEditor({initialFile:file})}/>}
     </main>

@@ -8,7 +8,7 @@ import sqlcipher3 as sqlite3
 
 from flask import abort
 
-from . import accounts, approval, drafts
+from . import accounts, approval, drafts, notifications
 from .database import connect as connect_store, initialize
 from .validation import _text
 
@@ -251,6 +251,9 @@ class ReportStore:
             if not cursor.rowcount:
                 return False
             accounts.record(db, user_id, action, report["id"])
+            if report["assignee_id"] == user_id and report["decision"] != "pending":
+                event = "returned" if report["decision"] == "return" else "forward"
+                notifications.notify(db, report["owner_id"], report["id"], event)
             return True
 
     def assign(self, report_id, user_id, revision, target):
@@ -289,6 +292,8 @@ class ReportStore:
                 UPDATE reports SET assignee_id=?, revision=?, snapshot=? WHERE id=?
             """, (target, report["revision"], self._values(report)["snapshot"], report_id))
             accounts.record(db, user_id, action, report_id)
+            if target is not None:
+                notifications.notify(db, target, report_id, "delegated")
             return self._read(db, report_id, user_id)
 
     def log_export(self, user_id, report_id, fmt):

@@ -88,9 +88,10 @@ def answer(report, question):
         context = [dict(id=i,**row) for i,row in enumerate(sources,1)]
         response = _grounded(llm.explain(question,context),sources)
         if response:
-            text, first = response
-            sources.insert(0,sources.pop(first))
-            return dict(answer=text,method="local",sources=sources)
+            # Модель указывает ровно один пункт. Остальные результаты поиска
+            # не проверялись как основания этого ответа.
+            text, selected = response
+            return dict(answer=text,method="local",sources=[sources[selected]])
     return dict(method="search",answer="Проверьте найденные фрагменты. "+MISSING,sources=sources)
 
 

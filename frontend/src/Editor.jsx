@@ -3,7 +3,7 @@ import {Upload, ArrowRight, ScanText, Check, Save, Trash2, ShieldCheck} from "lu
 import {api, Busy, Dialog, documentLimit, DocumentLimit, inputs, numbers, UnsavedChanges, uploadText, useUnsavedChanges} from "./common";
 import {useDraftEditor} from "./Drafts";
 import RedactDialog from "./RedactDialog";
-import {allowedExample, dealLimits, validTerm} from "./intake.mjs";
+import {allowedExample, dealLimits, importedTitle, invalidDraftTerm, validTerm} from "./intake.mjs";
 
 const textFields = ["contract", "template", "policy"];
 const placeholders = {
@@ -26,7 +26,7 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
   const [error, setError] = useState("");
   const upload = useRef(null);
   const originalPdf = useRef(null);
-  const customTitle = useRef(!!parent || !!resuming);
+  const customTitle = useRef(!!(parent || resuming) && !!original.title.trim());
   const [files,setFiles] = useState({});
   const [library,setLibrary] = useState([]);
   const [failure,setFailure] = useState("");
@@ -43,14 +43,16 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
   const options = library.filter(item=>item.kind===active);
   const oversized = textFields.find(key=>values[key].length>documentLimit);
   const invalidTerm = Object.keys(numbers).find(key=>!validTerm(key,values.deal[key]));
+  const invalidDraft = invalidDraftTerm(values.deal);
+  const saveBlocked = !!(oversized || invalidDraft);
   const [termError, setTermError] = useState("");
   const dealFields = useRef({});
   const filled = key => key==="deal" ? !invalidTerm
     : !!values[key].trim() && values[key].length<=documentLimit;
   const canSave = values.title.trim() || textFields.some(key=>values[key].trim()) || Object.values(values.deal).some(v=>v!=="");
-  const {changed,saving,saved,persist,settled,existing,failure:saveError}=useDraftEditor({
+  const {changed,saving,saved,persist,beforeSubmit,existing,failure:saveError}=useDraftEditor({
     draft,original,values,parent,related,resuming,canSave:!!canSave,
-    paused:!!(oversized || working || confirm || closing || redacting || manualSave)
+    paused:!!(saveBlocked || working || confirm || closing || redacting || manualSave)
   });
   useUnsavedChanges(changed||saving);
   function requestClose() {
@@ -59,7 +61,7 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
     else onClose();
   }
   async function saveDraft(remove=false,copy=false) {
-    if (!draft || working || (!remove && oversized)) return;
+    if (!draft || working || (!remove && saveBlocked)) return;
     if (!confirm && !copy && (remove || !saved && existing && !saving)) {
       setConfirm(remove ? "remove" : "replace");
       return;
@@ -67,9 +69,12 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
     setWorking("Сохраняем…");
     setError("");
     try {
-      if(remove||copy||changed||!saved) await persist({remove,copy,replace:confirm==="replace"&&!copy});
+      await persist({remove,copy,replace:confirm==="replace"&&!copy});
       onClose();
-    } catch(e) {setError(e.message);}
+    } catch(e) {
+      // Ошибку записи показывает хук до следующего исправления ввода.
+      if(remove) setError(e.message);
+    }
     finally {setWorking("");setConfirm("");}
   }
   const field = useRef(null);
@@ -111,7 +116,7 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
     try {
       const text = await uploadText(file);
       if(active==="contract") originalPdf.current=/\.pdf$/i.test(file.name)?{file,text}:null;
-      const title = active === "contract" && !customTitle.current ? file.name.replace(/\.[^.]+$/, "").slice(0, 180) : values.title;
+      const title = active === "contract" && !customTitle.current ? importedTitle(file.name) : values.title;
       setValues({...values, [active]: text, title});
       setFiles({...files, [active]: file.name});
     } catch (e) {
@@ -155,10 +160,10 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
     if (blocked) return;
     setWorking(external ? "Ожидаем ответ Disputa…" : mode === "llm" ? "Сопоставляем пункты договора…" : "Сверяем условия…");
     try {
-      const data = {...values, title: values.title.trim() || values.contract.trim().split("\n")[0].slice(0, 180), deal};
+      const data = {...values, title: values.title.trim() || Array.from(values.contract.trim().split("\n")[0]).slice(0, 180).join(""), deal};
       const payload = {inputs:data, mode};
       if (parent) payload.parent_id = related;
-      const current=await settled();
+      const current=await beforeSubmit();
       if(current) {
         payload.draft_revision=current.revision;
         if(current.id) payload.draft_id=current.id;
@@ -197,7 +202,8 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
         {active === "deal" ? <div className="deal-fields">{Object.entries(numbers).map(([key, label]) =>
           <label key={key} className="label">{label}<input ref={node=>{dealFields.current[key]=node;}}
             type="number" inputMode="numeric" step="1" min="1" max={dealLimits[key]}
-            aria-invalid={termError===key} aria-describedby={termError===key ? "editor-error" : undefined}
+            aria-invalid={termError===key || invalidDraft===key}
+            aria-describedby={termError===key ? "editor-error" : invalidDraft===key && !error ? "draft-term" : undefined}
             value={values.deal[key]} onChange={event => {
               if (termError===key) {setTermError("");setError("");}
               setValues({...values, deal:{...values.deal, [key]:event.target.value}});
@@ -217,8 +223,16 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
             </select>
           </label>)}
           <textarea ref={field} data-dragging={dragging}
-            onDragOver={event=>{event.preventDefault();setDragging(true);}} onDragLeave={()=>setDragging(false)}
-            onDrop={event=>{event.preventDefault();setDragging(false);importFile(event.dataTransfer.files[0]);}} className="editor-text" aria-label={inputs[active]} key={active} value={values[active]}
+            onDragOver={event=>{if(event.dataTransfer.types.includes("Files")){event.preventDefault();setDragging(true);}}}
+            onDragLeave={()=>setDragging(false)}
+            onDrop={event=>{
+              setDragging(false);
+              const {files}=event.dataTransfer;
+              if(!files.length) return;
+              event.preventDefault();
+              if(files.length!==1) return setError("Добавьте один файл.");
+              importFile(files[0]);
+            }} className="editor-text" aria-label={inputs[active]} key={active} value={values[active]}
             aria-invalid={values[active].length>documentLimit} aria-describedby={active===oversized ? "document-limit" : undefined}
             placeholder={placeholders[active]} onChange={event => {setValues({...values,[active]:event.target.value});setFiles({...files,[active]:""});}}/>
           <div className="flex between wrap">
@@ -235,18 +249,21 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
               onClick={()=>setRedacting(true)}><ShieldCheck size={16}/>Скрыть данные в тексте</button>
           </div>}
         {(canSave || saved) && draft && <div className="flex between wrap draft-buttons">
-          <button type="button" className="text-button" onClick={()=>saveDraft()} disabled={!!oversized || !canSave}>
+          <button type="button" className="text-button" onClick={()=>saveDraft()} disabled={saveBlocked || !canSave}>
             <Save size={16}/>Сохранить черновик
           </button>
-          {!saveError && !oversized && <span className="subtle draft-notice" role="status">
+          {!saveError && !saveBlocked && <span className="subtle draft-notice" role="status">
             {saving ? "Сохраняем…" : !changed && saved ? "Сохранено · "+new Date(saved.updated_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}) :
               changed && canSave ? manualSave ? "Новые изменения ещё не сохранены" : "Автосохранение включено" : ""}
           </span>}
           {saved && <button type="button" className="text-button remove" onClick={()=>saveDraft(true)}><Trash2 size={16}/>Удалить черновик</button>}
         </div>}
+        {invalidDraft && !error && <p className="message error" role="alert" id="draft-term">
+          Чтобы сохранить черновик, в поле «{numbers[invalidDraft]}» оставьте только цифры (до 16) или очистите его.
+        </p>}
         {saveError && !error && <p className="message error" role="alert">{saveError.message}</p>}
         {saveError && [404,409].includes(saveError.status) && <button type="button" className="text-button"
-          disabled={!!oversized||!canSave} onClick={()=>saveDraft(false,true)}>Сохранить отдельную копию</button>}
+          disabled={saveBlocked||!canSave} onClick={()=>saveDraft(false,true)}>Сохранить отдельную копию</button>}
         {error && <p className="message error" role="alert" id="editor-error">{error}</p>}
       </fieldset>
       <div className="dialog-foot flex between wrap">
@@ -291,6 +308,6 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
   </Dialog>
   {redacting && <RedactDialog values={values} onApply={applyRedaction} onClose={()=>setRedacting(false)}/>}
   {closing && <UnsavedChanges resume={()=>setClosing(false)} discard={onClose}
-    saveLabel="Сохранить черновик" save={canSave && draft && !oversized ? ()=>{setClosing(false);saveDraft();} : null}/>}
+    saveLabel="Сохранить черновик" save={canSave && draft && !saveBlocked ? ()=>{setClosing(false);saveDraft();} : null}/>}
   </>;
 }

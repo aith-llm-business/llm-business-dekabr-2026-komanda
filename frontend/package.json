@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "vite build",
-    "test": "node --test tests/economics.test.mjs tests/difference.test.mjs tests/season.test.mjs tests/intake.test.mjs",
+    "test": "node --test tests/economics.test.mjs tests/difference.test.mjs tests/season.test.mjs tests/intake.test.mjs tests/qa-inputs.test.mjs",
     "test:browser": "node tests/browser.mjs"
   },
   "dependencies": {

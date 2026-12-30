@@ -8,6 +8,18 @@ from . import documents
 from .isolated_import import _run
 
 
+def _excerpt(quote):
+    # Заголовок процесса разбора ограничен 16 КиБ. Оставляем запас для
+    # остальных полей даже при 20 цитатах с экранированными символами.
+    # Извлечение даёт LF, PDFium — CRLF. При поиске пробел совпадает
+    # также с переносом строки.
+    text = " ".join(quote.split())
+    if len(json.dumps(text, ensure_ascii=False).encode()) <= 720:
+        return text
+    prefix = text[:100]
+    return prefix.rsplit(" ", 1)[0] if text[100:101] != " " else prefix
+
+
 def render(options, raw):
     import pypdfium2 as pdf
     from PIL import ImageDraw
@@ -25,8 +37,10 @@ def render(options, raw):
         image = bitmap.to_pil().convert("RGB")
         overlay = ImageDraw.Draw(image, "RGBA")
         text = page.get_textpage()
-        for quote in options["quotes"]:
-            search = text.search(quote, match_case=True)
+        for phrase in options["quotes"]:
+            if not phrase:
+                continue
+            search = text.search(phrase, match_case=True)
             for _ in range(12):
                 match = search.get_next()
                 if not match:
@@ -56,7 +70,7 @@ def install(app, find_report):
             abort(400, "Проверьте формат и размер файла.")
         from hashlib import sha256
         params = dict(page=page, digest=sha256(report["inputs"]["contract"].strip().encode()).hexdigest(),
-                      quotes=[f["quote"][:100] for f in report["findings"] if f["quote"]][:20])
+                      quotes=[_excerpt(f["quote"]) for f in report["findings"] if f["quote"]][:20])
         try:
             result = _run(json.dumps(params,ensure_ascii=False).encode()+b"\n"+raw)
             if result == b"mismatch":

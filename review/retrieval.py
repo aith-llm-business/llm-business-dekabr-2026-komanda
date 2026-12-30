@@ -41,7 +41,8 @@ class Clause:
 
     @property
     def normalized(self) -> str:
-        return _norm(self.text)
+        # Пробелы и переносы нормализуются только для поиска и правил.
+        return " ".join(_norm(self.text).split())
 
 
 # Только отдельный заголовок во внутренних материалах определяет статус блока.
@@ -53,8 +54,8 @@ _REVISION = re.compile(
     r"(?:\s+(?:редакция|версия|документ|раздел))?(?:\s*(?:№|от|[·:—-])?\s*[\d./-]+)?\]?:?$"
 )
 _DOC_VERSION = re.compile(r"^(?:[^.!?;№\d]{0,80}[·—–-]\s*)?(?:редакция|версия)\s*(?:№|от)?\s*[\d./-]+$")
-_NUMBERED = re.compile(r"^(?:п\.\s*)?(\d+(?:\.\d+)*)[.)]?\s+(.+)")
-_LINE_BREAK = re.compile(r"\r?\n|(?<=[.!?;])\s+(?=\d+(?:\.\d+)+\.?\s+[А-ЯЁ])")
+_NUMBERED = re.compile(r"^(?:п\.\s*)?(\d+(?:\.\d+)*)[.)]?\s+(.+)", re.DOTALL)
+_LINE_BREAK = re.compile(r"\r?\n|(?<=[.!?;])(?<!\bп\.)\s+(?=\d+(?:\.\d+)+\.?\s+[А-ЯЁ])")
 _SECTION = re.compile(
     r"(?:предмет|цен[аы]|стоимость|расчеты|порядок|права|ответственность|условия|"
     r"сроки?|конфиденциальность|приемка|оплата|сдача|заключительные|расторжение|"
@@ -76,15 +77,62 @@ def _windows(text: str, size: int = 720):
         yield text
 
 
+def _section_title(number: str, body: str) -> bool:
+    return ("." not in number and len(body) < 70 and not re.search(r"[.!?;]$|\d", body)
+            and not re.search(r"требу|составля|запре|обяза[нт]|допуска|подпис|вправе|исключ|разреш", _norm(body)))
+
+
+def _unnumbered_title(line: str) -> bool:
+    return (len(line) < 58 and not re.search(r"[\d.!?;]", line) and _SECTION.match(_norm(line)) is not None
+            and (line.endswith(":") or line.isupper() or len(line.split()) <= 2))
+
+
+def _continues(line: str, following: str) -> bool:
+    """Граница пункта важнее переноса. Текст нового пункта к цитате не добавляем."""
+    normalized = _norm(following)
+    if (not following or _REVISION.fullmatch(normalized) or _DOC_VERSION.fullmatch(normalized)
+            or _unnumbered_title(following)):
+        return False
+    if re.fullmatch(r"(?:п\.\s*)?\d+(?:\.\d+)+[.)]?", line):
+        return not _NUMBERED.match(following)
+    point = _NUMBERED.match(line)
+    if not point or _section_title(*point.groups()):
+        return False
+    # Оговорка может начинаться с новой строки после точки.
+    if line[-1] in ".!?;:":
+        return bool(re.match(
+            r"(?:исключени\w* составля|(?:запрет|ограничение) не |однако\b|при отсутствии\b)", normalized,
+        ))
+    if re.match(r"\d+(?:[ \u00a0]\d{3})*\s*(?:руб|₽|календарн|рабоч|банковск|дн|день)", following):
+        return True
+    if _NUMBERED.match(following):
+        return False
+    return (following[0].islower() or bool(re.match(r"(?:Заказчик(?:а|у|ом)|Исполнител(?:я|ю|ем)|№\s*\d+)\b", following))
+            or line.endswith("№") and following[0].isdigit())
+
+
+def _paragraphs(document: str):
+    """Сохраняем исходную подстроку при переносе незаконченного пункта в PDF."""
+    start = 0
+    for boundary in _LINE_BREAK.finditer(document):
+        line = document[start:boundary.start()].strip()
+        if line and len(line) < 720 and "\n" in boundary[0]:
+            following = document[boundary.end():boundary.end() + 120].split("\n", 1)[0].strip()
+            if _continues(line, following):
+                continue
+        if line:
+            yield line
+        start = boundary.end()
+    if tail := document[start:].strip():
+        yield tail
+
+
 def clauses(document: str, source: str = "contract") -> list[Clause]:
     """Читаем активные пункты в исходном порядке без исправления цитат."""
     rows = []
     section = version = ""
     active = True
-    for line in _LINE_BREAK.split(document):
-        line = line.strip()
-        if not line:
-            continue
+    for line in _paragraphs(document):
         if source in {"template", "policy"}:
             match = _REVISION.fullmatch(_norm(line))
             if match:
@@ -99,16 +147,12 @@ def clauses(document: str, source: str = "contract") -> list[Clause]:
         match = _NUMBERED.match(line)
         if match:
             number, body = match.groups()
-            if "." not in number and len(body) < 70 and not re.search(r"[.!?;]$|\d", body) and not re.search(
-                r"требу|составля|запре|обяза[нт]|допуска|подпис|вправе|исключ|разреш", _norm(body)
-            ):
+            if _section_title(number, body):
                 section = f"Раздел {number}. {body}"
                 continue
             location = f"п. {number}"
         else:
-            if len(line) < 58 and not re.search(r"[\d.!?;]", line) and _SECTION.match(_norm(line)) and (
-                line.endswith(":") or line.isupper() or len(line.split()) <= 2
-            ):
+            if _unnumbered_title(line):
                 section = line.rstrip(":")
                 continue
             location = section or f"Строка {len(rows) + 1}"

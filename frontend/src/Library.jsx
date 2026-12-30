@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {CalendarDays, ChevronRight, Plus, Search, SearchX, Trash2, Upload} from "lucide-react";
 import {api, Busy, Dialog, documentLimit, DocumentLimit, inputs, UnsavedChanges, uploadText, useUnsavedChanges} from "./common";
+import {importedTitle} from "./intake.mjs";
 import Policies, {Editions, displayDay, localDay} from "./Policies";
 import "./library.css";
 
@@ -12,7 +13,9 @@ function AddDocument({kind,base,onClose,onSave}) {
   const [closing,setClosing] = useState(false);
   const changed = values.title!==(base?.title || "") || values.text!==(base?.text || "") || effective!==(base?localDay():"");
   const oversized = values.text.length>documentLimit;
-  const canSave = !!values.title.trim() && !!values.text.trim() && !oversized && (!base || !!effective);
+  const scheduled = base?.scheduled > localDay() ? base.scheduled : null;
+  const dateAllowed = !base || (effective>=localDay() && (!scheduled || effective<=scheduled));
+  const canSave = !!values.title.trim() && !!values.text.trim() && !oversized && dateAllowed;
   useUnsavedChanges(changed);
   const requestClose = () => changed ? setClosing(true) : onClose();
   const file = useRef(null);
@@ -24,7 +27,7 @@ function AddDocument({kind,base,onClose,onSave}) {
     setError("");
     try {
       const text = await uploadText(picked);
-      setValues({...values, text, title:values.title || picked.name.replace(/\.[^.]+$/, "").slice(0,180)});
+      setValues({...values, text, title:values.title.trim() ? values.title : importedTitle(picked.name)});
     } catch (e) {setError(e.message);}
     finally {setBusy(false);}
   }
@@ -52,10 +55,10 @@ function AddDocument({kind,base,onClose,onSave}) {
           </select>
         </label>
         <label className="label">{base?"Действует с":"Действует с (по умолчанию сегодня)"}
-          <input type="date" min={base?localDay():undefined} required={!!base} value={effective} onChange={e=>setEffective(e.target.value)}/>
+          <input type="date" min={base?localDay():undefined} max={scheduled||undefined} required={!!base} value={effective} onChange={e=>setEffective(e.target.value)}/>
         </label>
         </div>
-        {base?.scheduled && <p className="subtle">Уже есть редакция на {displayDay(base.scheduled)}. Сохранение заменит запланированную публикацию.</p>}
+        {scheduled && <p className="subtle">Уже есть редакция на {displayDay(scheduled)}. Для её замены выберите ту же или более раннюю дату.</p>}
         <label className="label">Название документа
           <input required maxLength={180} value={values.title} onChange={e=>setValues({...values,title:e.target.value})}/>
         </label>
@@ -120,7 +123,7 @@ function DocumentCard({item,onOpen}) {
   </button>;
 }
 
-export default function Library() {
+export default function Library({requestedId}) {
   const [rows,setRows] = useState(null);
   const [error,setError] = useState("");
   const [kind,setKind] = useState("template");
@@ -129,10 +132,24 @@ export default function Library() {
   const [dialog,setDialog] = useState(null);
   const [deleting,setDeleting] = useState(false);
   useEffect(()=>{
+    if (!requestedId && rows) return;
     const controller = new AbortController();
-    api("library?editions=1","GET",undefined,controller.signal).then(setRows).catch(e=>{if (!controller.signal.aborted) setError(e.message);});
+    setError("");
+    api("library?editions=1","GET",undefined,controller.signal).then(catalog=>{
+      if (controller.signal.aborted) return;
+      setRows(catalog);
+      if (!requestedId) return;
+      const item = catalog.find(row=>row.id===requestedId);
+      if (item) {
+        setKind(item.kind);
+        setQuery("");
+        setDialog(current=>current || {item});
+      } else setError("Документ не найден в личной библиотеке.");
+      // Повторный выбор того же документа в поиске тоже должен открыть карточку.
+      location.replace("#library");
+    }).catch(e=>{if (!controller.signal.aborted) setError(e.message);});
     return ()=>controller.abort();
-  },[]);
+  },[requestedId]);
   const current = rows?.filter(item=>item.kind===kind);
   const term = query.trim().toLowerCase();
   const shown = current?.filter(item=>item.title.toLowerCase().includes(term));
