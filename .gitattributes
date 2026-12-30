@@ -1,0 +1,5 @@
+# Журналы остаются доступны из отчёта. В diff они свёрнуты по умолчанию.
+evaluation/live/** text eol=lf linguist-generated=true
+evaluation/local/** text eol=lf linguist-generated=true
+site/data/hints.json text eol=lf linguist-generated=true
+*.png binary

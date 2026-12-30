@@ -1,0 +1,28 @@
+{
+  "id": "T19",
+  "stage": "завершено",
+  "errors": [],
+  "requests": [],
+  "download": null,
+  "page": 200,
+  "initiallyEmpty": true,
+  "input": {
+    "document": "02",
+    "deal": {
+      "amount": 1000000000,
+      "payment_days": 30,
+      "acceptance_days": 5
+    }
+  },
+  "screen": {
+    "status": null,
+    "error": "Укажите сумму в целых рублях от 1 до 999 999 999 или оставьте поле пустым.",
+    "resultVisible": false,
+    "heading": "",
+    "cards": [],
+    "options": [],
+    "selected": "",
+    "exportBlocked": true
+  },
+  "elapsedMs": 431
+}

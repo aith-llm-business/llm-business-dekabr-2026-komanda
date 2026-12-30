@@ -1,0 +1,28 @@
+{
+  "id": "T17",
+  "stage": "завершено",
+  "errors": [],
+  "requests": [],
+  "download": null,
+  "page": 200,
+  "initiallyEmpty": true,
+  "input": {
+    "document": "02",
+    "deal": {
+      "amount": 480000,
+      "payment_days": 0,
+      "acceptance_days": 5
+    }
+  },
+  "screen": {
+    "status": null,
+    "error": "Укажите срок в целых днях от 1 до 365 или оставьте поле пустым.",
+    "resultVisible": false,
+    "heading": "",
+    "cards": [],
+    "options": [],
+    "selected": "",
+    "exportBlocked": true
+  },
+  "elapsedMs": 764
+}

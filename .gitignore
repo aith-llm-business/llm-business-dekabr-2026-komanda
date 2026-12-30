@@ -15,6 +15,10 @@ venv/
 
 # Node.js
 node_modules/
+.vercel/
+evaluation/repeat*/
+playwright-report/
+test-results/
 
 # Система и редакторы
 .DS_Store
