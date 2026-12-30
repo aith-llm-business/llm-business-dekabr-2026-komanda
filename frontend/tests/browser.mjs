@@ -153,6 +153,15 @@ try {
   assert.equal(original.mode,"rules");
   assert.deepEqual(original.inputs, originalInputs);
   await page.locator(".review-meta").getByText("Только правила",{exact:true}).waitFor();
+  const kindFilter = page.getByLabel("Тип замечания",{exact:true});
+  const riskFilter = page.getByLabel("Уровень риска",{exact:true});
+  const issue = code=>page.locator(`.issue[data-code="${code}"]`);
+  const payment = issue("payment"), act = issue("act");
+  assert.equal(await payment.locator(".finding-kind").innerText(),"Несоответствие");
+  assert.equal(await payment.locator(".finding-risk").innerText(),"Высокий риск");
+  assert.equal(await act.locator(".finding-kind").innerText(),"Отсутствует обязательное условие");
+  assert.equal(await act.locator(".finding-risk").innerText(),"Средний риск");
+  assert.equal(await riskFilter.locator('option[value="clarify"]').count(),0);
   await cleanUI();
   await click("Что проверено");
   await wait("Конфиденциальность");
@@ -165,6 +174,7 @@ try {
   await click("Сверить документы");
   const comparison = page.getByLabel("С чем сравнить");
   assert.equal(await comparison.inputValue(),"deal");
+  assert.equal(await page.locator(".comparison-note .finding-risk").innerText(),"Высокий риск");
   assert.equal(await page.locator(".parallel .cited strong").innerText(),"30");
   const citedClause = page.locator(".parallel mark").first();
   await page.waitForFunction(()=>{
@@ -188,6 +198,28 @@ try {
   await capture("review-light");
   await page.setViewportSize({width:390,height:844});
   await capture("review-mobile");
+  await page.setViewportSize({width:320,height:780});
+  await kindFilter.selectOption("missing");
+  assert.equal(await page.locator(".issue").count(),1);
+  assert.equal(await act.isVisible(),true);
+  await riskFilter.selectOption("high");
+  await wait("Нет замечаний по выбранным условиям.");
+  await checkWidth();
+  await click("Карта рисков");
+  const mapRow = page.locator(".risk-row").filter({hasText:"Отсутствует обязательное условие"});
+  assert.equal(await mapRow.locator(".finding-risk").innerText(),"Средний риск");
+  assert.ok(await page.locator("dialog").evaluate(node=>node.scrollWidth<=node.clientWidth));
+  await mapRow.click();
+  await act.locator(".issue-toggle:focus").waitFor();
+  assert.equal(await kindFilter.inputValue(),"all");
+  assert.equal(await riskFilter.inputValue(),"all");
+  await checkWidth();
+  await kindFilter.selectOption("missing");
+  const sourceLine = page.locator(".paper .source-line").filter({hasText:"2.2. Заказчик оплачивает"});
+  assert.match(await sourceLine.getAttribute("title"),/Несоответствие · Высокий риск/);
+  await sourceLine.click();
+  await payment.locator(".issue-toggle:focus").waitFor();
+  assert.equal(await kindFilter.inputValue(),"all");
   await page.setViewportSize({width:1440,height:940});
   await click("Включить тёмную тему");
   await page.locator(".refs button").last().click();
@@ -206,12 +238,19 @@ try {
   assert.equal(await page.locator("dialog textarea").inputValue(),"Изменение цены согласовано сторонами.");
   await click("Отклонить замечание");
   await wait("2 из 3 рассмотрено");
-  const hiddenBy = original.findings.find(item=>item.severity!==original.findings[2].severity);
-  await page.getByLabel("Уровень риска").selectOption(hiddenBy.severity);
+  assert.equal(await payment.locator(".finding-state").innerText(),"Принято");
+  assert.equal(await payment.locator(".finding-risk").innerText(),"Высокий риск");
+  assert.equal(await issue("price_change").locator(".finding-state").innerText(),"Отклонено");
+  assert.equal(await issue("price_change").locator(".finding-kind").innerText(),"Несоответствие");
+  await riskFilter.selectOption("high");
+  await kindFilter.selectOption("deviation");
+  await page.getByLabel("Осталось рассмотреть").check();
   await click("Перейти к нерассмотренным");
   await page.locator(".issue.expanded .issue-toggle:focus").waitFor();
   assert.equal(await page.locator(".issue.expanded").getAttribute("data-code"),original.findings[2].code);
-  assert.equal(await page.getByLabel("Уровень риска").inputValue(),"all");
+  assert.equal(await riskFilter.inputValue(),"all");
+  assert.equal(await kindFilter.inputValue(),"all");
+  assert.equal(await page.getByLabel("Осталось рассмотреть").isChecked(),false);
   await page.getByLabel("Решение по договору").selectOption("return");
   assert.ok(await button("Применить решение").isDisabled());
   await click("Принять");
@@ -226,6 +265,9 @@ try {
   await wait("Вернуть на рассмотрение");
   await page.reload();
   await wait("Уточнить условия приёмки.");
+  assert.equal(await act.locator(".finding-kind").innerText(),"Отсутствует обязательное условие");
+  assert.equal(await act.locator(".finding-risk").innerText(),"Средний риск");
+  assert.equal(await act.locator(".finding-state").innerText(),"Принято");
   for(const [label,ext,protocol] of [
     ["PDF","pdf"],["Word","docx"],["JSON","json"],["Договор с исправлениями","docx"],
     ["PDF","pdf",true],["Word","docx",true],
@@ -453,10 +495,15 @@ try {
   assert.equal(await consent.isChecked(),false);
   await consent.check();
   await click("Сделка");
+  // При открытии вкладки редактор переводит фокус на сумму в следующем кадре.
+  // Ждём завершения перехода перед редактированием другого числового поля.
+  await page.waitForFunction(()=>document.activeElement===document.querySelector(".deal-fields input"));
+  const originalDeal = await numbers.evaluateAll(nodes=>nodes.map(node=>node.value));
   await numbers.nth(2).fill("99");
   await page.locator(".remote-block").waitFor();
   assert.ok(await button("Проверить договор").isDisabled());
   await numbers.nth(2).fill(String(example.deal.acceptance_days));
+  assert.deepEqual(await numbers.evaluateAll(nodes=>nodes.map(node=>node.value)),originalDeal);
   assert.equal(await consent.isChecked(),false);
   await click("Договор");
   await consent.check();

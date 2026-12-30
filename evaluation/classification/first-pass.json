@@ -1,0 +1,152 @@
+{
+  "sha256": "76785b68ec8c8d112cae2f2f65a3ec4ceba6363fcc7ba46056c9da57643a32d9",
+  "mode": "rules",
+  "predictions": {
+    "fresh-01": {},
+    "fresh-02": {
+      "amount": {
+        "kind": "deviation",
+        "risk": "high"
+      },
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      }
+    },
+    "fresh-03": {
+      "payment": {
+        "kind": "missing",
+        "risk": "high"
+      }
+    },
+    "fresh-04": {
+      "price_change": {
+        "kind": "conflict",
+        "risk": "high"
+      },
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      }
+    },
+    "fresh-05": {
+      "acceptance": {
+        "kind": "clarify",
+        "risk": "medium"
+      }
+    },
+    "fresh-06": {
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      }
+    },
+    "fresh-07": {
+      "price_change": {
+        "kind": "clarify",
+        "risk": "high"
+      },
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      },
+      "confidentiality": {
+        "kind": "missing",
+        "risk": "medium"
+      }
+    },
+    "fresh-08": {
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      },
+      "dispute": {
+        "kind": "missing",
+        "risk": "low"
+      }
+    },
+    "fresh-09": {
+      "amount": {
+        "kind": "conflict",
+        "risk": "high"
+      },
+      "acceptance": {
+        "kind": "deviation",
+        "risk": "medium"
+      },
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      }
+    },
+    "fresh-10": {
+      "payment": {
+        "kind": "clarify",
+        "risk": "high"
+      },
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      }
+    },
+    "fresh-11": {},
+    "fresh-12": {
+      "payment": {
+        "kind": "clarify",
+        "risk": "high"
+      },
+      "price_change": {
+        "kind": "missing",
+        "risk": "high"
+      },
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      }
+    },
+    "fresh-13": {
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      },
+      "confidentiality": {
+        "kind": "conflict",
+        "risk": "medium"
+      }
+    },
+    "fresh-14": {
+      "payment": {
+        "kind": "deviation",
+        "risk": "high"
+      },
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      },
+      "dispute": {
+        "kind": "missing",
+        "risk": "low"
+      }
+    },
+    "fresh-15": {
+      "price_change": {
+        "kind": "deviation",
+        "risk": "high"
+      },
+      "acceptance": {
+        "kind": "missing",
+        "risk": "medium"
+      },
+      "act": {
+        "kind": "clarify",
+        "risk": "medium"
+      }
+    },
+    "fresh-16": {
+      "payment": {
+        "kind": "conflict",
+        "risk": "high"
+      }
+    }
+  }
+}

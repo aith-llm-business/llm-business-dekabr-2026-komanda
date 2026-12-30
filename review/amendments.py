@@ -9,7 +9,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
-from .documents import _clean
+from .classification import kind_of
+from .documents import _clean, _finding_labels, _is_addition
 from .engine import _after_act, _extract_number, _is_numeric_clause
 from .retrieval import clauses
 
@@ -56,7 +57,8 @@ def _request(finding):
 
 def _ready(finding):
     proposed = _body(_request(finding))
-    return (finding["severity"] != "clarify" and proposed.endswith(".")
+    return (kind_of(finding) not in {"clarify", "conflict"} and finding.get("severity") != "clarify"
+            and proposed.endswith(".")
             and not _GUIDANCE.search(proposed) and bool(_STATEMENT.match(proposed)))
 
 
@@ -94,12 +96,15 @@ def follow_up(previous, current):
     for item in previous["findings"]:
         if item["status"] != "accepted":
             continue
-        code, old, target = item["code"], item["quote"], _request(item)
+        code, target = item["code"], _request(item)
+        old = "" if _is_addition(item) else item["quote"]
         number = _number(old)
         same_place = [r for r in new_rows if number and _number(r.text) == number]
         same_words = [r for r in new_rows if old and _exact(r.text) == _exact(old)]
         prescribed = [r for r in new_rows if _exact(r.text) == _exact(target)]
-        attributed = [r for r in new_rows if r.text == active.get(code, {}).get("quote")]
+        current_item = active.get(code)
+        attributed = ([r for r in new_rows if r.text == current_item["quote"]]
+                      if current_item and not _is_addition(current_item) else [])
         already = any(_exact(r.text) == _exact(target) for r in old_rows)
         row = next((rows[0] for rows in (same_words, prescribed, attributed, same_place) if len(rows) == 1), None)
         status, reason = "check", "Совпадение с предложенной редакцией не подтверждено. Сверьте текст вручную."
@@ -137,6 +142,8 @@ def _anchor(lines, item):
 
 
 def _replacement(lines, index, item):
+    if _is_addition(item):
+        return None
     line = lines[index]
     quote = item["quote"].strip()
     number = _number(quote)
@@ -154,6 +161,12 @@ def _replacement(lines, index, item):
     if _exact(request) == _exact(quote) or "\t" in line or "\t" in request:
         return None
     return _body(request)
+
+
+def _comment(item):
+    heading = " · ".join(filter(None, (item["location"], _finding_labels(item))))
+    action = "Добавить отдельное условие.\n" if _is_addition(item) else ""
+    return f"{heading}\n{action}{_request(item)}"
 
 
 def _revision(paragraph, kind, value, number, at):
@@ -213,7 +226,7 @@ def tracked_docx(report):
                 run.bold, run.font.size = True, Pt(15)
                 paragraph.paragraph_format.keep_with_next = True
             if proposals:
-                comments = [f"{item['location']} · {_request(item)}" for item in proposals]
+                comments = [_comment(item) for item in proposals]
                 document.add_comment(run, text=_clean("\n\n".join(comments)), author="Сверка", initials="СВ")
     output = BytesIO()
     document.save(output)

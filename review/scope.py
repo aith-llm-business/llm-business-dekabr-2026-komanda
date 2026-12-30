@@ -2,6 +2,7 @@
 import re
 import unicodedata
 
+from . import classification
 from .retrieval import clauses, LABELS, QUERIES
 
 CORE = dict(zip(QUERIES, ("Стоимость", "Оплата", "Приёмка", "Изменение цены", "Акт", "Конфиденциальность")))
@@ -46,8 +47,9 @@ def warning_for(data):
     return ""
 
 
-def finding(code, title, row, source, ref, reason, suggestion, severity="clarify"):
-    return dict(code=code, title=title, severity=severity, location=row.location if row else "Весь договор",
+def finding(code, title, row, source, ref, reason, suggestion, *, kind):
+    return dict(code=code, title=title, **classification.fields(code, kind, confirm=kind=="missing"),
+                location=row.location if row else "Весь договор",
                 quote=row.text if row else "", source=source, source_quote=ref,
                 reason=reason, suggestion=suggestion)
 
@@ -65,7 +67,8 @@ def supplement(data, findings):
             key, ref = needed
             additional.append(finding(code, title, None, f"{LABELS[key]} · {ref.location}", ref.text,
                 "В источнике есть явное требование. Подходящий пункт в договоре не найден.",
-                "Проверьте формулировку и приложения. Если условие отсутствует, согласуйте дополнение."))
+                "Проверьте формулировку и приложения. Если условие отсутствует, согласуйте дополнение.",
+                kind="missing"))
         elif code == "renewal":
             ban = next(((k, r) for k, r in refs if RENEW_YES.search(r.normalized) and NEGATIVE.search(r.normalized)), None)
             auto = next((r for r in rows if RENEW_YES.search(r.normalized) and not NEGATIVE.search(r.normalized)), None)
@@ -73,11 +76,12 @@ def supplement(data, findings):
                 key, ref = ban
                 additional.append(finding(code, title, auto, f"{LABELS[key]} · {ref.location}", ref.text,
                     "В договоре упомянуто автоматическое продление, в источнике есть ограничение.",
-                    "Сверьте исключения и согласуйте порядок продления.", "medium"))
+                    "Сверьте исключения и согласуйте порядок продления.", kind="deviation"))
         if rows or refs:
             coverage.append(dict(code=code, title=title, location=rows[0].location if rows else "",
                                  quote=rows[0].text if rows else "", scope="topic"))
     findings.extend(additional)
+    findings.sort(key=classification.priority)
     for code, title in reversed(tuple(CORE.items())):
         coverage.insert(0, dict(code=code, title=title, scope="core"))
     return coverage

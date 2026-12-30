@@ -2,11 +2,14 @@
 
 import os
 import re
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from io import BytesIO
 from pathlib import Path
 from typing import TYPE_CHECKING
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
+
+from .classification import KIND_LABELS, RISK_LABELS, kind_of, risk_of
 
 # Каждый файл читается в отдельном процессе с ограниченным временем.
 # Подключаем только парсер своего формата. Экспорт загружается по запросу.
@@ -186,8 +189,40 @@ METHODS = {
     "disputa": "Проверка через Disputa и по правилам",
     "fallback": "Резервная проверка по правилам без ИИ",
 }
-RISKS = {"high": "Высокий риск", "medium": "Средний риск", "clarify": "Нужно уточнить"}
 STATUSES = {"pending": "Ожидает решения", "accepted": "Принято", "dismissed": "Отклонено"}
+
+
+def _finding_labels(item):
+    kind = KIND_LABELS.get(kind_of(item))
+    if not kind and item.get("severity") == "clarify":
+        # Сохраняем пометку из старого отчёта без присвоения типа или риска.
+        kind = KIND_LABELS["clarify"]
+    return " · ".join(filter(None, (kind, RISK_LABELS.get(risk_of(item)))))
+
+
+def _is_addition(item):
+    """Цитата может объяснять пропуск, но не задавать текст для замены."""
+    kind = kind_of(item)
+    if kind:
+        return kind == "missing"
+    if item.get("code") == "act" and item["quote"]:
+        # В старых отчётах встречается цитата об акте другого назначения.
+        from .engine import _other_act
+        from .retrieval import Clause
+
+        return _other_act(Clause(item["quote"], item["location"]).normalized)
+    return False
+
+
+def _protocol_row(item):
+    location = item["location"]
+    if _is_addition(item):
+        if item["quote"]:
+            location = "Новый пункт"
+        original = "Условие отсутствует."
+    else:
+        original = _without_duplicate_number(location, item["quote"]) or "Условие не найдено."
+    return location, original, item.get("edited_suggestion") or item["suggestion"]
 
 
 def _without_duplicate_number(label, text):
@@ -217,8 +252,7 @@ def _report_blocks(report: dict, protocol=False):
             yield "body", "", "Предложения сотрудника для обсуждения сторонами. Согласованную редакцию стороны определяют совместно."
             yield "grid", "", [
                 ("Пункт", "Исходная редакция", "Предлагаемая редакция"),
-                *((x["location"], _without_duplicate_number(x["location"], x["quote"]) or "Условие отсутствует.",
-                   x.get("edited_suggestion") or x["suggestion"]) for x in accepted),
+                *(_protocol_row(x) for x in accepted),
             ]
         yield "heading", "", "Решение сторон"
         yield "body", "", "_________________________________________________________________"
@@ -239,18 +273,30 @@ def _report_blocks(report: dict, protocol=False):
     if not findings:
         yield "body", "", "По проверенным условиям отклонений не найдено. Итоговое решение принимает сотрудник."
     else:
-        counts = [sum(x["severity"] == k for x in findings) for k in ("high", "medium", "clarify")]
-        yield "body", "Замечания", f"Рассмотрено {reviewed} из {len(findings)}. Высокий риск — {counts[0]}, средний — {counts[1]}, требуют уточнения — {counts[2]}."
+        yield "body", "Замечания", f"Рассмотрено {reviewed} из {len(findings)}."
+        for heading, labels, key in (
+            ("Типы замечаний", KIND_LABELS, kind_of),
+            ("Уровни риска", RISK_LABELS, risk_of),
+        ):
+            counts = Counter(key(item) for item in findings)
+            parts = [f"{label} — {counts[k]}" for k, label in labels.items() if counts[k]]
+            if parts:
+                if counts[None]:
+                    parts.append(f"Без отметки — {counts[None]}")
+                yield "body", heading, ". ".join(parts) + "."
         yield "grid", "", [
             ("Пункт", "Замечание", "Решение"),
-            *((x["location"], x["title"], STATUSES[x["status"]]) for x in findings),
+            *((x["location"], f"{x['title']}\n{_finding_labels(x)}", STATUSES[x["status"]]) for x in findings),
         ]
     for number, item in enumerate(findings, start=1):
         yield "heading", "", f"{number}. {item['title']}"
-        yield "meta", "", f"{RISKS[item['severity']]}. {STATUSES[item['status']]}."
-        yield "body", item["location"] or "Договор", _without_duplicate_number(item["location"], item["quote"]) or "Условие не найдено."
-        yield "body", item["source"] or "Основание", _without_duplicate_number(item["source"], item["source_quote"])
-        yield "body", "Причина", item["reason"]
+        yield "meta", "", " · ".join(filter(None, (_finding_labels(item), STATUSES[item["status"]]))) + "."
+        location = item["location"] or "Договор"
+        if item["quote"] and _is_addition(item):
+            location = f"Контекст · {location}"
+        yield "evidence", location, _without_duplicate_number(item["location"], item["quote"]) or "Условие не найдено."
+        yield "evidence", item["source"] or "Основание", _without_duplicate_number(item["source"], item["source_quote"])
+        yield "evidence", "Причина", item["reason"]
         yield "body", "Предложение", item["suggestion"]
         if item.get("edited_suggestion") and item["edited_suggestion"] != item["suggestion"]:
             yield "body", "Редакция сотрудника", item["edited_suggestion"]
@@ -316,6 +362,7 @@ def make_pdf(report: dict, *, protocol=False) -> bytes:
             spaceBefore=before, spaceAfter=after, keepWithNext=name in {"heading", "title", "meta"},
             allowWidows=False, allowOrphans=False,
         )
+    styles["evidence"] = ParagraphStyle("evidence", parent=styles["body"], keepWithNext=True)
 
     def page_frame(canvas, doc):
         width, height = A4
@@ -352,8 +399,8 @@ def make_pdf(report: dict, *, protocol=False) -> bytes:
                 ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#" + INDIGO)),
                 ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor("#EFF3FA"), colors.white]),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("TOPPADDING", (0, 0), (-1, -1), 6),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+                ("TOPPADDING", (0, 0), (-1, -1), 6 if protocol else 4),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 6 if protocol else 4),
                 ("LINEBELOW", (0, 1), (-1, -1), .5, colors.HexColor("#DEE5F1")),
             ]))
             story.extend([grid, Spacer(1, 6)])
@@ -436,6 +483,8 @@ def make_docx(report: dict, *, protocol=False) -> bytes:
                     run.font.color.rgb = RGBColor.from_string(INK if index else "FFFFFF")
             continue
         paragraph = doc.add_paragraph(style=styles.get(kind, "Normal"))
+        if kind == "evidence":
+            paragraph.paragraph_format.keep_with_next = True
         if next_page:
             paragraph.paragraph_format.page_break_before = True
             next_page = False

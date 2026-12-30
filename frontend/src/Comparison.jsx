@@ -2,6 +2,7 @@ import React, {useEffect, useState} from "react";
 import {ArrowLeft, MinusCircle, PlusCircle, RotateCw, ChevronDown, CheckCircle2, CircleHelp, CircleDashed, CircleMinus} from "lucide-react";
 import {api, Busy, Dialog, inputs, numbers} from "./common";
 import {changedBlocks, changedSpans} from "./difference.mjs";
+import FindingLabels from "./FindingLabels";
 import "./amendments.css";
 
 const states = {
@@ -13,8 +14,8 @@ const states = {
 
 function FollowUp({rows}) {
   if (!rows?.length) return null;
-  return <section className="amendments" aria-label="Контроль принятых правок">
-    <h3>Принятые правки · {rows.length}</h3>
+  return <section className="amendments" aria-label="Контроль принятых замечаний">
+    <h3>Принятые замечания · {rows.length}</h3>
     <p className="subtle">Сверьте предложения из прошлой версии с новым текстом. Решение остаётся за вами.</p>
     {rows.map(row=>{
       const [label,Icon]=states[row.status] || states.check;
@@ -46,7 +47,7 @@ function Fragment({text, other}) {
 function Result({data,name,label,icon:Icon}) {
   return <div className={"delta-group "+name}>
     <h3><Icon size={17}/>{label} · {data[name].length}</h3>
-    {data[name].map(item=><p key={item.code}>{item.title}</p>)}
+    {data[name].map(item=><p key={item.code}>{item.title}<FindingLabels item={item}/></p>)}
   </div>;
 }
 

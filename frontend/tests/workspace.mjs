@@ -38,11 +38,16 @@ export async function exerciseWorkspace({browser,base,page,click,link,wait,captu
 
   await page.goto(new URL("#review/"+original.id,page.url()).href);
   await wait("3 из 3 рассмотрено");
+  const high = original.findings.filter(item=>item.risk==="high");
   await page.getByLabel("Уровень риска").selectOption("high");
-  assert.equal(await page.locator(".issue").count(),2);
+  assert.deepEqual(await page.locator(".issue").evaluateAll(nodes=>nodes.map(node=>node.dataset.code)),high.map(item=>item.code));
+  await page.getByLabel("Тип замечания").selectOption(high[0].kind);
   await page.getByLabel("Осталось рассмотреть").check();
   await wait("Нет замечаний по выбранным условиям.");
   await click("Сбросить фильтры");
+  assert.equal(await page.getByLabel("Уровень риска").inputValue(),"all");
+  assert.equal(await page.getByLabel("Тип замечания").inputValue(),"all");
+  assert.equal(await page.getByLabel("Осталось рассмотреть").isChecked(),false);
   await page.getByLabel("Комментарий к решению").fill("Сверить редакцию после уточнений");
   await wait("Комментарий сохранён");
   await page.reload();
@@ -80,6 +85,9 @@ export async function exerciseWorkspace({browser,base,page,click,link,wait,captu
   await click("Сравнить версии");
   await page.locator(".diff-row").first().waitFor();
   assert.match(await page.locator(".resolved").innerText(),/Срок оплаты/);
+  assert.equal(await page.locator(".resolved .finding-kind").innerText(),"Несоответствие");
+  assert.equal(await page.locator(".resolved .finding-risk").innerText(),"Высокий риск");
+  assert.equal(await page.locator(".remaining .finding-labels").count(),second.findings.length);
   assert.match(await page.locator(".before").innerText(),/15 календарных/);
   assert.match(await page.locator(".after").innerText(),/30 календарных/);
   await capture("comparison");

@@ -2,6 +2,7 @@ import React, {useEffect, useRef, useState} from "react";
 import {MessageCircle, Pencil, RefreshCw} from "lucide-react";
 import {inputs, numbers} from "./common";
 import ContractComments, {ParagraphCommentButton, useContractComments} from "./ContractComments";
+import {findingKind, findingRisk, kindLabels, legacyRequest, riskLabels, stateLabels} from "./findings.mjs";
 
 const emphasis = {
   payment: /(?:\d+|[а-яё]+)(?:\s*\([^)]+\))?\s+(?:календарн\w*|рабоч\w*|банковск\w*)[а-яё]*\s+(?:день|дня|дней)(?:\s+(?:со?\s+дня|с\s+момента|после)\s+[^,.;\n]{1,90})?/i,
@@ -68,9 +69,12 @@ export default function Document({report, section, selected, jump, navigate, edi
       current.source.startsWith(inputs[section]+" · ") && row.includes(current.source_quote);
     const focused = issue?.code === selected && !!issue || cited;
     const Tag = title ? "h2" : heading ? "h3" : "p";
-    const style = [issue && "annotated",issue?.severity,focused && "focused",cited && "cited",issue?.status].filter(Boolean).join(" ");
+    const description = issue?.status
+      ? [issue.title,legacyRequest(issue),kindLabels[findingKind(issue)],riskLabels[findingRisk(issue)],stateLabels[issue.status]].filter(Boolean).join(" · ")
+      : issue?.title;
+    const style = [issue && "annotated",issue && "risk-"+findingRisk(issue),focused && "focused",cited && "cited"].filter(Boolean).join(" ");
     const body = <Tag key={index} ref={focused ? focus : null} className={style}>
-      {issue ? <button className="source-line" onClick={() => pick(issue.code)} title={issue.title}>
+      {issue ? <button className="source-line" onClick={() => pick(issue.code)} title={description} aria-description={description}>
         <Highlight text={row} item={issue}/>
       </button> : row}
     </Tag>;

@@ -97,11 +97,10 @@ nav a:hover,.tabs button:hover {color:var(--blue)}
 .annotated {position:relative}
 .annotated::before {content:"";position:absolute;width:3px;top:3px;bottom:3px;left:-18px;border-radius:4px;background:var(--flag);opacity:.83}
 .annotated.focused::before {width:4px;opacity:1}
-.high {--flag:#da343c;--highlight:#ffe1de}
-.medium {--flag:#df8400;--highlight:#ffedc5}
-.clarify {--flag:#966620;--highlight:#fff1c4}
-.accepted {--flag:#0b946d;--highlight:#dcf6ec}
-.dismissed {--flag:#828da1;--highlight:#edf0f5}
+.risk-high {--flag:var(--negative);--highlight:#ffe1de}
+.risk-medium {--flag:var(--caution);--highlight:#ffedc5}
+.risk-low {--flag:var(--blue);--highlight:#e1ebff}
+.risk-unknown {--flag:var(--muted);--highlight:#edf0f5}
 mark {color:inherit;background:var(--highlight);box-shadow:0 0 0 1px var(--highlight);border-radius:2px}
 .source-line {font:inherit;text-align:inherit;white-space:pre-wrap;display:block;width:100%;overflow-wrap:anywhere}
 .source-line:hover {background:#f5f8fe}
@@ -123,8 +122,9 @@ progress::-moz-progress-bar {background:var(--blue)}
 .issue {border:1px solid #d9e1ef;border-radius:9px;min-width:0}
 .issue-toggle {display:flex;align-items:center;gap:12px;min-height:56px;width:100%;padding:14px 16px;text-align:left;border-radius:9px;font-size:clamp(16px,1.21vw,19px);font-weight:680;letter-spacing:-.025em}
 .issue-toggle:hover {background:#fafbff}
-.issue-toggle small {display:block;color:var(--flag);font-size:12px;font-weight:530;margin-top:4px;letter-spacing:0}
 .issue-status {color:var(--flag)}
+.accepted .issue-status,.accepted .finding-state {color:var(--positive)}
+.dismissed .issue-status {color:var(--muted)}
 .issue-toggle .arrow {margin-left:auto}
 .expanded .arrow {transform:rotate(180deg)}
 .issue-detail {padding:0 16px 17px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}

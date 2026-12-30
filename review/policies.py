@@ -6,7 +6,7 @@ import re
 
 from flask import abort, jsonify, request
 
-from . import accounts, documents, engine, scope
+from . import accounts, classification, documents, engine, scope
 from .retrieval import clauses
 from .validation import _object, _text
 
@@ -277,12 +277,12 @@ def check(data, settings):
         if actual is None:
             findings.append(scope.finding(code,title,row,source,ref,
                 "Не удалось подтвердить одно значение в нужных единицах.",
-                "Проверьте условие и приложения вручную. Сверьте с требованием компании."))
+                "Проверьте условие и приложения вручную. Сверьте с требованием компании.", kind="clarify"))
         elif (actual < threshold if key.startswith("min_") else actual > threshold):
             result = format(actual,"f").replace(".",",")
             findings.append(scope.finding(code,title,row,source,ref,
                 f"В договоре указано {result} {unit}. Это выходит за установленный предел.",
-                "Согласуйте изменение условия или зафиксируйте основание для исключения.", "medium"))
+                "Согласуйте изменение условия или зафиксируйте основание для исключения.", kind="deviation"))
     for key in settings["required"]:
         title, pattern = TOPICS[key]
         match = re.compile(pattern).search
@@ -294,7 +294,8 @@ def check(data, settings):
         if row is None:
             findings.append(scope.finding(code,f"{title} · обязательная тема",None,source,ref,
                 "Упоминание обязательного условия не найдено в тексте договора.",
-                "Проверьте формулировку и приложения. Если условие отсутствует, согласуйте дополнение."))
+                "Проверьте формулировку и приложения. Если условие отсутствует, согласуйте дополнение.",
+                kind="missing"))
     return checks,findings
 
 
@@ -340,9 +341,10 @@ def apply(store, actor, report):
     current = {item["code"]:item for item in report["findings"]}
     for item in findings:
         basic = item["code"].removeprefix("rule_")
-        if basic in current and not current[basic]["quote"] and not item["quote"]:
+        if basic in current and current[basic]["kind"] == item["kind"] == "missing":
             # Одно и то же отсутствие уже требует решения. Его источник не заменяем.
             next(check for check in checks if check["code"] == item["code"])["related"] = basic
             continue
         report["findings"].append(dict(item,status="pending",note="",edited_suggestion=""))
+    report["findings"].sort(key=classification.priority)
     report["coverage"].extend(checks)

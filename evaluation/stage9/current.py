@@ -14,7 +14,7 @@ from review import llm
 from review.server import ROOT, _new_report
 
 SOURCE = (
-    "review/server.py", "review/engine.py", "review/amounts.py", "review/scope.py",
+    "review/server.py", "review/engine.py", "review/amounts.py", "review/scope.py", "review/classification.py",
     "review/retrieval.py", "review/semantics.py", "review/validation.py",
     "review/llm.py", "review/worker.mjs", "review/numbering.py", "models.json", "review/roles.json",
     "review/policies.py", "evaluation/metrics.py", "evaluation/stage9/current.py",
@@ -45,7 +45,7 @@ def measure(case, mode, model_id=None):
         predicted = {row["code"] for row in findings}
     elapsed = (perf_counter() - started) * 1000
     evidence = [
-        {key: item[key] for key in ("code", "title", "severity", "location", "quote", "source", "source_quote")}
+        {key: item[key] for key in ("code", "title", "kind", "risk", "severity", "location", "quote", "source", "source_quote")}
         for item in findings
     ]
     failed = mode == "llm" and (actual != "llm" or runtime.get("model_id") != model_id)

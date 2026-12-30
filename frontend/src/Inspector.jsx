@@ -2,21 +2,27 @@ import React, {useEffect, useRef, useState} from "react";
 import {ChartNoAxesColumn, Columns2, FileSearch, ArrowRight, ChevronLeft, ChevronRight, Link2, Link2Off} from "lucide-react";
 import {Dialog, conditions, inputs, requestApi, Busy} from "./common";
 import {DealData} from "./Document";
+import FindingLabels from "./FindingLabels";
+import {findingRisk} from "./findings.mjs";
 import "./inspector.css";
 
 function Coverage({report, visit}) {
   const rows = report.coverage || Object.entries(conditions).map(([code,title])=>({code,title}));
-  const labels={high:"Высокий риск",medium:"Отклонение",clarify:"Нужно уточнить"};
   return <div className="modal-body">
+    <p>Тип замечания описывает проблему. Уровень риска зависит от темы договора и показывает, что проверить в первую очередь.</p>
     <p className="subtle">Отсутствие замечания не гарантирует соответствие. Упоминания дополнительных тем требуют ручной проверки.</p>
     <div className="risk-list">{rows.map(row=>{
       const issue = report.findings.find(f=>f.code===(row.related||row.code));
       const ref = issue || row;
       return <button key={row.code} disabled={!issue&&!row.quote} className="risk-row" onClick={()=>visit(ref)}>
-        <span className={"signal "+(issue?.severity || "")}/>
-        <span><strong>{row.title}</strong><small>{row.requirement ? row.requirement+" · ред. "+report.policy_version?.revision : issue ? issue.location : row.location}</small></span>
-        <span>{issue ? labels[issue.severity] : row.scope==="topic" ? row.quote ? "Упоминание" : "Требуется сверка" : "Без замечаний"}</span>
-        {(issue||row.quote)&&<ArrowRight size={16}/>}
+        <span aria-hidden="true" className={issue ? "signal risk-"+findingRisk(issue) : "signal"}/>
+        <span>
+          <strong>{row.title}</strong>
+          <small>{row.requirement ? row.requirement+" · ред. "+report.policy_version?.revision : issue ? issue.location : row.location}</small>
+          {issue && <FindingLabels item={issue} showStatus/>}
+        </span>
+        {!issue && <span className="coverage-result">{row.scope==="topic" ? row.quote ? "Упоминание" : "Требуется сверка" : "Без замечаний"}</span>}
+        {(issue||row.quote)&&<ArrowRight aria-hidden="true" size={16}/>}
       </button>;
     })}</div>
   </div>;
@@ -91,7 +97,7 @@ function Parallel({report, selected}) {
       }}><option value="">Весь текст</option>{report.findings.map(f=><option key={f.code} value={f.code}>{f.title}</option>)}</select>}
       {canSync && <button className="btn" aria-pressed={sync} onClick={()=>setSync(!sync)}>{sync?<Link2/>:<Link2Off/>}Прокрутка вместе</button>}
     </div>
-    {item && <p className="comparison-note">{item.reason}
+    {item && <p className="comparison-note"><FindingLabels item={item}/>{item.reason}
       {source!==comparisonSource(item) || ["template","policy"].includes(source) ? <b> {item.source}</b> : null}
     </p>}
     <div className="parallel">{column("contract",left,right)}{column(source,right,left)}</div>

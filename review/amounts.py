@@ -39,7 +39,8 @@ _PARTIAL = re.compile(
     r"ежемесячн\w*|поэтапн\w*|по ставке|штраф\w*|неустойк\w*|пени)\b"
 )
 _UNCLEAR = "Нельзя однозначно определить полную цену в рублях."
-_MISMATCH = "Суммы цифрами и прописью различаются или записаны неоднозначно."
+_MISMATCH = "Не удалось однозначно прочитать сумму прописью."
+CONFLICTING_AMOUNT = "В пункте указаны разные значения одной и той же суммы."
 
 
 def _spell_number(tokens: list[str]) -> int | None:
@@ -140,14 +141,14 @@ def extract_amount(text: str) -> tuple[Decimal | None, str]:
     if amount is None:
         return None, _UNCLEAR
     if any(value != int(amount) for value in readings):
-        return None, _MISMATCH
+        return None, CONFLICTING_AMOUNT
     suffix = text[currency.end():].strip()
     copecks = re.match(r"(\d{1,2})\s*коп(?:ейк[аиу]|еек)?\b", suffix)
     if copecks:
         fraction = Decimal(copecks[1]) / 100
         if "," in prefix[-3:] or "." in prefix[-3:]:
             if fraction != amount % 1:
-                return None, _MISMATCH
+                return None, CONFLICTING_AMOUNT
         else:
             amount += fraction
     elif re.search(r"\bкоп(?:ейк[аиу]|еек)?\b", suffix):

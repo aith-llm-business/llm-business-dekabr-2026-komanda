@@ -234,6 +234,7 @@ node frontend/tests/current-quality.mjs
 
 - [Архитектура, API, работа с данными и рисками](docs/architecture.md)
 - [Эталонные данные, сравнение и разбор ошибок](docs/evaluation.md)
+- [Типы замечаний, уровни риска и результаты проверки на 46 договорах](evaluation/classification/README.md)
 - [Расчёт затрат и сценарии окупаемости](docs/economics.md)
 - [Презентация PDF](docs/defense.pdf), [автономные слайды HTML](docs/defense.html) и [памятка для пяти участников](docs/defense-team.pdf)
 - [Правила для агента разработки](AGENTS.md)

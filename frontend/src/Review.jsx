@@ -7,10 +7,30 @@ import Assistant from "./Assistant";
 import Inspector from "./Inspector";
 import Comparison from "./Comparison";
 import {ApprovalDialog, ApprovalPanel} from "./Approval";
+import FindingLabels from "./FindingLabels";
+import {allFindings, filterOptions, findingKind, findingRisk, matchesFinding, proposalLabel} from "./findings.mjs";
 
-
-const level = {high:"Высокий риск",medium:"Отклонение",clarify:"Нужно уточнить"};
-const stateLabel = {accepted:"Принято", dismissed:"Отклонено", pending:"Ожидает решения"};
+function FindingFilters({findings,filters,filter,shown}) {
+  function select(field,label,all) {
+    return <select value={filters[field]} aria-label={label}
+      onChange={event=>filter({...filters,[field]:event.target.value})}>
+      <option value="all">{all}</option>
+      {filterOptions(findings,filters,field).map(({key,title,count})=>
+        <option key={key} value={key}>{title} · {count}</option>)}
+    </select>;
+  }
+  return <div className="finding-filters" role="group" aria-label="Фильтры замечаний">
+    <div className="flex wrap">
+      {select("kind","Тип замечания","Все типы замечаний")}
+      {select("risk","Уровень риска","Все уровни риска")}
+    </div>
+    <div className="flex between wrap">
+      <label><input type="checkbox" checked={filters.pendingOnly}
+        onChange={event=>filter({...filters,pendingOnly:event.target.checked})}/>Осталось рассмотреть</label>
+      <span role="status">Показано {shown} из {findings.length}</span>
+    </div>
+  </div>;
+}
 
 function ChangeDialog({item, kind, close, save, busy, error, closeGuard}) {
   const dismiss = kind === "dismiss";
@@ -32,7 +52,7 @@ function ChangeDialog({item, kind, close, save, busy, error, closeGuard}) {
     }}>
       <div className="modal-body">
         <strong>{item.title}</strong>
-        {!dismiss && <label className="label">Предлагаемая правка
+        {!dismiss && <label className="label">{proposalLabel(item)}
           <textarea maxLength={4000} rows="4" value={edit} onChange={event => setEdit(event.target.value)}/>
         </label>}
         <label className="label">{dismiss ? "Причина отклонения" : "Комментарий"}
@@ -63,16 +83,16 @@ function sourceEvidence(item) {
 }
 
 function Finding({item, active, expand, showEvidence, edit, change, locked, busy}) {
-  const {status, code, severity} = item;
-  const StatusIcon = status === "accepted" ? CircleCheck : status === "dismissed" ? CircleX : severity === "clarify" ? CircleHelp : CircleAlert;
+  const {status, code} = item;
+  const StatusIcon = status === "accepted" ? CircleCheck : status === "dismissed" ? CircleX : findingKind(item) === "clarify" ? CircleHelp : CircleAlert;
   const sourceTab = item.source.startsWith("Шаблон") ? "template" : item.source.startsWith("Регламент") ? "policy" : "deal";
   const sourceLabel = sourceTab === "deal" && item.source.startsWith("Параметры сделки") ? "Параметры сделки" : item.source;
   const evidence = sourceEvidence(item);
-  return <article className={["issue",severity,status,active && "expanded"].filter(Boolean).join(" ")} data-code={code}>
+  return <article className={["issue","risk-"+findingRisk(item),status,active && "expanded"].filter(Boolean).join(" ")} data-code={code}>
     <button className="issue-toggle" aria-expanded={active} onClick={expand}>
-      <StatusIcon className="issue-status" aria-label={status === "pending" ? level[severity] : stateLabel[status]} size={23}/>
-      <span>{item.title}<small>{status==="pending" ? level[severity] : stateLabel[status]}</small></span>
-      <ChevronDown size={19} className="arrow"/>
+      <StatusIcon className="issue-status" aria-hidden="true" size={23}/>
+      <span>{item.title}<FindingLabels item={item} showStatus/></span>
+      <ChevronDown size={19} className="arrow" aria-hidden="true"/>
     </button>
     {active && <div className="issue-detail">
       <div className="explanation">
@@ -80,7 +100,7 @@ function Finding({item, active, expand, showEvidence, edit, change, locked, busy
       </div>
       <div className="refs">
         <div><button onClick={()=>showEvidence("contract")}>{item.location.startsWith("п.") ? "В договоре · " : ""}{item.location}</button>
-          <p>{item.quote || "Обязательное условие не найдено"}</p></div>
+          <p>{item.quote || "Подходящий пункт не найден"}</p></div>
         <div>{evidence && !item.source.startsWith("Правила компании") ? <button onClick={()=>showEvidence(sourceTab)}>{sourceLabel}</button> :
           <strong>{item.source}</strong>}
           {evidence && <p>{evidence}</p>}</div>
@@ -88,7 +108,8 @@ function Finding({item, active, expand, showEvidence, edit, change, locked, busy
       <div className="proposal">
         <button className="proposal-heading" disabled={locked || busy} onClick={() => edit("edit")}>
           {locked ? <FileText size={17}/> : <Pencil size={17}/>}
-          {item.edited_suggestion ? "Редакция сотрудника" : severity === "clarify" ? "Что уточнить" : "Предлагаемая правка"}
+          {proposalLabel(item)}
+          {item.edited_suggestion && <small>Редакция сотрудника</small>}
         </button>
         <p>{item.edited_suggestion || item.suggestion}</p>
       </div>
@@ -201,9 +222,8 @@ function AssignmentDialog({report, close, onSaved}) {
 
 export default function Review({user,report, setReport, onNew, detail, original, beforeLeave}) {
   const {id,findings,decision} = report;
-  const [scope,setScope] = useState("all");
-  const [pendingOnly,setPendingOnly] = useState(false);
-  const visible = findings.filter(f=>(scope==="all" || scope===f.severity) && (!pendingOnly || f.status==="pending"));
+  const [filters,setFilters] = useState(allFindings);
+  const visible = findings.filter(f=>matchesFinding(f,filters));
   const [selected, setSelected] = useState((findings.find(f => f.status === "pending") || findings[0])?.code);
   const [section, setSection] = useState("contract");
   const [jump,setJump] = useState(0);
@@ -281,9 +301,9 @@ export default function Review({user,report, setReport, onNew, detail, original,
   function openApproval(action,stageIndex) {
     setDialog({kind:"approval",action,stageIndex});
   }
-  function filter(level,pending) {
-    setScope(level);setPendingOnly(pending);
-    const first = findings.find(f=>(level==="all" || level===f.severity) && (!pending || f.status==="pending"));
+  function filter(nextFilters) {
+    setFilters(nextFilters);
+    const first = findings.find(f=>matchesFinding(f,nextFilters));
     setSelected(first?.code);
     setSection("contract");setJump(n=>n+1);
   }
@@ -303,7 +323,7 @@ export default function Review({user,report, setReport, onNew, detail, original,
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
   }
   function pick(code) {
-    if (!visible.some(f=>f.code===code)) {setScope("all");setPendingOnly(false);}
+    if (!visible.some(f=>f.code===code)) setFilters(allFindings);
     setSelected(code);
     requestAnimationFrame(() => {
       const found = Array.from(reviewPanel.current?.querySelectorAll("[data-code]") || [])
@@ -386,20 +406,11 @@ export default function Review({user,report, setReport, onNew, detail, original,
           {total > 0 && <div className="tracker"><span role="status">{done} из {total} рассмотрено</span>
             <progress aria-label="Рассмотрено замечаний" max={total} value={done}/></div>}
         </div>
-        {total>0 && <div className="finding-filters flex between wrap">
-          <select value={scope} onChange={event=>filter(event.target.value,pendingOnly)} aria-label="Уровень риска">
-            <option value="all">Все уровни риска</option>
-            {Object.entries(level).map(([key,title])=>{
-              const count=findings.filter(f=>f.severity===key).length;
-              return count>0 && <option key={key} value={key}>{title} · {count}</option>;
-            })}
-          </select>
-          <label><input type="checkbox" checked={pendingOnly} onChange={event=>filter(scope,event.target.checked)}/>Осталось рассмотреть</label>
-        </div>}
+        {total>0 && <FindingFilters findings={findings} filters={filters} filter={filter} shown={visible.length}/>}
         <div className="issues">
           {total>0 && !visible.length && <div className="empty">
             <p>Нет замечаний по выбранным условиям.</p>
-            <button className="text-button" onClick={()=>filter("all",false)}>Сбросить фильтры</button>
+            <button className="text-button" onClick={()=>filter(allFindings)}>Сбросить фильтры</button>
           </div>}
           {visible.map(item => <Finding key={item.code} item={item} active={selected === item.code}
             expand={() => {
@@ -421,7 +432,7 @@ export default function Review({user,report, setReport, onNew, detail, original,
             <span>Отклонено <b>{total-accepted.length}</b></span>
           </p>}
           {hiddenPending && <div className="hidden-findings" role="status">
-            <p>Остальные замечания скрыты фильтром.</p>
+            <p>Нерассмотренные замечания скрыты фильтрами.</p>
             <button type="button" className="text-button" onClick={()=>{showEvidence("contract");pick(pending.code);}}>
               Перейти к нерассмотренным<ArrowRight size={15}/>
             </button>
@@ -448,7 +459,7 @@ export default function Review({user,report, setReport, onNew, detail, original,
             {choice && done !== total && !hiddenPending && <p className="subtle">Сначала рассмотрите все замечания.</p>}
             {choice && done === total && <p role="status" className="subtle">
               {choice==="forward" && accepted.length>0 && <strong className="decision-caution">
-                Принятые правки ещё не внесены в исходный договор. </strong>}
+                Принятие замечаний не меняет исходный договор. </strong>}
               Решение сохранится в отчёте. Договор никому не отправится.
             </p>}
             <button className="btn primary" disabled={!choice || done !== total || busy} onClick={() => save(null, choice)}>

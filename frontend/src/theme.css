@@ -45,11 +45,10 @@
 [data-theme=dark] :is(.avatar,.count,.status,.proposal,.assessment .as-summary) {background:var(--soft);color:#ccddff}
 [data-theme=dark] :is(.paper,.pencil,.assessment,.as-errors b) {color:var(--text)}
 [data-theme=dark] .paper {scrollbar-color:#40516d transparent}
-[data-theme=dark] .high {--flag:#ff817a;--highlight:#703940}
-[data-theme=dark] .medium {--flag:#ffbb56;--highlight:#674723}
-[data-theme=dark] .clarify {--flag:#ffd07f;--highlight:#564526}
-[data-theme=dark] .accepted {--flag:var(--positive);--highlight:#1a5449}
-[data-theme=dark] .dismissed {--flag:#a1b3d2;--highlight:#34435b}
+[data-theme=dark] .risk-high {--highlight:#703940}
+[data-theme=dark] .risk-medium {--highlight:#674723}
+[data-theme=dark] .risk-low {--highlight:#263f70}
+[data-theme=dark] .risk-unknown {--highlight:#34435b}
 [data-theme=dark] mark {color:#fff8f4}
 [data-theme=dark] .cited {background:#2b466e;box-shadow:0 0 0 5px #2b466e}
 [data-theme=dark] progress,[data-theme=dark] progress::-webkit-progress-bar {background:var(--border)}

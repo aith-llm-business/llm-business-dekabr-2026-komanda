@@ -128,13 +128,18 @@ dialog {max-width:96vw}
 .checks-head h2 {font-size:21px}
 .checks-head .count {font-size:14px;padding:4px 8px}
 .tracker {font-size:12px;gap:6px;color:var(--muted)}
-.finding-filters {padding:0 20px 15px;gap:8px;font-size:13px}
-.finding-filters select {padding:7px 10px}
+.finding-filters {display:grid;grid-template-columns:minmax(0,1fr);padding:0 20px 15px;gap:10px;font-size:13px}
+.finding-filters .flex {gap:8px}
+.finding-filters select {padding:7px 8px;flex:1 1 auto;max-width:100%;text-overflow:ellipsis}
+.finding-filters [role=status] {color:var(--muted);font-size:12px}
 .finding-filters label {display:flex;align-items:center;gap:7px;cursor:pointer}
+.finding-labels {display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;font-size:12px;letter-spacing:0;font-weight:510;line-height:1.45;color:var(--text);margin-top:4px}
+.finding-risk {color:var(--flag);font-weight:620}
+.finding-state {color:var(--muted)}
 .issues {gap:0;padding:0 0 10px}
 .issue {border:0;border-top:1px solid var(--border);border-radius:0;scroll-margin-top:12px}
 .issue-toggle {font-size:16px;font-weight:630;line-height:1.38;border-radius:0;padding:14px 20px;gap:10px}
-.issue-toggle small {font-weight:510;margin-top:2px;color:var(--muted)}
+.issue-toggle > span {min-width:0;overflow-wrap:anywhere}
 .issue-toggle svg {width:19px}
 .issue-toggle .arrow {color:var(--muted)}
 .issue-toggle:hover {background:var(--raised)}
@@ -147,7 +152,8 @@ dialog {max-width:96vw}
 .refs p {margin-top:4px;font-size:13px;line-height:1.5}
 .refs button {font-weight:590;font-size:13px}
 .proposal {margin-top:14px;padding:13px 15px;background:var(--soft)}
-.proposal-heading {font-size:14px;font-weight:600;gap:7px}
+.proposal-heading {font-size:14px;font-weight:600;gap:4px 7px;flex-wrap:wrap;text-align:left}
+.proposal-heading small {color:var(--muted);font-size:12px;font-weight:500}
 .proposal p {font:16px/1.45 Georgia,serif;margin-top:4px}
 .decision {gap:10px;padding:16px 20px}
 .decision h3 {font-size:17px}
