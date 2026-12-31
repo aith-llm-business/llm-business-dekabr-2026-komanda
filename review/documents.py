@@ -260,6 +260,8 @@ def _report_blocks(report: dict, protocol=False):
         return
     yield "title", "", report["title"]
     yield "meta", "", f"{created.astimezone(MSK):%d.%m.%Y в %H:%M} МСК. {METHODS[report['mode']]}."
+    if report.get("automatic"):
+        yield "meta", "", "Автоматический выбор. " + report["automatic"]["message"]
     if report.get("warning"):
         yield "body", "Ограничения проверки", report["warning"]
     decision = "Согласован" if (report.get("approval") or {}).get("status") == "approved" else DECISIONS[report["decision"]]

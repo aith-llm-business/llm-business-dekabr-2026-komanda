@@ -3,6 +3,8 @@ import {Upload, ArrowRight, ScanText, Check, Save, Trash2, ShieldCheck} from "lu
 import {api, Busy, Dialog, documentLimit, DocumentLimit, inputs, numbers, UnsavedChanges, uploadText, useUnsavedChanges} from "./common";
 import {useDraftEditor} from "./Drafts";
 import RedactDialog from "./RedactDialog";
+import {CounterpartyField} from "./Knowledge";
+import IntakeCheck from "./IntakeCheck";
 import {allowedExample, dealLimits, importedTitle, invalidDraftTerm, validTerm} from "./intake.mjs";
 
 const textFields = ["contract", "template", "policy"];
@@ -17,9 +19,10 @@ const emptyInputs = {
   deal: {amount: "", payment_days: "", acceptance_days: ""},
 };
 
-export default function Editor({initial, initialFile, model, onClose, onCreated, draft, parent, resuming}) {
+export default function Editor({initial, initialFile, initialParty="", model, onClose, onCreated, draft, parent, resuming}) {
   const original = initial || emptyInputs;
   const [values, setValues] = useState(original);
+  const [counterparty,setCounterparty] = useState(initialParty);
   const [active, setActive] = useState("contract");
   const [mode, setMode] = useState(model ? "llm" : "rules");
   const [working, setWorking] = useState("");
@@ -162,6 +165,7 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
     try {
       const data = {...values, title: values.title.trim() || Array.from(values.contract.trim().split("\n")[0]).slice(0, 180).join(""), deal};
       const payload = {inputs:data, mode};
+      if (!external && counterparty.trim()) payload.counterparty = counterparty.trim();
       if (parent) payload.parent_id = related;
       const current=await beforeSubmit();
       if(current) {
@@ -248,6 +252,8 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
             <button type="button" className="text-button" aria-haspopup="dialog" disabled={!!oversized}
               onClick={()=>setRedacting(true)}><ShieldCheck size={16}/>Скрыть данные в тексте</button>
           </div>}
+        {active==="deal" && !external && <CounterpartyField value={counterparty} onChange={setCounterparty}/>}
+        {(active==="deal" || !missingText) && <IntakeCheck values={values} library={library} openField={openField} mode={mode} model={model}/>}
         {(canSave || saved) && draft && <div className="flex between wrap draft-buttons">
           <button type="button" className="text-button" onClick={()=>saveDraft()} disabled={saveBlocked || !canSave}>
             <Save size={16}/>Сохранить черновик
@@ -297,10 +303,11 @@ export default function Editor({initial, initialFile, model, onClose, onCreated,
               Проверен встроенный вымышленный договор. Разрешаю отправить его текст в Disputa и списать стоимость одного запроса из лимита команды.
             </label>
           </div>}
-          {model || course?.configured ? <select disabled={!!working} aria-label="Способ проверки" value={mode} onChange={event => {setApproved(null);setMode(event.target.value);}}>
+          <select disabled={!!working} aria-label="Способ проверки" value={mode} onChange={event => {setApproved(null);setMode(event.target.value);}}>
+            <option value="auto">Автоматически</option>
             {model && <option value="llm">Проверка с ИИ</option>}<option value="rules">Только правила</option>
             {course?.configured && <option disabled={!eligible} value="disputa">Через Disputa{eligible ? "" : " · только исходные примеры"}</option>}
-          </select> : <span className="subtle">Проверка по правилам</span>}
+          </select>
           <button className="btn primary" disabled={!!working || !!oversized || blocked}>{working ? <Busy>{working}</Busy> : <><ScanText/>Проверить договор</>}</button>
         </>}
       </div>

@@ -168,7 +168,7 @@ class ReportStore:
                 elif draft_revision is not None:
                     self._check_revision(db, user_id, draft_revision, parent_id)
 
-    def insert(self, report, user_id, *, parent_id=None, draft_revision=None, draft_id=None):
+    def insert(self, report, user_id, *, parent_id=None, draft_revision=None, draft_id=None, counterparty=""):
         with self.connect(write=True) as db:
             if user_id is None:
                 if db.execute("SELECT 1 FROM users UNION ALL SELECT 1 FROM reports LIMIT 1").fetchone():
@@ -177,6 +177,9 @@ class ReportStore:
                 abort(401, "Учётная запись изменилась. Войдите заново.")
             # Между проверкой параметров и записью могла завершиться другая проверка.
             version = self._new_version(db, user_id, parent_id)
+            if counterparty:
+                from . import knowledge
+                knowledge.attach(db, user_id, report, counterparty)
             if draft_id is not None:
                 drafts.check(db,user_id,draft_id,draft_revision,parent_id,consume=True)
             elif draft_revision is not None:

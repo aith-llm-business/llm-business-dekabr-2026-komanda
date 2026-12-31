@@ -8,6 +8,8 @@ import Inspector from "./Inspector";
 import Comparison from "./Comparison";
 import {ApprovalDialog, ApprovalPanel} from "./Approval";
 import FindingLabels from "./FindingLabels";
+import {FeedbackSelect, feedbackLabel} from "./Insights";
+import {KnowledgeSnapshot} from "./Knowledge";
 import {allFindings, filterOptions, findingKind, findingRisk, matchesFinding, proposalLabel} from "./findings.mjs";
 
 function FindingFilters({findings,filters,filter,shown}) {
@@ -34,10 +36,13 @@ function FindingFilters({findings,filters,filter,shown}) {
 
 function ChangeDialog({item, kind, close, save, busy, error, closeGuard}) {
   const dismiss = kind === "dismiss";
+  const withReason = dismiss || item.status === "dismissed";
+  const [feedback,setFeedback] = useState(item.feedback || "other");
   const [note, setNote] = useState(item.note);
   const [edit, setEdit] = useState(item.edited_suggestion || item.suggestion);
   const [confirm,setConfirm] = useState(false);
-  const changed = note !== item.note || edit !== (item.edited_suggestion || item.suggestion);
+  const changed = note !== item.note || edit !== (item.edited_suggestion || item.suggestion)
+    || (withReason && feedback !== (item.feedback || "other"));
   useUnsavedChanges(changed);
   const requestClose = () => changed ? setConfirm(true) : close();
   React.useLayoutEffect(()=>{
@@ -48,13 +53,14 @@ function ChangeDialog({item, kind, close, save, busy, error, closeGuard}) {
     <form onSubmit={event => {
       event.preventDefault();
       save({...item, note:note.trim(), edited_suggestion: edit === item.suggestion ? "" : edit.trim(),
-        status: dismiss ? "dismissed" : item.status});
+        status: dismiss ? "dismissed" : item.status, ...(withReason ? {feedback} : {})});
     }}>
       <div className="modal-body">
         <strong>{item.title}</strong>
         {!dismiss && <label className="label">{proposalLabel(item)}
           <textarea maxLength={4000} rows="4" value={edit} onChange={event => setEdit(event.target.value)}/>
         </label>}
+        {withReason && <FeedbackSelect value={feedback} onChange={setFeedback}/>}
         <label className="label">{dismiss ? "Причина отклонения" : "Комментарий"}
           <textarea rows="3" maxLength={4000} required={dismiss || item.status === "dismissed"} value={note}
             onChange={event => setNote(event.target.value)} placeholder={dismiss ? "Почему замечание не относится к этой сделке?" : "При необходимости поясните решение"}/>
@@ -113,6 +119,7 @@ function Finding({item, active, expand, showEvidence, edit, change, locked, busy
         </button>
         <p>{item.edited_suggestion || item.suggestion}</p>
       </div>
+      {item.feedback && status==="dismissed" && <p className="subtle">{feedbackLabel(item.feedback)}</p>}
       {item.note && <p className="note"><MessageSquareText size={16}/>{item.note}</p>}
       {!locked && <div className="flex wrap actions">
         {status === "pending" ? <>
@@ -342,8 +349,8 @@ export default function Review({user,report, setReport, onNew, detail, original,
     setError("");
     try {
       const rows = findings.map(item => {
-        const {code,status,note,edited_suggestion} = item.code === change?.code ? change : item;
-        return {code,status,note,edited_suggestion};
+        const {code,status,note,edited_suggestion,feedback} = item.code === change?.code ? change : item;
+        return {code,status,note,edited_suggestion,...(status==="dismissed" && feedback ? {feedback} : {})};
       });
       const updated = await api("reports/" + id, "PATCH", {
         revision:report.revision, decision:nextDecision, comment:comment.trim(), findings:rows,
@@ -369,7 +376,7 @@ export default function Review({user,report, setReport, onNew, detail, original,
         <div className="review-meta flex wrap">
           <span>{formatDate(report.created_at)}</span>
           <span>Версия {report.version || 1}</span>
-          <span>{methods[report.mode]}</span>
+          <span>{report.automatic && "Автоматически · "}{methods[report.mode]}</span>
           {owner && report.parent_id && <button className="text-button" onClick={()=>setDialog({kind:"compare"})}><GitCompare size={16}/>Сравнить версии</button>}
         </div>
       </div>
@@ -384,6 +391,15 @@ export default function Review({user,report, setReport, onNew, detail, original,
       <a className="text-button" href={"#review/" + report.next_id}>Открыть следующую версию<ArrowRight size={16}/></a>
     </div>}
     {report.warning && <p className="message" role="status">{report.warning}</p>}
+    {report.automatic && <details className="auto-path panel">
+      <summary>{report.automatic.message}</summary>
+      {report.automatic.topics.map(topic=><p key={topic.code}><strong>{topic.title}</strong> · {topic.reason}</p>)}
+      <p className="subtle">Правила · {Math.round(report.automatic.rules_ms)} мс
+        {report.automatic.model_ms > 0 && <> · Модель · {(report.automatic.model_ms/1000).toLocaleString("ru-RU",{maximumFractionDigits:2})} с</>}
+        {report.automatic.route === "local" && <> · Изменено замечаний по результатам проверки с ИИ — {report.automatic.changed.length}</>}
+      </p>
+    </details>}
+    <KnowledgeSnapshot report={report}/>
     {delegated && !routed && <div className="panel assignment">
       <span>{owner ? <>Проверка передана сотруднику <b>{report.assignee_name}</b>. Доступен просмотр.</> :
         <>Вам на согласование от <b>{report.owner_name}</b>.</>}</span>

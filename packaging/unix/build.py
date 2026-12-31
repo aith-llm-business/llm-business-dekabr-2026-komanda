@@ -20,7 +20,8 @@ from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-VERSION = "1.1.0"
+import runpy
+VERSION = runpy.run_path(str(Path(__file__).resolve().parents[2] / "review/version.py"))["VERSION"]
 MAC_MIN = "14.0"  # minos обоих нативных движков @node-llama-cpp
 RELEASE = "20261215"
 NODE = "24.15.0"

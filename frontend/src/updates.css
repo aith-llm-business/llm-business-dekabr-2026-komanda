@@ -1,0 +1,14 @@
+.update-area {padding:var(--account-space);line-height:1.55;max-width:920px;margin:auto}
+.update-title {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.update-title h2,.update-area h3 {margin:0;letter-spacing:-.03em}
+.update-title p,.release-box p {margin:5px 0;color:var(--muted)}
+.update-area .up-current {display:flex;align-items:center;gap:9px;color:var(--blue);font-weight:550;margin:16px 0}
+.update-area .up-current svg {flex:none}
+.update-area ol {padding-left:22px}
+.update-area li {padding-left:4px;margin:9px 0}
+.release-box {padding:20px;background:var(--soft);border-radius:14px;margin:22px 0}
+.release-box summary {cursor:pointer;font-size:13px}
+.release-box .btn {margin:14px 0}
+.release-box code {font-size:13px;overflow-wrap:anywhere}
+.account-page .account-tabs {flex-wrap:wrap}
+@media (max-width:760px){.account-page .account-tabs {height:auto;min-height:50px;justify-content:flex-start}.account-page .account-tabs button {min-height:40px}}

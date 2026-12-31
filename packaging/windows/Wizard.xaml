@@ -146,7 +146,7 @@
       <Grid>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
           <ContentControl Content="{StaticResource Mark}" Focusable="False"/>
-          <TextBlock Text="Сверка" FontSize="22" FontWeight="Bold" Margin="9,0,0,2" VerticalAlignment="Center"/>
+          <TextBlock x:Name="Brand" Text="Сверка" FontSize="22" FontWeight="Bold" Margin="9,0,0,2" VerticalAlignment="Center"/>
         </StackPanel>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
           <Path Style="{StaticResource Icon}" Width="21" Height="21" Stroke="#4C6896" StrokeThickness="1.4"

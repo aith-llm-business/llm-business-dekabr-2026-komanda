@@ -325,12 +325,15 @@ function AccountList({section, user, busy, setBusy}) {
   </>;
 }
 
+import Updates from "./Updates";
+
 export default function Account({user, onChange, onLogout, onRecordsDeleted}) {
   const [tab, setTab] = useState("profile");
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const sections = {profile:"Профиль", data:"Хранение данных", events:"Журнал действий"};
   if (user.role === "admin") sections.users = "Пользователи";
+  sections.updates = "Обновления";
   const section = sections[tab] ? tab : "profile";
   async function logout() {
     if (busy) return;
@@ -354,7 +357,7 @@ export default function Account({user, onChange, onLogout, onRecordsDeleted}) {
           <button key={id} aria-pressed={section === id} disabled={!!busy}
             onClick={() => setTab(id)}>{title}</button>)}
       </div>
-      {section === "profile" ?
+      {section === "updates" ? <Updates/> : section === "profile" ?
         <Profile user={user} onChange={onChange} busy={busy} setBusy={setBusy}/> :
         section === "data" ? <DataSettings user={user} busy={busy} setBusy={setBusy} onRecordsDeleted={onRecordsDeleted}/> :
         <AccountList key={section} section={section} user={user} busy={busy} setBusy={setBusy}/>}

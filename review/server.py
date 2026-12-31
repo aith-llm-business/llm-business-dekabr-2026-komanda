@@ -57,15 +57,18 @@ def _course_enabled() -> bool:
 def _new_report(body: dict) -> dict:
     data = _inputs(body["inputs"])
     mode = body["mode"]
-    if mode not in ("llm", "rules", "disputa"):
+    if mode not in ("llm", "rules", "disputa", "auto"):
         abort(400, "Выберите режим проверки.")
     started = perf_counter()
     hints = {}
-    warning = scope.warning_for(data)
-    if warning:
-        mode = "rules"
+    warning = ""
     remote = {}
-    if mode == "disputa":
+    if mode == "auto":
+        from . import automatic
+        findings, hints, mode, warning, remote = automatic.check(data)
+    elif warning := scope.warning_for(data):
+        mode = "rules"
+    elif mode == "disputa":
         if body.get("consent") is not True:
             abort(400, "Подтвердите отправку договора в Disputa и расход лимита команды.")
         if body.get("model") not in disputa.MODELS:
@@ -92,7 +95,8 @@ def _new_report(body: dict) -> dict:
         except RuntimeError:
             mode = "fallback"
             warning = "Проверка с ИИ недоступна. Договор проверен по правилам."
-    findings = analyze(data, hints)
+    if body["mode"] != "auto":
+        findings = analyze(data, hints)
     coverage = scope.supplement(data, findings)
     for finding in findings:
         finding.update(status="pending", note="", edited_suggestion="")
@@ -122,7 +126,8 @@ def _apply_decisions(report: dict, body: dict) -> None:
     if reopening and (decision != "pending" or comment != report["comment"]):
         abort(409, "Сначала верните договор на рассмотрение.")
     for change in changes:
-        _object(change, {"code", "status", "note", "edited_suggestion"})
+        from . import insights
+        insights.validate_change(change)
         code = change["code"]
         if not isinstance(code, str) or code not in originals:
             abort(400, "Замечание отсутствует в отчёте или указано дважды.")
@@ -136,8 +141,9 @@ def _apply_decisions(report: dict, body: dict) -> None:
         if status == "dismissed" and not note:
             abort(400, "Укажите причину отклонения замечания.")
         edit = _text(change["edited_suggestion"], "Редакция сотрудника", 4000, required=False)
-        if reopening and any(change[key] != original[key] for key in change):
+        if reopening and any(change[key] != original.get(key) for key in change):
             abort(409, "Сначала верните договор на рассмотрение.")
+        insights.apply_feedback(original, change)
         original.update(status=status, note=note, edited_suggestion=edit)
     report.update(decision=decision, comment=comment, revision=revision + 1)
 
@@ -188,6 +194,11 @@ def create_app(db_path=None, *, allow_course=False, closed_registration=False) -
     approval.install(app, store)
     comments.install(app, store)
     notifications.install(app, store)
+    from . import knowledge, insights, updates, intake_check
+    intake_check.install(app, store)
+    knowledge.install(app, store)
+    insights.install(app, store)
+    updates.install(app)
 
     @app.before_request
     def same_account():
@@ -350,7 +361,10 @@ def create_app(db_path=None, *, allow_course=False, closed_registration=False) -
             fields.update({"model", "consent"})
         if isinstance(payload, dict):
             fields.update({"parent_id", "draft_revision", "draft_id"}.intersection(payload))
+            if payload.get("mode") != "disputa" and "counterparty" in payload:
+                fields.add("counterparty")
         _object(payload, fields)
+        key = knowledge.counterparty(payload.get("counterparty", ""))
         parent_id = payload.get("parent_id")
         draft_revision = payload.get("draft_revision")
         draft_id = payload.get("draft_id")
@@ -361,7 +375,8 @@ def create_app(db_path=None, *, allow_course=False, closed_registration=False) -
         store.preflight(actor, parent_id, draft_revision, draft_id)
         report = _new_report(payload)
         policies.apply(store,actor,report)
-        store.insert(report, actor, parent_id=parent_id, draft_revision=draft_revision, draft_id=draft_id)
+        store.insert(report, actor, parent_id=parent_id, draft_revision=draft_revision, draft_id=draft_id,
+                     counterparty=key)
         return jsonify(find_report(report["id"])), 201
 
     def find_report(report_id):
@@ -397,6 +412,7 @@ def create_app(db_path=None, *, allow_course=False, closed_registration=False) -
         _apply_decisions(report, body)
         action = "Изменены замечания к договору"
         if previous != report["decision"]:
+            insights.mark_decision(report)
             action = "Решение по договору — " + documents.DECISIONS[report["decision"]]
         if not store.update(report, g.user["id"], action):
             abort(409, CONFLICT)

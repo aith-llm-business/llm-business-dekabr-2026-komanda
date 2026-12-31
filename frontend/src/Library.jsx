@@ -3,6 +3,7 @@ import {CalendarDays, ChevronRight, Plus, Search, SearchX, Trash2, Upload} from 
 import {api, Busy, Dialog, documentLimit, DocumentLimit, inputs, UnsavedChanges, uploadText, useUnsavedChanges} from "./common";
 import {importedTitle} from "./intake.mjs";
 import Policies, {Editions, displayDay, localDay} from "./Policies";
+import Knowledge from "./Knowledge";
 import "./library.css";
 
 function AddDocument({kind,base,onClose,onSave}) {
@@ -151,6 +152,7 @@ export default function Library({requestedId}) {
     return ()=>controller.abort();
   },[requestedId]);
   const current = rows?.filter(item=>item.kind===kind);
+  const documents = kind==="template" || kind==="policy";
   const term = query.trim().toLowerCase();
   const shown = current?.filter(item=>item.title.toLowerCase().includes(term));
   function add(catalog,selected) {
@@ -168,15 +170,15 @@ export default function Library({requestedId}) {
   return <div className="overview">
     <div className="page-title">
       <h1>Библиотека</h1>
-      {kind!=="rules" && <button className="btn primary" disabled={!rows} onClick={()=>setDialog({add:true})}><Plus/>Добавить документ</button>}
+      {documents && <button className="btn primary" disabled={!rows} onClick={()=>setDialog({add:true})}><Plus/>Добавить документ</button>}
     </div>
     {error && <p className="message error" role="alert">{error}</p>}
     <section className="library-shelf" data-kind={kind}>
       <div className="library-tools">
         <div className="tabs">
-          {[["template","Шаблоны"],["policy","Регламенты"],["rules","Правила"]].map(([key,title])=>
+          {[["template","Шаблоны"],["policy","Регламенты"],["rules","Правила"],["knowledge","База знаний"]].map(([key,title])=>
             <button key={key} aria-pressed={kind===key} onClick={()=>{setKind(key);setQuery("");}}>
-              {title}{rows && key!=="rules" && <span aria-hidden="true">{rows.filter(row=>row.kind===key).length}</span>}
+              {title}{rows && (key==="template" || key==="policy") && <span aria-hidden="true">{rows.filter(row=>row.kind===key).length}</span>}
             </button>)}
         </div>
         {!!current?.length && <label className="library-search">
@@ -185,8 +187,9 @@ export default function Library({requestedId}) {
         </label>}
       </div>
       {kind==="rules" && <Policies/>}
-      {kind!=="rules" && !rows && !error && <div className="empty"><Busy>Загружаем документы…</Busy></div>}
-      {kind!=="rules" && shown?.length===0 && <div className="panel library-empty">
+      {kind==="knowledge" && <Knowledge/>}
+      {documents && !rows && !error && <div className="empty"><Busy>Загружаем документы…</Busy></div>}
+      {documents && shown?.length===0 && <div className="panel library-empty">
         {term ? <SearchX size={38} aria-hidden="true"/> : <FolderArt/>}
         <h2 aria-live="polite">{term ? "Документы не найдены" : kind==="template" ? "Шаблонов пока нет" : "Регламентов пока нет"}</h2>
         {term ? <button className="text-button" onClick={()=>{setQuery("");search.current.focus();}}>Сбросить поиск</button> :

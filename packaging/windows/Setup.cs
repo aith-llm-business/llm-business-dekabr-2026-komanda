@@ -43,6 +43,8 @@ internal sealed class Setup
     {
         using (var stream = Install.Resource("wizard")) window = (Window)XamlReader.Load(stream);
         current = sample ? null : Install.Existing();
+        window.Title = (current == null ? Title : "Обновление Сверки") + " " + Build.Version;
+        Get<TextBlock>("Brand").Text = "Сверка " + Build.Version;
         string path = current ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","Sverka");
         Get<TextBox>("Folder").Text = sample ? @"C:\Users\User\AppData\Local\Programs\Sverka" : path;
         var info = new Memory();
@@ -51,6 +53,8 @@ internal sealed class Setup
         string advice = pick == "Full" ? "Qwen3.5 4B" : pick == "Light" ? "Qwen3 1.7B" : "проверку без модели";
         Get<TextBlock>("Advice").Text = "Рекомендуем " + advice + (ram > 0 ? " с учётом объёма памяти компьютера (" + ram + " ГБ)." : ".");
         if (current != null) {
+            Get<TextBlock>("Advice").Text = "Версия " + Build.Version + " сохранит вашу базу и загруженные модели.";
+            Get<TextBlock>("ResultTitle").Text = "Обновление завершено";
             var profile = Path.Combine(current, "program", "profile.txt");
             if (File.Exists(profile) && new FileInfo(profile).Length < 100) {
                 string saved = File.ReadAllText(profile).Trim();

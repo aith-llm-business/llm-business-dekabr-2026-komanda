@@ -20,6 +20,7 @@ else:
 
 HEADER = b"SQLite format 3\0"
 OPTIONAL_TABLES = {
+    "knowledge_entries", "knowledge_readers",
     "named_drafts", "policy_versions", "library_versions", "retention_settings",
     "approval_routes", "approval_stages", "contract_comment_threads", "contract_comment_posts",
     "notifications", "notification_deadline_reads",

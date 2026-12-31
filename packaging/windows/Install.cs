@@ -131,8 +131,13 @@ internal sealed class Install
         Plain(list);
         Check(File.ReadAllText(marker, Text) == Marker && new FileInfo(list).Length < 16777216, changed);
         using (var key = Registry.CurrentUser.OpenSubKey(KeyName))
-        using (var stream = File.OpenRead(list))
+        using (var stream = File.OpenRead(list)) {
             Check(key != null && Paths.Equals(Hash(stream), key.GetValue("InstallManifestSHA256") as string), changed);
+            Version installed;
+            Check(Version.TryParse(key.GetValue("DisplayVersion") as string, out installed), changed);
+            Check(installed <= new Version(Build.Version),
+                "Уже установлена более новая версия Сверки. Выберите актуальный установщик.");
+        }
         var previous = File.ReadAllLines(list, Text);
         foreach (string file in previous) {
             string item = Under(program, file);

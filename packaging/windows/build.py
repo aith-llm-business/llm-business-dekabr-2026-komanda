@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -18,7 +19,13 @@ ROOT=HERE.parents[1]
 CSC=Path(os.environ["SystemRoot"])/"Microsoft.NET/Framework64/v4.0.30319/csc.exe"
 RUNTIME_URL="https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip"
 LIC_URL="https://raw.githubusercontent.com/nodejs/node/v24.15.0/LICENSE"
-VERSION="1.0.0"
+VERSION=runpy.run_path(str(ROOT/"review/version.py"))["VERSION"]
+ASSEMBLY = (
+    'using System.Reflection;\n[assembly:AssemblyTitle("Сверка")]\n'
+    '[assembly:AssemblyProduct("Сверка")]\n'
+    f'[assembly:AssemblyVersion("{VERSION}.0")]\n'
+    f'[assembly:AssemblyInformationalVersion("{VERSION}")]\n'
+)
 
 
 def digest(file):
@@ -142,8 +149,12 @@ def stage(tools,app):
 
 
 def pack(app,out,ico):
-    compile_cs("Launcher.cs",app/"Sverka.exe",ico)
-    compile_cs("Uninstall.cs",app/"Uninstall.exe",ico)
+    if (app/"version.txt").read_text("ascii") != VERSION:
+        raise ValueError("Повторите подготовку файлов для текущей версии Сверки.")
+    metadata = out/"AssemblyInfo.cs"
+    metadata.write_text(ASSEMBLY, encoding="utf-8")
+    compile_cs("Launcher.cs",app/"Sverka.exe",ico,extras=[metadata])
+    compile_cs("Uninstall.cs",app/"Uninstall.exe",ico,extras=[metadata])
     zipfile_path=out/"payload.zip"
     with zipfile.ZipFile(zipfile_path,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
         for f in sorted(app.rglob("*")):
@@ -159,8 +170,11 @@ def pack(app,out,ico):
 
 def setup(out,ico):
     z=out/"payload.zip"
+    with zipfile.ZipFile(z) as archive:
+        if archive.read("version.txt").decode("ascii") != VERSION:
+            raise ValueError("Версия архива расходится с версией установщика.")
     config=out/"Version.cs"
-    config.write_text('using System.Reflection;\n[assembly:AssemblyTitle("Сверка")]\n[assembly:AssemblyVersion("'+VERSION+'.0")]\n'
+    config.write_text(ASSEMBLY +
                       'static class Build { public const string Version="'+VERSION+'"; public const string Digest="'+digest(z)+'"; }',"utf8")
     wpf=CSC.parent/"WPF"
     exe=out/"Sverka-Setup.exe"

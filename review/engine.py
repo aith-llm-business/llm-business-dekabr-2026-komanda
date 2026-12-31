@@ -287,35 +287,40 @@ def _unresolved_term(code, rows):
     return None, ""
 
 
+def numeric_hint_allowed(code: str, text: str) -> bool:
+    if _outside_deal(code, text):
+        return False
+    # Для перефразированного условия модель выбирает пункт. Чужой срок
+    # (например, срок действия договора) по одному указателю не принимаем.
+    pattern = {
+        "payment": r"денежн|оплат|средств|кредитов|перевод|вознагражден|поступ",
+        "amount": r"обойд|затрат|итого|выплат|бюджет|итог|уплат|сумм|выплач|стоимост|весь объем",
+        "acceptance": r"результат|замечан|отчет|возражен|утвержд|подпис|рассмотр|проверк|проверить",
+    }[code]
+    unrelated = code == "acceptance" and (
+        re.search(_PAYMENT_WORDS, text) or _other_act(text)
+    )
+    if code == "amount" and re.search(
+        r"\b(?:аренд\w*|неустойк\w*|штраф\w*|убыт\w*|депозит\w*|пен[ия]\w*|смет[аыеу]|входит в|включен\w* в)\b", text,
+    ):
+        unrelated = True
+    if code == "acceptance" and (_after_act(text) or _OTHER_PAYMENT.search(text)
+                                 or re.search(r"срок хранения|хранит|гарантийн|оборудован|имуществ|приемк\w* товара", text)):
+        unrelated = True
+    if code == "payment" and re.search(
+        r"возврат|возвраща|штраф|неустойк|залог|депозит|срок действия|пен[ия]\b", text,
+    ):
+        unrelated = True
+    return not unrelated and bool(re.search(pattern, text))
+
+
 def _numeric_finding(data, code, rows, references, hint):
     field, title = _NUMERIC[code]
     target = data["deal"].get(field)
     source = _deal_label(code)
     candidates = [(row, part) for row in rows for part in _numeric_parts(code, row.normalized)]
-    if not candidates and hint and not _outside_deal(code, hint.normalized):
-        # Для перефразированного условия модель выбирает пункт. Чужой срок
-        # (например, срок действия договора) по одному указателю не принимаем.
-        pattern = {
-            "payment": r"денежн|оплат|средств|кредитов|перевод|вознагражден|поступ",
-            "amount": r"обойд|затрат|итого|выплат|бюджет|итог|уплат|сумм|выплач|стоимост|весь объем",
-            "acceptance": r"результат|замечан|отчет|возражен|утвержд|подпис|рассмотр|проверк|проверить",
-        }[code]
-        unrelated = code == "acceptance" and (
-            re.search(_PAYMENT_WORDS, hint.normalized) or _other_act(hint.normalized)
-        )
-        if code == "amount" and re.search(
-            r"\b(?:аренд\w*|неустойк\w*|штраф\w*|убыт\w*|депозит\w*|пен[ия]\w*|смет[аыеу]|входит в|включен\w* в)\b", hint.normalized,
-        ):
-            unrelated = True
-        if code == "acceptance" and (_after_act(hint.normalized) or _OTHER_PAYMENT.search(hint.normalized)
-                                     or re.search(r"срок хранения|хранит|гарантийн|оборудован|имуществ|приемк\w* товара", hint.normalized)):
-            unrelated = True
-        if code == "payment" and re.search(
-            r"возврат|возвраща|штраф|неустойк|залог|депозит|срок действия|пен[ия]\b", hint.normalized,
-        ):
-            unrelated = True
-        if not unrelated and re.search(pattern, hint.normalized):
-            candidates.append((hint, hint.normalized))
+    if not candidates and hint and numeric_hint_allowed(code, hint.normalized):
+        candidates.append((hint, hint.normalized))
     row = candidates[0][0] if candidates else None
 
     def question(reason, suggestion, evidence=row, *, kind="clarify"):
@@ -803,23 +808,12 @@ def _condition_finding(data, code, rows, references, hint):
     return None
 
 
-def _review_exception(data, code, hint, semantics, references):
-    """Гипотеза модели может запросить проверку, но не закрыть замечание.
-
-    Требуем три независимых признака — строку исходника, действующее требование
-    и языковой маркер исключения. Текст правки или числа из модели не берём.
-    """
-    if not hint or not semantics:
-        return None
-    text = hint.normalized
+def exception_signal(code: str, text: str):
+    """Один и тот же признак используется при отборе фрагмента и проверке ответа."""
     if code == "payment":
-        if (semantics.get("trigger") == "other" and _after_act(text)
-                and re.search(r"счет\w*|предоплат|аванс|накладн\w*|уведомлен\w*", text)
-                and _is_numeric_clause("payment", text)):
-            return _finding(data, code, "clarify", "Начало срока оплаты · нужно уточнить", hint,
-                            _deal_label(code), str(data["deal"]["payment_days"]),
-                            "Помимо подписания акта в пункте указано другое возможное основание для оплаты.",
-                            "Уточните, какое событие запускает срок и что делать, если даты различаются.")
+        if (_after_act(text) and _is_numeric_clause("payment", text)
+                and re.search(r"счет\w*|предоплат|аванс|накладн\w*|уведомлен\w*", text)):
+            return "trigger", "other", ""
         return None
     signal = {
         "price_change": ("pricing", "unilateral",
@@ -835,10 +829,30 @@ def _review_exception(data, code, hint, semantics, references):
     if not signal:
         return None
     key, label, pattern, action = signal
-    if semantics.get(key) != label or not re.search(pattern, text):
+    if re.search(pattern, text) and _position(code, text) != "absent":
+        return key, label, action
+    return None
+
+
+def _review_exception(data, code, hint, semantics, references):
+    """Гипотеза модели может запросить проверку, но не закрыть замечание.
+
+    Требуем три независимых признака — строку исходника, действующее требование
+    и языковой маркер исключения. Текст правки или числа из модели не берём.
+    """
+    if not hint or not semantics:
         return None
-    if _position(code, text) == "absent":
+    signal = exception_signal(code, hint.normalized)
+    if not signal:
         return None
+    key, label, action = signal
+    if semantics.get(key) != label:
+        return None
+    if code == "payment":
+        return _finding(data, code, "clarify", "Начало срока оплаты · нужно уточнить", hint,
+                        _deal_label(code), str(data["deal"]["payment_days"]),
+                        "Помимо подписания акта в пункте указано другое возможное основание для оплаты.",
+                        "Уточните, какое событие запускает срок и что делать, если даты различаются.")
     for name, rule in references:
         if _position(code, rule.normalized) == "required":
             return _finding(data, code, "clarify", _CONDITIONS[code].title + " · возможная оговорка", hint,
@@ -878,6 +892,21 @@ def _verify_quotes(data: dict, finding: dict, retrieval: Retriever) -> dict:
     return _finding(data, finding["code"], "clarify", "Требуется проверка основания", None,
                     "Материалы проверки", "", "Не удалось подтвердить точную цитату или её источник.",
                     "Сверьте условие с актуальными документами и параметрами сделки.")
+
+
+def clarify_candidate(data, issue, hints):
+    """Показываем возможный эквивалент пропущенного условия, оставляя решение человеку."""
+    code = issue["code"]
+    retrieval = Retriever(data)
+    row = _hint(retrieval.rows["contract"], hints, code)
+    if not row or issue["kind"] != "missing" or code not in _NUMERIC:
+        return issue
+    title = _NUMERIC[code][1]
+    question = _finding(data, code, "clarify", f"{title} · нужно уточнить", row,
+                        issue["source"], issue["source_quote"],
+                        "Возможное условие сформулировано иначе. Значение совпадает с карточкой сделки.",
+                        "Сверьте смысл пункта с параметрами сделки и подтвердите применимость условия.")
+    return _verify_quotes(data, question, retrieval)
 
 
 def analyze(data: dict, hints: dict | None = None) -> list[dict]:

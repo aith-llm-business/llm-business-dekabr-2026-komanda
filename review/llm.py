@@ -101,16 +101,16 @@ class Pointers(dict):
         self.semantic = semantic
 
 
-def interpret(lines, indices, semantic):
+def interpret(lines, indices, semantic, *, allow_empty=False):
     allowed = SPEC["roles"]
     if not isinstance(semantic, dict) or set(semantic) != set(allowed) or any(
         semantic[k] not in allowed[k] for k in allowed
     ):
         raise RuntimeError("Не удалось проверить смысловую разметку пунктов.")
-    return Pointers(_select(lines, indices), dict(semantic))
+    return Pointers(_select(lines, indices, allow_empty=allow_empty), dict(semantic))
 
 
-def _select(lines, indices):
+def _select(lines, indices, *, allow_empty=False):
     if not isinstance(indices, list) or len(indices) != len(FIELDS):
         raise RuntimeError("Нарушена структура ответа модели.")
     selected = {}
@@ -119,7 +119,7 @@ def _select(lines, indices):
             raise RuntimeError("Модель вернула недопустимый номер строки.")
         if index:
             selected[key] = lines[index - 1]
-    if not selected:
+    if not selected and not allow_empty:
         raise RuntimeError("Модель не смогла сопоставить пункты с условиями.")
     return selected
 
@@ -128,14 +128,24 @@ def diagnostics():
     return getattr(_stats, "last", {}).copy()
 
 
-def _request(data, model_id):
+def _request(data, model_id, *, fragments=None):
     threads = os.getenv("SVERKA_THREADS", "6")
     signature = (model_id, threads if threads in map(str, range(1, 11)) else "6")
     if _process is None or _process.poll() is not None or signature != _signature:
         close()
         _start(signature)
     for budget in (5200, 2500, 1200):
-        lines = select_lines(data, max_chars=budget)
+        if fragments is None:
+            lines = select_lines(data, max_chars=budget)
+        else:
+            # В автоматическом режиме не расширяем выборку даже при повторе.
+            # Не обрезаем пункт посередине, чтобы не потерять оговорку.
+            lines = []
+            remaining = budget + 1
+            for line in fragments:
+                if len(line) + 1 <= remaining:
+                    lines.append(line)
+                    remaining -= len(line) + 1
         if not lines:
             raise RuntimeError("Не найдено пунктов для проверки.")
         # У 1.7B одна нумерация уменьшила путаницу между пунктом и индексом.
@@ -156,9 +166,12 @@ def _request(data, model_id):
             raise RuntimeError("Не удалось получить структурированный ответ модели.")
         _stats.last.update(tokens=response.get("tokens"), peak_kib=response.get("peak_kib"),
                            selected_lines=len(lines))
+        # Нули у всех тем допустимы только для выборочных фрагментов.
+        # Вся проверка договора с пустой разметкой по-прежнему считается сбоем.
         if "semantic" not in response:
-            return _select(lines, response.get("indices"))
-        result = interpret(lines, response.get("indices"), response["semantic"])
+            return _select(lines, response.get("indices"), allow_empty=fragments is not None)
+        result = interpret(lines, response.get("indices"), response["semantic"],
+                           allow_empty=fragments is not None)
         _stats.last.update(semantic=result.semantic, generated=response.get("generated"))
         return result
     raise RuntimeError("Не удалось уложить фрагменты договора в контекст модели.")
@@ -192,9 +205,11 @@ def explain(question, passages):
         _lock.release()
 
 
-def extract(data):
+def extract(data=None, *, fragments=None):
     global _timer
     _stats.last = {}
+    if (data is None) == (fragments is None):
+        raise ValueError("Нужен либо договор, либо отобранные пункты.")
     if not available():
         raise RuntimeError("Локальная модель недоступна.")
     if not _lock.acquire(timeout=3):
@@ -210,6 +225,8 @@ def extract(data):
         for candidate in order:
             _stats.last = {"model_id": candidate, "reserve": candidate != key}
             try:
+                if fragments is not None:
+                    return _request(data, candidate, fragments=fragments)
                 return _request(data, candidate)
             except (queue.Empty, OSError, ValueError, RuntimeError) as exc:
                 close()

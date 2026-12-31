@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from "react";
 import {createRoot} from "react-dom/client";
-import {LogOut, Moon, Sun, FileText, LibraryBig, House, History} from "lucide-react";
+import {LogOut, Moon, Sun, FileText, LibraryBig, House, History, ChartNoAxesColumn} from "lucide-react";
+import Insights from "./Insights";
 import "@fontsource-variable/inter";
 import "./style.css";
 import Editor from "./Editor";
@@ -25,7 +26,7 @@ import "./workspace.css";
 startSeason();
 
 const Assessment = React.lazy(() => import("./Assessment"));
-const navigation = [["home","Главная",House],["review","Проверка",FileText],["history","История",History],["library","Библиотека",LibraryBig]];
+const navigation = [["home","Главная",House],["review","Проверка",FileText],["history","История",History],["library","Библиотека",LibraryBig],["insights","Аналитика",ChartNoAxesColumn]];
 const route = () => location.hash.slice(1).split("/");
 
 function Details({report, close}) {
@@ -103,7 +104,7 @@ function Workspace({user,onChange,onLogout}) {
     setRefresh(n=>n+1);
   }
   function newReview(initial=null,parent=null) {
-    setEditor({initial,parent});
+    setEditor({initial,parent,initialParty:parent && parent===report?.id ? report.knowledge?.counterparty : ""});
   }
   // Тексты и номер ревизии должны относиться к одному и тому же черновику,
   // даже если при переходе в другую вкладку приложения обновится список.
@@ -211,6 +212,7 @@ function Workspace({user,onChange,onLogout}) {
         page === "history" || page === "home" ? <Overview key={page+requestedId} history={page==="history"} initial={requestedId}
           user={user} onNew={() => newReview()} onFile={file=>setEditor({initialFile:file})} drafts={drafts} resume={resume}/> :
         page === "library" ? <Library requestedId={requestedId}/> :
+        page === "insights" ? <Insights user={user}/> :
         page === "assessment" ? <React.Suspense fallback={<Busy>Загружаем результаты…</Busy>}>
           <Assessment onOpen={values=>newReview(values)}/>
         </React.Suspense> :
