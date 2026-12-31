@@ -4,20 +4,35 @@
 
 ## Скачать и запустить
 
-[Выпуск 1.1.0](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/tag/v1.1.0) · [Инструкция в PDF](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-User-Guide.pdf) · [30 комплектов документов](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-Test-Documents.zip) · [Контрольные суммы SHA-256](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/SHA256SUMS.txt)
+[Выпуск 1.2.0](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/tag/v1.2.0) · [Инструкция в PDF](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.2.0/Sverka-User-Guide.pdf) · [30 комплектов документов](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.2.0/Sverka-Test-Documents.zip) · [Контрольные суммы SHA-256](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.2.0/SHA256SUMS.txt)
 
 | Компьютер | Скачать | Первый запуск |
 | --- | --- | --- |
-| Windows x64 | [Установщик EXE 1.0.0](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-Setup.exe) | Пройдите шаги мастера и запустите «Сверку» с ярлыка. |
-| macOS 14+ · чип Apple | [DMG для Apple Silicon](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-macOS-Apple-Silicon.dmg) | Перенесите «Сверку» в «Программы». |
-| macOS 14+ · процессор Intel | [DMG для Intel](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-macOS-Intel.dmg) | Перенесите «Сверку» в «Программы». |
-| Linux x86_64 | [AppImage](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.1.0/Sverka-Linux-x64.AppImage) | Разрешите запуск файла в свойствах. Нужен Secret Service. |
+| Windows x64 | [Установщик EXE 1.2.0](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.2.0/Sverka-Setup.exe) | Пройдите шаги мастера и запустите «Сверку» с ярлыка. |
+| macOS 14+ · чип Apple | [DMG для Apple Silicon](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.2.0/Sverka-macOS-Apple-Silicon.dmg) | Перенесите «Сверку» в «Программы». |
+| macOS 14+ · процессор Intel | [DMG для Intel](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.2.0/Sverka-macOS-Intel.dmg) | Перенесите «Сверку» в «Программы». |
+| Linux x86_64 | [AppImage](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.2.0/Sverka-Linux-x64.AppImage) | Разрешите запуск файла в свойствах. Нужен Secret Service. |
 
 Распакуйте ZIP с примерами отдельно. Начните с комплекта M06 и проверки без модели. При выборе ИИ потребуется один раз скачать веса. Интерфейс откроется в браузере, база хранится на вашем компьютере. Подключение к компьютеру разработчика, Python, Node.js и ключи Disputa для запуска готовой программы не требуются.
 
 Перед запуском сверьте контрольную сумму. У Windows-установщика нет подписи издателя. Сборки для Mac имеют локальную подпись ad hoc, без Developer ID и нотариализации. Если запуск заблокирован, не отключайте защиту системы. Обратитесь к команде.
 
 [Установка, обновление и сборка для macOS и Linux](docs/desktop.md) · [Установка и сборка для Windows](packaging/windows/README.md)
+
+## Что нового в 1.2.0
+
+| Где найти | Что попробовать |
+| --- | --- |
+| Новая проверка → Состав комплекта | Нажмите на подсказку, чтобы перейти к пропущенному документу или исправить параметры сделки. |
+| Способ проверки → Автоматически | Выберите этот режим, чтобы начать с правил. При неоднозначных условиях сервис может подключить локальную модель. В отчёте видно, как прошла проверка. |
+| Библиотека → База знаний | Предложите условие для контрагента, укажите источник и срок действия. После независимого одобрения сотрудники с доступом увидят запись в новых проверках по коду контрагента. Она не снимает замечания. |
+| Отчёт → Отклонить | Укажите причину и поясните решение, чтобы потом отличить ошибку проверки от согласованного исключения. |
+| Аналитика → Разбор отклонений | Сверьте замечание с источником и [подготовьте пример](docs/insights.md) для повторного тестирования. В JSON попадут пять категорий без текста договора и комментариев. |
+| Личный кабинет → Обновления | Проверьте, вышла ли новая версия, и скачайте пакет для своего компьютера. «Сверка» проверит размер и SHA-256. Установка запускается вручную. |
+
+**Переход с 1.0 или 1.1.** Скачайте пакет из таблицы выше. Попросите администратора сделать [резервную копию](docs/portable-backup.md) и полностью завершите работу приложения. В Windows запустите EXE поверх существующей установки и выберите «Обновить». На Mac замените приложение, в Linux замените AppImage и разрешите запуск. Войдите в прежний аккаунт и проверьте историю. Подробные шаги есть на странице 3 памятки.
+
+[Как проверяли выпуск](docs/verification.md) · [Сборки macOS и Linux](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/actions/runs/52882418039)
 
 ## Запуск из исходников для разработки
 
@@ -38,7 +53,7 @@ pwsh -NoProfile -File .\Setup.ps1 -WithoutModel
 
 ## Документы для ручной проверки
 
-[Скачать 30 комплектов одним ZIP](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/manual-cases-v1/Sverka-Test-Documents.zip) · [Открыть список](Тестовые%20документы/README.md)
+[Скачать 30 комплектов одним ZIP](https://github.com/aith-llm-business/llm-business-dekabr-2026-komanda/releases/download/v1.2.0/Sverka-Test-Documents.zip) · [Открыть список](Тестовые%20документы/README.md)
 
 В каждой папке лежат договор, шаблон, регламент и карточка вымышленной сделки. Три документа загружаются в соответствующие поля проверки, параметры из карточки вводятся вручную. Сначала сохраните результат в журнал, затем сравните с отдельным эталоном. Пять комплектов без нарушений позволяют проверить ложные срабатывания.
 
@@ -93,7 +108,7 @@ pwsh -NoProfile -File .\Setup.ps1 -WithoutModel
 
 ## Вход и регистрация
 
-Учётные записи действуют на этом компьютере в пределах одной базы. При обновлении первым зарегистрируйтесь сами. **Первый пользователь становится администратором и получает прежние проверки.** Каждый следующий пользователь получает роль «Сотрудник» и начинает с пустой историей. Для демонстрации подойдут вымышленные имя и адрес вида `demo@example.test`. Почта служит логином. Отправка писем и восстановление пароля по почте не подключены. Используйте отдельный пароль длиной от 8 до 128 символов.
+Учётные записи действуют на этом компьютере в пределах одной базы. После обновления войдите в прежнюю учётную запись. **В базе без учётных записей первый зарегистрированный пользователь становится администратором и получает доступ к прежним проверкам.** Каждый следующий пользователь получает роль «Сотрудник» и начинает с пустой историей. Для демонстрации подойдут вымышленные имя и адрес вида `demo@example.test`. Почта служит логином. Отправка писем и восстановление пароля по почте не подключены. Используйте отдельный пароль длиной от 8 до 128 символов.
 
 - Нажмите на инициалы в верхней панели, чтобы изменить имя или пароль, посмотреть журнал действий и выйти. Сеанс длится до 12 часов. Смена пароля завершает все остальные сеансы этого пользователя.
 - В разделе «Личный кабинет» → «Пользователи» администратор назначает роли другим зарегистрированным пользователям. Даже администратору доступны только его собственные и переданные ему проверки.
