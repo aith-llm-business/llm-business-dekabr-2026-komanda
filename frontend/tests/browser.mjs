@@ -1,5 +1,6 @@
 import {exerciseWorkspace} from "./workspace.mjs";
-import {exerciseEditor} from "./editor.mjs";
+import {defaultOptions} from "../src/intake.mjs";
+import {exerciseEditor, exerciseSingleDocument} from "./editor.mjs";
 import {chromium} from "playwright";
 import {spawn} from "node:child_process";
 import {once} from "node:events";
@@ -129,7 +130,7 @@ try {
   for (const key of ["contract","template","policy"]) {
     assert.equal(await textarea.inputValue(),"");
     await textarea.fill(originalInputs[key]);
-    await click("Далее");
+    await click({contract:"Шаблон",template:"Регламент",policy:"Сделка"}[key]);
   }
   const numbers = page.locator(".deal-fields input");
   for(const [index,key] of ["amount","payment_days","acceptance_days"].entries()) {
@@ -151,7 +152,7 @@ try {
   const original = await run();
   assert.equal(original.findings.length,3);
   assert.equal(original.mode,"rules");
-  assert.deepEqual(original.inputs, originalInputs);
+  assert.deepEqual(original.inputs, {...originalInputs,options:defaultOptions});
   await page.locator(".review-meta").getByText("Только правила",{exact:true}).waitFor();
   const kindFilter = page.getByLabel("Тип замечания",{exact:true});
   const riskFilter = page.getByLabel("Уровень риска",{exact:true});
@@ -330,7 +331,7 @@ try {
   await page.locator(".account-event a").first().click();
   await wait("3 из 3 рассмотрено");
   await click("Новая проверка");
-  await click("Далее");
+  await click("Проверить договор");
   await wait("Вставьте текст или загрузите файл.");
   // После валидации редактор переводит фокус в пустое поле на следующем кадре.
   await page.locator(".editor-text:focus").waitFor();
@@ -338,7 +339,7 @@ try {
   await customTitle.fill("Условия поставщика");
   assert.equal(await customTitle.inputValue(),"Условия поставщика");
   const imported = page.waitForResponse(r=>r.url().endsWith("/api/import"));
-  await page.locator("input[type=file]").setInputFiles({
+  await page.locator("input[type=file]:not([multiple])").setInputFiles({
     name:"Образец.txt",mimeType:"text/plain",buffer:Buffer.from(originalInputs.contract)
   });
   await imported;
@@ -388,7 +389,7 @@ try {
   await page.goto(base+"/#assessment");
   await click("Примеры");
   await click("С отклонениями");
-  await page.locator("input[type=file]").setInputFiles(join(root,"docs/preview/24-U.pdf"));
+  await page.locator("input[type=file]:not([multiple])").setInputFiles(join(root,"docs/preview/24-U.pdf"));
   await wait("24-U.pdf");
   if (hasModel) await mode.selectOption("rules");
   await run();
@@ -412,7 +413,7 @@ try {
   await click("Примеры");
   await click("Без замечаний");
   const sample = JSON.parse(await readFile(root+"examples/02-clean.json","utf8"));
-  await page.locator("input[type=file]").setInputFiles({
+  await page.locator("input[type=file]:not([multiple])").setInputFiles({
     name:"Пример.txt", mimeType:"text/plain", buffer:Buffer.from(sample.contract)
   });
   await page.locator('dialog input[value="Пример"]').waitFor();
@@ -463,6 +464,7 @@ try {
   }
   await exerciseWorkspace({browser, base, page, click, link, wait, capture, checkWidth, originalInputs, original});
   await exerciseEditor({browser, base, page, click, link, wait, capture, checkWidth, originalInputs, original});
+  await exerciseSingleDocument({page,click,link,wait,capture,run});
   // Проверка согласия с полностью локальной имитацией доступного провайдера.
   const example = JSON.parse(await readFile(root+"examples/03-ambiguous.json","utf8"));
   await page.route("**/api/disputa",route=>route.fulfill({

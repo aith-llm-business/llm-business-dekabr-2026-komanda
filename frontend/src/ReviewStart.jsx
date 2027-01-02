@@ -1,6 +1,6 @@
 import React, {useRef, useState} from "react";
 import {ArrowRight, FilePenLine, FileUp, LibraryBig, TextCursorInput} from "lucide-react";
-import {formatDate} from "./common";
+import {acceptedFiles, formatDate, formatHint} from "./common";
 import "./intake.css";
 
 function Folder() {
@@ -46,20 +46,20 @@ export default function ReviewStart({draft,resume,begin}) {
       <button className="btn" onClick={resume}>Продолжить<ArrowRight/></button>
     </div>}
     <div className="panel intake-body">
-      <input type="file" ref={input} hidden accept=".txt,.docx,.pdf" onChange={e=>{choose(e.target.files);e.target.value="";}}/>
+      <input type="file" ref={input} hidden accept={acceptedFiles} onChange={e=>{choose(e.target.files);e.target.value="";}}/>
       <button className={"intake-drop"+(drag?" over":"")} onClick={()=>input.current.click()}
         onDragOver={e=>{e.preventDefault();setDrag(true);}}
         onDragLeave={()=>setDrag(false)}
         onDrop={e=>{e.preventDefault();choose(e.dataTransfer.files);}}>
         <Folder/>
         <strong>{drag?"Отпустите файл":"Перетащите договор сюда"}</strong>
-        <span>DOCX, PDF или TXT · до 5 МБ</span>
+        <span>{formatHint}</span>
         <span className="btn primary"><FileUp/>Выбрать файл</span>
       </button>
       {error && <p className="message error" role="alert">{error}</p>}
       <div className="intake-other">
         <TextCursorInput size={23} aria-hidden="true"/>
-        <div><h2>Договор в тексте?</h2><p>Вставьте его прямо в редактор.</p></div>
+        <div><h2>Договор в тексте?</h2><p>Вставьте текст в редактор. Для проверки достаточно одного договора.</p></div>
         <button className="btn" onClick={()=>begin()} >Новая проверка<ArrowRight/></button>
       </div>
     </div>

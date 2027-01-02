@@ -6,6 +6,7 @@
 
 from collections import Counter
 from dataclasses import asdict, dataclass
+from functools import cached_property
 from math import log1p, sqrt
 import re
 
@@ -39,7 +40,7 @@ class Clause:
     section: str = ""
     version: str = ""
 
-    @property
+    @cached_property
     def normalized(self) -> str:
         # Пробелы и переносы нормализуются только для поиска и правил.
         return " ".join(_norm(self.text).split())
@@ -65,16 +66,20 @@ _SECTION = re.compile(
 
 def _windows(text: str, size: int = 720):
     """Длинная строка из PDF режется по предложениям, иначе по пробелам."""
-    while len(text) > size:
-        end = max((i + 1 for i in range(size // 3, size - 1)
+    start = 0
+    while len(text) - start > size:
+        end = max((i + 1 for i in range(start + size // 3, start + size - 1)
                    if text[i] in ".!?;" and text[i + 1].isspace()), default=0)
         if not end:
-            end = text.rfind(" ", size // 2, size)
-            end = size if end < 0 else end
-        yield text[:end].strip()
-        text = text[end:].lstrip()
-    if text:
-        yield text
+            end = text.rfind(" ", start + size // 2, start + size)
+            end = start + size if end < 0 else end
+        if fragment := text[start:end].strip():
+            yield fragment
+        start = end
+        while start < len(text) and text[start].isspace():
+            start += 1
+    if start < len(text):
+        yield text[start:]
 
 
 def _section_title(number: str, body: str) -> bool:
@@ -133,6 +138,10 @@ def clauses(document: str, source: str = "contract") -> list[Clause]:
     section = version = ""
     active = True
     for line in _paragraphs(document):
+        if re.fullmatch(r"── Вложение \d+(?: · скан)? ──", line):
+            section = version = ""
+            active = True
+            continue
         if source in {"template", "policy"}:
             match = _REVISION.fullmatch(_norm(line))
             if match:
@@ -256,12 +265,16 @@ def _passage(source, row):
 class Retriever:
     """Общий локальный индекс четырёх источников на время одной проверки."""
 
-    def __init__(self, data: dict):
+    def __init__(self, data: dict, *, index=True):
         self.neural_used = False
-        self.rows = {key: clauses(data.get(key, ""), key) for key in ("contract", "template", "policy")}
-        deal = data.get("deal", {})
+        self.rows = {key: clauses(data.get(key) or "", key) for key in ("contract", "template", "policy")}
+        deal = data.get("deal") or {}
         self.rows["deal"] = [Clause(str(deal[key]), title)
-                             for key, title in DEAL_FIELDS.items() if deal.get(key) is not None]
+                             for key, title in DEAL_FIELDS.items() if deal.get(key) not in (None, "")]
+        if index:
+            self._build_index()
+
+    def _build_index(self):
         self.docs = []
         self.df = Counter()
         for source, rows in self.rows.items():
@@ -290,6 +303,8 @@ class Retriever:
         return sorted(self.rows[source], key=lambda row: priority.get((row.location, row.text), len(hits)))
 
     def search(self, query: str, limit: int = 6, source: str | None = None) -> list[Hit]:
+        if not hasattr(self, "docs"):
+            self._build_index()
         if not isinstance(query, str) or len(query) > 2000:
             raise ValueError("Запрос должен быть строкой до 2 000 символов.")
         if type(limit) is not int or not 1 <= limit <= 100:
@@ -384,9 +399,13 @@ class Retriever:
                                  if (kind, row.location, row.text) in anchors)
         remaining = list(dict.fromkeys(text for text in candidates.values() if text not in selected))
         room = semantics.MAX_PASSAGES - len(selected)
-        if len(remaining) > room:
+        if room <= 1:
+            remaining = remaining[:max(0, room)]
+        elif len(remaining) > room:
             remaining = [remaining[round(i * (len(remaining) - 1) / (room - 1))] for i in range(room)]
-        passages = [*selected, *remaining]
+        passages = [*selected, *remaining][:semantics.MAX_PASSAGES]
+        if not passages:
+            return results
         matrix = semantics.similarities([queries[i] for i in active], passages)
         if matrix is None:
             return results

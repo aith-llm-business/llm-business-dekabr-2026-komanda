@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {CalendarDays, ChevronRight, Plus, Search, SearchX, Trash2, Upload} from "lucide-react";
-import {api, Busy, Dialog, documentLimit, DocumentLimit, inputs, UnsavedChanges, uploadText, useUnsavedChanges} from "./common";
+import {acceptedFiles, api, Busy, Dialog, documentLimit, DocumentLimit, formatHint, inputs, ocrNotice,
+  UnsavedChanges, uploadDocument, useUnsavedChanges} from "./common";
 import {importedTitle} from "./intake.mjs";
 import Policies, {Editions, displayDay, localDay} from "./Policies";
 import Knowledge from "./Knowledge";
@@ -11,6 +12,7 @@ function AddDocument({kind,base,onClose,onSave}) {
   const [effective,setEffective] = useState(base?localDay():"");
   const [error,setError] = useState("");
   const [busy,setBusy] = useState(false);
+  const [notice,setNotice] = useState("");
   const [closing,setClosing] = useState(false);
   const changed = values.title!==(base?.title || "") || values.text!==(base?.text || "") || effective!==(base?localDay():"");
   const oversized = values.text.length>documentLimit;
@@ -27,7 +29,8 @@ function AddDocument({kind,base,onClose,onSave}) {
     setBusy(true);
     setError("");
     try {
-      const text = await uploadText(picked);
+      const {text,ocr_pages} = await uploadDocument(picked);
+      setNotice(ocrNotice(ocr_pages));
       setValues({...values, text, title:values.title.trim() ? values.title : importedTitle(picked.name)});
     } catch (e) {setError(e.message);}
     finally {setBusy(false);}
@@ -68,10 +71,11 @@ function AddDocument({kind,base,onClose,onSave}) {
           aria-invalid={oversized} aria-describedby={oversized ? "document-limit" : undefined}
           placeholder="Вставьте текст или загрузите файл" value={values.text} onChange={e=>setValues({...values,text:e.target.value})}/>
         <div className="flex between wrap">
-          <input ref={file} type="file" accept=".txt,.docx,.pdf" hidden onChange={importFile}/>
+          <input ref={file} type="file" accept={acceptedFiles} hidden onChange={importFile}/>
           <button type="button" className="text-button" onClick={()=>file.current.click()}><Upload size={16}/>Загрузить файл</button>
-          <span className="subtle">TXT, DOCX или PDF до 5 МБ</span>
+          <span className="subtle">{formatHint}</span>
         </div>
+        {notice && <p className="message" role="status">{notice}</p>}
         <p className="subtle">Используйте документы без персональных и конфиденциальных данных.</p>
         {error && <p role="alert" className="message error">{error}</p>}
       </fieldset>

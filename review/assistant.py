@@ -46,10 +46,43 @@ def _grounded(candidate, passages):
     return text.strip(), index-1
 
 
+def _legal_answer(report, question):
+    """Ищем в зафиксированных основаниях, без загрузки актуальной подборки поверх старого отчёта."""
+    items = [f for f in report["findings"] if f.get("law_url") and f["status"] != "dismissed"]
+    articles = set(re.findall(r"(?<!\d)\d{2,4}(?!\d)", question))
+    if articles:
+        items = [f for f in items if articles.intersection(NUMBER.findall(f["source"]))]
+    if not items:
+        return dict(answer="В этом отчёте нет подходящих правовых замечаний. Это не подтверждает соответствие закону.",
+                    sources=[], method="report")
+    words = {w[:5] for w in re.findall("[а-яё]{5,}", question.lower())}
+    def rank(f):
+        corpus = " ".join((f["title"], f["source"], f["quote"], f["source_quote"])).lower()
+        return sum(w in corpus for w in words)
+    items.sort(key=rank, reverse=True)
+    sources, rows = [], []
+    for f in items[:3]:
+        rows.append(f["title"]+" · "+f["source"]+". "+f["reason"]+" "+f["suggestion"])
+        sources.extend([dict(source="Договор",location=f["location"],quote=f["quote"]),
+                        dict(source="Норма РФ",location=f["source"],quote=f["source_quote"],url=f["law_url"])])
+    # Модель может выбрать только дословную цитату. Реквизиты нормы и рекомендацию она не формирует.
+    if llm.available() and not warning_for(report["inputs"]) and not any(has_model_directive(s["quote"]) for s in sources):
+        passages = [dict(id=i,source=s["source"],location=s["location"],quote=s["quote"]) for i,s in enumerate(sources,1)]
+        reply = _grounded(llm.explain(question,passages),sources)
+        if reply:
+            quote, index = reply
+            if len(quote) >= 16 and quote.strip(" .") == sources[index]["quote"].strip(" ."):
+                first = index // 2
+                return dict(answer=rows[first],method="local",sources=sources[first*2:first*2+2])
+    return dict(answer="\n\n".join(rows),sources=sources,method="report")
+
+
 def answer(report, question):
     data = report["inputs"]
     if has_model_directive(question):
         return dict(answer="Задайте вопрос об условиях договора.", sources=[], method="rules")
+    if re.search(r"правов|законодател|норм[аы]? (?:права|рф)|стать[яиею]|гк рф|тк рф|[0-9]-фз", question, re.I):
+        return _legal_answer(report,question)
     if RISK.search(question) and report["findings"]:
         chosen = [f for f in report["findings"] if f["status"]!="dismissed"]
         if re.search("денеж|финанс|оплат|цен[аеы]|стоимост",question,re.I):

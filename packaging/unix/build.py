@@ -175,14 +175,15 @@ def configure_mac_engine(app, engine):
                 "const model = await llama.loadModel({modelPath: process.argv[2],\n"
                 "  ...(useGpu ? {} : {gpuLayers: 0})});")
     # Первичная загрузка GGUF и инициализация Metal предшествуют генерации.
-    # Срок работы с документом в отдельном импортёре остаётся 12 секунд.
+    # Срок работы с документом в отдельном импортёре ограничен отдельно от модели.
     replace(worker, "AbortSignal.timeout(85000)", "AbortSignal.timeout(150000)", 2)
     for secs in (98, 100):
         replace(client, f"_responses.get(timeout={secs})", "_responses.get(timeout=210)")
 
 
 def sources(app, cache):
-    for pattern in ["run.py", "models.json", "package.json", "review/*.py", "review/*.mjs", "review/roles.json",
+    for pattern in ["run.py", "models.json", "package.json", "review/*.py", "review/*.mjs", "review/roles.json", "review/legal_data.json",
+                    "review/tessdata/*.traineddata", "review/tessdata/LICENSE", "review/tessdata/README.md",
                     "examples/*.json", "frontend/dist/**/*", "evaluation/*.json", "evaluation/v*/**/*.json",
                     "evaluation/stage9/current-results.json", "evaluation/defense/combined-z.json", "evaluation/defense/metrics.json"]:
         for item in ROOT.glob(pattern):

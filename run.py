@@ -123,7 +123,7 @@ def main(listener=None, stop_requested=None):
     try:
         bind = {"sockets": [listener]} if listener is not None else {"host": "127.0.0.1", "port": args.port}
         server = create_server(app, map=channels, **bind, threads=4,
-                               max_request_body_size=6 * 1024 * 1024, inbuf_overflow=6 * 1024 * 1024,
+                               max_request_body_size=51 * 1024 * 1024, inbuf_overflow=51 * 1024 * 1024,
                                connection_limit=24, channel_timeout=90, max_request_header_size=32_768)
     except OSError:
         raise SystemExit("Не удалось занять порт. Попробуйте другой через --port.")

@@ -87,7 +87,7 @@ def test_incomplete_documents_and_phone_formats(client):
 
 @pytest.mark.parametrize("values", [{"terms": ["а"]}, {"terms": [True]}, {"terms": ["имя"] * 25},
                                      {"terms": {"phrase": "пример"}}, {"extra": True},
-                                     {"inputs": {**INPUTS, "contract": "a" * 30001}}])
+                                     {"inputs": {**INPUTS, "contract": "a" * 500_001}}])
 def test_bad_request_with_invalid_input(client, values):
     response = client.post("/api/privacy/redact", json={"inputs": INPUTS, **values})
     assert response.status_code == 400

@@ -26,6 +26,8 @@ def verify(program, model, weights):
     from review.server import _new_report
 
     require(desktop.APP == program, "Подключена другая копия программы.")
+    import runpy
+    runpy.run_path(str(ROOT / "packaging/check_ocr.py"))["check"]()
     folder = next((ROOT / "Тестовые документы").glob("01. */M01"))
     data = {"title": "Договор M01", "deal": {"amount": 56250, "payment_days": 15, "acceptance_days": 5}}
     for ext in ("docx", "pdf"):

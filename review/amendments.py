@@ -90,7 +90,7 @@ def follow_up(previous, current):
     """Сопоставить предложения с оригиналом и новой редакцией, без изменения решения."""
     before, after = previous["inputs"], current["inputs"]
     old_rows, new_rows = clauses(before["contract"]), clauses(after["contract"])
-    requirements_changed = any(before[key] != after[key] for key in ("template", "policy", "deal"))
+    requirements_changed = any(before.get(key) != after.get(key) for key in ("template", "policy", "deal", "options"))
     active = {item["code"]: item for item in current["findings"]}
     results = []
     for item in previous["findings"]:

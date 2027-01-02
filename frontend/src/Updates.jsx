@@ -94,6 +94,35 @@ export default function Updates(){
         platform.startsWith("Linux") ? "Замените AppImage и разрешите запуск нового файла в его свойствах." :
         "Откройте инструкцию для вашей системы в описании выпуска."}</li>
     </ol>
+    <LawUpdate/>
     {info && <a className="text-button" href={info.page} target="_blank" rel="noreferrer">Выпуск на GitHub <ArrowUpRight size={17}/></a>}
   </div>;
+}
+
+
+function LawUpdate(){
+  const [data,setData]=useState(null);
+  const [state,setState]=useState("");
+  useEffect(()=>{
+    const controller=new AbortController();
+    api("legal","GET",undefined,controller.signal).then(setData).catch(()=>{});
+    return ()=>controller.abort();
+  },[]);
+  if(!data) return null;
+  async function check(){
+    setState("checking");
+    try {
+      const result=await api("legal/update","POST",{});
+      setData(d=>({...d,edition:result.edition}));
+      setState(result.changed?"Новая подборка установлена. Прежние отчёты сохранены.":"Новой подборки в выпуске нет.");
+    } catch(e) {setState(e.message);}
+  }
+  return <section className="release-box">
+    <h3>Правовые подсказки РФ</h3>
+    <p>Подборка от {data.edition.split("-").reverse().join(".")} · {data.size} правил</p>
+    <p className="subtle">Обновляются выдержки и рекомендации в новых отчётах. Для изменения алгоритмов установите новую версию приложения.</p>
+    {data.admin ? <button className="btn" disabled={state==="checking"} onClick={check}>
+      {state==="checking"?<Busy>Проверяем…</Busy>:"Обновить подборку с GitHub"}</button>:<p>Обновить подборку может администратор.</p>}
+    {state && state!=="checking" && <p role="status">{state}</p>}
+  </section>;
 }

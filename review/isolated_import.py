@@ -1,4 +1,4 @@
-"""Ограничение памяти и времени разбора PDF и DOCX в отдельном процессе."""
+"""Ограничение памяти и времени разбора файлов и распознавания сканов в отдельном процессе."""
 
 import json
 import os
@@ -8,8 +8,8 @@ import sys
 import sysconfig
 from threading import Timer
 
-MEMORY_BYTES = 256 * 1024 * 1024
-TIMEOUT = 12.0
+MEMORY_BYTES = 512 * 1024 * 1024
+TIMEOUT = 120.0
 FAILED = "Не удалось безопасно прочитать документ. Пересохраните его или вставьте текст."
 EXPIRED = "Чтение файла заняло слишком много времени. Сократите документ или вставьте текст."
 
@@ -29,7 +29,7 @@ def _limit_posix():
     if sys.platform == "darwin":
         # Mach VM учитывает уже зарезервированные области Python и библиотек.
         # Задаём предел прироста, а родитель до передачи файла и во время
-        # разбора отдельно ограничивает общий RSS теми же 256 МиБ.
+        # разбора отдельно ограничивает общий RSS теми же 512 МиБ.
         import psutil
         baseline = psutil.Process().memory_info()
         if baseline.rss > MEMORY_BYTES:
@@ -49,7 +49,11 @@ def _worker():
     if os.name != "posix":
         sys.path.append(sys.argv[1])
     sys.path.append(str(Path(__file__).resolve().parents[1]))
-    from review.documents import MAX_BYTES, extract_text
+    # Внутренний загрузчик языков Tesseract в Windows не понимает
+    # некоторые пути с кириллицей. Меняем каталог только у импортёра.
+    if os.name == "nt":
+        os.chdir(Path(__file__).resolve().parent)
+    from review.documents import MAX_BYTES, extract_text, extract_with_info
 
     raw = sys.stdin.buffer.read(MAX_BYTES + 1)
     if isinstance(filename, dict):
@@ -62,7 +66,9 @@ def _worker():
             sys.stdout.buffer.write(render(filename, raw))
         return
     try:
-        result = "+" + extract_text(filename, raw)
+        text, pages = extract_with_info(filename, raw)
+        header = "@" + json.dumps(pages) + "\n" if pages else "+"
+        result = header + text
     except ValueError as error:
         result = "-" + str(error)
     sys.stdout.buffer.write(result.encode("utf-8"))
@@ -209,15 +215,29 @@ def _run(payload):
 
 
 def read_document(filename: str, raw: bytes) -> str:
-    from .documents import MAX_BYTES, MAX_CHARS, extract_text
+    return read_with_info(filename, raw)[0]
 
-    # Проверки имени, длины и TXT не запускают разбор сложных контейнеров.
+
+def read_with_info(filename: str, raw: bytes) -> tuple[str, list[int]]:
+    from .documents import MAX_BYTES, MAX_CHARS, MAX_PDF_PAGES, extract_with_info
+
+    # Текстовые файлы и недопустимые входы не требуют запуска парсеров.
     if (not raw or len(raw) > MAX_BYTES or not filename or len(filename) > 255
-            or Path(filename).suffix.lower() not in {".docx", ".pdf"}):
-        return extract_text(filename, raw)
+            or Path(filename).suffix.lower() not in {".docx", ".pdf", ".png", ".jpg", ".jpeg"}):
+        return extract_with_info(filename, raw)
     try:
         data = _run(json.dumps(filename).encode("ascii") + b"\n" + raw)
         output = data[1:].decode("utf-8")
+        pages = []
+        if data.startswith(b"@"):
+            header, output = output.split("\n", 1)
+            if len(header) > 2048:
+                raise ValueError
+            pages = json.loads(header)
+            if (not isinstance(pages, list) or not 1 <= len(pages) <= MAX_PDF_PAGES
+                    or any(type(n) is not int or not 1 <= n <= MAX_PDF_PAGES for n in pages)
+                    or pages != sorted(set(pages))):
+                raise ValueError
     except subprocess.TimeoutExpired:
         raise ValueError(EXPIRED) from None
     except Exception:
@@ -225,9 +245,9 @@ def read_document(filename: str, raw: bytes) -> str:
         raise ValueError(FAILED) from None
     if data.startswith(b"-") and 0 < len(output) <= 512:
         raise ValueError(output)
-    if not data.startswith(b"+") or not 0 < len(output) <= MAX_CHARS:
+    if not data.startswith((b"+", b"@")) or not 0 < len(output) <= MAX_CHARS:
         raise ValueError(FAILED)
-    return output
+    return output, pages
 
 
 if __name__ == "__main__":

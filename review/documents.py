@@ -17,13 +17,14 @@ if TYPE_CHECKING:
     from pypdf import PdfReader
 
 
-MAX_BYTES = 5 * 1024 * 1024
-MAX_CHARS = 30_000
+MAX_BYTES = 50 * 1024 * 1024
+MAX_CHARS = 500_000
+MAX_PDF_PAGES = 300
 MAX_DOCX_XML = 12 * 1024 * 1024
 MAX_DOCX_ELEMENTS = 200_000
 MAX_PDF_PAGE_BYTES = 2 * 1024 * 1024
 MAX_PDF_CONTENT_BYTES = 12 * 1024 * 1024
-TEXT_LIMIT_MESSAGE = "В документе больше 30 000 символов. Сократите текст и повторите загрузку."
+TEXT_LIMIT_MESSAGE = "В документе больше 500 000 символов. Сократите текст и повторите загрузку."
 INDIGO, INK, SLATE = "293875", "192238", "50617A"
 MSK = timezone(timedelta(hours=3))
 
@@ -95,7 +96,7 @@ def _word_body(source) -> str:
     return "".join(text)
 
 
-def _pdf_text(raw: bytes) -> str:
+def _pdf_text(raw: bytes, recognized: list[int]) -> str:
     from pypdf import PdfReader, apply_configuration
 
     if not raw.startswith(b"%PDF-"):
@@ -110,30 +111,39 @@ def _pdf_text(raw: bytes) -> str:
         page_tree_maximum_entries=1_000, page_tree_maximum_page_entries=5_000,
         xform_maximum_invocations_per_extraction=500,
     ), PdfReader(BytesIO(raw), strict=True, xref_stream_maximum_entries=100_000) as reader:
-        return _pdf_pages(reader)
+        return _pdf_pages(reader, raw, recognized)
 
 
-def _pdf_pages(reader: "PdfReader") -> str:
+def _pdf_pages(reader: "PdfReader", raw: bytes, recognized: list[int]) -> str:
     if reader.is_encrypted:
         raise _InputError("PDF защищён паролем. Загрузите копию без защиты.")
-    if len(reader.pages) > 100:
-        raise _InputError("PDF содержит больше 100 страниц. Разделите документ на части.")
+    if len(reader.pages) > MAX_PDF_PAGES:
+        raise _InputError("PDF содержит больше 300 страниц. Разделите документ на части.")
+    from contextlib import ExitStack
+    from .ocr import Scanner, has_scan
+
     pages = []
     size = total_bytes = 0
-    for index, page in enumerate(reader.pages, start=1):
-        contents = page.get_contents()
-        page_bytes = len(contents.get_data()) if contents is not None else 0
-        total_bytes += page_bytes
-        if page_bytes > MAX_PDF_PAGE_BYTES or total_bytes > MAX_PDF_CONTENT_BYTES:
-            raise _InputError("Слишком большой объём данных в PDF. Сохраните текст как TXT или DOCX.")
-        body = page.extract_text().strip()
-        if not body and page.get("/Resources") and page["/Resources"].get("/XObject"):
-            raise _InputError(f"Страница {index} PDF без текста. Сначала распознайте скан.")
-        if body:
-            size += len(body)
-            if size > MAX_CHARS:
-                raise _InputError(TEXT_LIMIT_MESSAGE)
-            pages.append(body)
+    with ExitStack() as stack:
+        scanner = None
+        for index, page in enumerate(reader.pages, start=1):
+            contents = page.get_contents()
+            page_bytes = len(contents.get_data()) if contents is not None else 0
+            total_bytes += page_bytes
+            if page_bytes > MAX_PDF_PAGE_BYTES or total_bytes > MAX_PDF_CONTENT_BYTES:
+                raise _InputError("Слишком большой объём данных в PDF. Сохраните текст как TXT или DOCX.")
+            body = page.extract_text().strip()
+            if has_scan(page, body, contents):
+                if scanner is None:
+                    scanner = stack.enter_context(Scanner())
+                    scanner.open_pdf(raw, len(reader.pages))
+                body = scanner.page(index)
+                recognized.append(index)
+            if body:
+                size += len(body) + bool(pages)
+                if size > MAX_CHARS:
+                    raise _InputError(TEXT_LIMIT_MESSAGE)
+                pages.append(body)
     return "\n".join(pages)
 
 
@@ -150,19 +160,34 @@ def _plain_text(raw: bytes) -> str:
 
 
 def extract_text(filename: str, raw: bytes) -> str:
+    return extract_with_info(filename, raw)[0]
+
+
+def extract_with_info(filename: str, raw: bytes) -> tuple[str, list[int]]:
     """Извлекает текст без записи файла на диск. Направляет ошибки парсера в ValueError."""
     if len(raw) > MAX_BYTES:
-        raise ValueError("Размер файла превышает 5 МБ.")
+        raise ValueError("Размер файла превышает 50 МБ.")
     if not raw:
         raise ValueError("Файл пуст.")
     if not filename or len(filename) > 255 or re.search(r"[\x00-\x1f\x7f]", filename):
         raise ValueError("Проверьте имя файла и его расширение.")
     extension = Path(filename).suffix.lower()
-    reader = {".txt": _plain_text, ".docx": _docx_text, ".pdf": _pdf_text}.get(extension)
-    if reader is None:
-        raise ValueError("Загрузите файл TXT, DOCX или PDF с текстовым слоем.")
+    recognized = []
     try:
-        text = reader(raw).replace("\r\n", "\n").replace("\r", "\n")
+        if extension == ".pdf":
+            text = _pdf_text(raw, recognized)
+        elif extension in {".jpg", ".jpeg", ".png"}:
+            from .ocr import Scanner
+            with Scanner() as scanner:
+                text = scanner.image(raw, extension)
+            recognized.append(1)
+        elif extension == ".docx":
+            text = _docx_text(raw)
+        elif extension == ".txt":
+            text = _plain_text(raw)
+        else:
+            raise _InputError("Загрузите файл TXT, DOCX, PDF, PNG или JPEG.")
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
     except _InputError:
         raise
     except Exception as exc:
@@ -175,7 +200,7 @@ def extract_text(filename: str, raw: bytes) -> str:
         raise ValueError(TEXT_LIMIT_MESSAGE)
     if not text or not any(c.isalpha() for c in text):
         raise ValueError("Нет читаемого текста. Для скана сначала выполните распознавание.")
-    return text
+    return text, recognized
 
 
 DECISIONS = {
@@ -239,7 +264,6 @@ def _report_blocks(report: dict, protocol=False):
         created = created.replace(tzinfo=timezone.utc)
     findings = report["findings"]
     deal = report["inputs"]["deal"]
-    amount = f"{deal['amount']:,}".replace(",", " ")
     reviewed = sum(item["status"] != "pending" for item in findings)
     if protocol:
         yield "title", "", "Протокол разногласий"
@@ -268,10 +292,19 @@ def _report_blocks(report: dict, protocol=False):
     yield "heading", "", decision
     if report.get("comment"):
         yield "body", "Комментарий сотрудника", report["comment"]
-    yield "body", "Условия сделки", (
-        f"{amount} руб. Срок оплаты после подписания акта — {deal['payment_days']} календ. дн., "
-        f"срок приёмки — {deal['acceptance_days']} календ. дн."
-    )
+    if report["inputs"].get("options"):
+        from .legal import scope_lines
+        for label, details in scope_lines(report):
+            yield "body", label, details
+    terms = []
+    if deal.get("amount") is not None:
+        terms.append(f"{deal['amount']:,} руб.".replace(",", " "))
+    if deal.get("payment_days") is not None:
+        terms.append(f"Срок оплаты после подписания акта — {deal['payment_days']} календ. дн.")
+    if deal.get("acceptance_days") is not None:
+        terms.append(f"Срок приёмки — {deal['acceptance_days']} календ. дн.")
+    if terms:
+        yield "body", "Условия сделки", " ".join(terms)
     if not findings:
         yield "body", "", "По проверенным условиям отклонений не найдено. Итоговое решение принимает сотрудник."
     else:
@@ -298,6 +331,8 @@ def _report_blocks(report: dict, protocol=False):
             location = f"Контекст · {location}"
         yield "evidence", location, _without_duplicate_number(item["location"], item["quote"]) or "Условие не найдено."
         yield "evidence", item["source"] or "Основание", _without_duplicate_number(item["source"], item["source_quote"])
+        if item.get("law_url"):
+            yield "meta", "", "Редакция источника от " + item["law_version"] + " · " + item["law_url"]
         yield "evidence", "Причина", item["reason"]
         yield "body", "Предложение", item["suggestion"]
         if item.get("edited_suggestion") and item["edited_suggestion"] != item["suggestion"]:

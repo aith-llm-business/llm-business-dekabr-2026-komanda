@@ -39,6 +39,9 @@ def _section(name, version, license_id, address, folder, documents):
     if not documents:
         lines.append("Условия использования приведены в описании и исходном коде пакета.")
     for path in documents:
+        if path.suffix.casefold() in {".docx", ".rtf", ".pdf"}:
+            lines.append("Документ поставщика — " + path.relative_to(folder).as_posix())
+            continue
         body = _read(path)
         if name == "vite":
             body = body.partition("# Licenses of bundled dependencies")[0].strip()
@@ -111,6 +114,10 @@ def write_notices(stage: Path, root: Path) -> None:
         "3. Локальный движок моделей",
         *(_npm(p, root / "node_modules" / p.relative_to(modules)) for p in _modules(modules)),
     ]
+    if (stage / "review/tessdata/LICENSE").exists():
+        sections.append("Tesseract tessdata_fast · rus + eng · Apache License 2.0\n"
+                        "https://github.com/tesseract-ocr/tessdata_fast\n"
+                        "Сведения о наборах и лицензия — review/tessdata/README.md и review/tessdata/LICENSE.")
     if (stage / "fonts/LICENSE_DEJAVU").exists():
         sections.append("Шрифты DejaVu Sans — fonts/LICENSE_DEJAVU")
     for path in sorted((modules / "@node-llama-cpp").glob("*/bins/*/_nlcBuildMetadata.json")):

@@ -6,7 +6,7 @@ from . import accounts, documents, policies, scope
 from .validation import _object, _text
 
 _NAMES = {"contract": "Договор", "template": "Шаблон", "policy": "Регламент"}
-_DOCUMENT = r"(приложени[еяюий]|спецификаци[яиюе]|дополнительн\w*\s+соглашени[еяюий])"
+_DOCUMENT = r"(приложени(?:ем|[еяюий])|спецификаци(?:ей|[яиюе])|дополнительн\w*\s+соглашени(?:ем|[еяюий]))"
 _REFERENCE = re.compile(
     r"\b" + _DOCUMENT + r"\s*(?:№|n(?:o|°)?\.?)?\s*(\d{1,5}(?:[.-]\d{1,4})*)(?!\w)", re.I)
 _UNNUMBERED = re.compile(r"\b(?:в|согласно|по|из)\s+(?:отдельн\w*\s+)?" + _DOCUMENT + r"\b", re.I)
@@ -25,6 +25,11 @@ def _key(match):
     name = "Приложение" if word.startswith("прилож") else (
         "Спецификация" if word.startswith("специф") else "Дополнительное соглашение")
     return f"{name} № {match[2]}"
+
+
+def reference_keys(line):
+    """Нормализованные имена приложений, найденные в строке договора."""
+    return [_key(match) for match in _REFERENCE.finditer(line)]
 
 
 def references(text):
@@ -51,6 +56,8 @@ def inspect(data, stale=()):
 
     seen = {}
     for key, name in _NAMES.items():
+        if not data[key].strip():
+            continue
         normal = _normal(data[key])
         if not any(char.isalpha() for char in normal):
             add(key, "unreadable", "Текст не содержит букв. Проверьте распознавание документа.")
@@ -83,7 +90,7 @@ def install(app, store):
     @app.post("/api/intake-check")
     def intake_check():
         values = _object(request.get_json(), set(_NAMES))
-        data = {field: _text(values[field], name, documents.MAX_CHARS) for field, name in _NAMES.items()}
+        data = {field: _text(values[field], name, documents.MAX_CHARS, required=field == "contract" or values[field] != "") for field, name in _NAMES.items()}
         with store.connect() as db:
             actor = g.user["id"]
             if accounts.require_user(db)["id"] != actor:

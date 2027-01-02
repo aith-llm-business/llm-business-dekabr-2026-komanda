@@ -3,7 +3,7 @@ import React, {useEffect, useRef, useState} from "react";
 import {DraftList} from "./Drafts";
 import {ArrowRight, ArrowUpDown, Check, CheckCheck, ChevronRight, Clock3, FilePenLine, FileText,
   Files, FileUp, History, Inbox, LibraryBig, Plus, Search, SearchX, SlidersHorizontal, UserRoundCheck} from "lucide-react";
-import {api, Busy, decisions, formatDate} from "./common";
+import {acceptedFiles, api, Busy, decisions, formatDate} from "./common";
 import {dueDate} from "./Approval";
 
 const statuses = {pending:decisions.pending,forward:"К согласованию",return:"На доработку"};
@@ -93,7 +93,7 @@ function WorkspaceIntro({rows=[],user,onNew,onFile,hasDraft=false}) {
   const first=!rows.length && !hasDraft;
   const step=rows.length ? nextStep(pending,incoming) : {
     message:hasDraft ? "Продолжите работу с черновиком или загрузите другой договор." :
-      "Сверьте проект договора с шаблоном, регламентом и условиями сделки."
+      "Для проверки достаточно договора. При желании добавьте шаблон, регламент и условия сделки."
   };
   return <section className={"panel workspace-intro"+(first?" onboarding":"")}>
     <div className="page-title" data-drop={dragging}
@@ -112,7 +112,7 @@ function WorkspaceIntro({rows=[],user,onNew,onFile,hasDraft=false}) {
           {step.url ? <a href={step.url} className="btn">{step.action}<ArrowRight/></a> :
             first && <a className="btn" href="#library"><LibraryBig/>Открыть библиотеку</a>}
         </div>
-        <input hidden ref={chooser} type="file" accept=".txt,.pdf,.docx"
+        <input hidden ref={chooser} type="file" accept={acceptedFiles}
           onChange={event=>{choose(event.target.files);event.target.value="";}}/>
         <div className="desk-upload">
           <button type="button" className="text-button" onClick={()=>chooser.current.click()}>
@@ -131,7 +131,7 @@ function WorkspaceIntro({rows=[],user,onNew,onFile,hasDraft=false}) {
       </div>
     </div>
     {first && <div className="welcome-steps">
-      <div><StepArt icon={Files} number="01"/><h2>Документы</h2><p>Загрузите файлы или вставьте текст. Шаблон и регламент можно взять из библиотеки.</p></div>
+      <div><StepArt icon={Files} number="01"/><h2>Документы</h2><p>Загрузите договор или вставьте текст. При необходимости выберите шаблон и регламент из библиотеки.</p></div>
       <div><StepArt icon={FilePenLine} number="02"/><h2>Замечания</h2><p>Сравните найденные расхождения с источниками. Примите или отклоните правки.</p></div>
       <div><StepArt icon={UserRoundCheck} number="03"/><h2>Решение</h2><p>Примите решение по договору или передайте проверку коллеге.</p></div>
     </div>}

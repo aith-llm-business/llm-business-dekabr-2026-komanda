@@ -7,7 +7,7 @@ from .retrieval import clauses, LABELS, QUERIES
 
 CORE = dict(zip(QUERIES, ("Стоимость", "Оплата", "Приёмка", "Изменение цены", "Акт", "Конфиденциальность")))
 TOPICS = {
-    "penalty": ("Штрафы и неустойки", r"\b(?:неустойк|штраф|пени\b|пеня\b|пеней\b)"),
+    "penalty": ("Штрафы и неустойки", r"\b(?:неустойк|штраф|пен[ияю]\b|пеней\b)"),
     "termination": ("Расторжение", r"\b(?:расторж|расторг|отказ\w* от (?:исполнения|договора))"),
     "renewal": ("Продление договора", r"\b(?:пролонгац|продлева|продлени)"),
     "liability": ("Ответственность", r"\b(?:ответственност|возмещени\w* убытков|возмеща\w* убытки)"),
@@ -42,7 +42,7 @@ def has_model_directive(text: str) -> bool:
 
 
 def warning_for(data):
-    if any(has_model_directive(data.get(field, "")) for field in ("title", "contract", "policy", "template")):
+    if any(has_model_directive(data.get(field) or "") for field in ("title", "contract", "policy", "template")):
         return "В документах обнаружен текст, похожий на команды для ИИ. Использованы только правила. Проверьте источник."
     return ""
 
@@ -55,7 +55,8 @@ def finding(code, title, row, source, ref, reason, suggestion, *, kind):
 
 
 def supplement(data, findings):
-    docs = {key: clauses(data[key], key) for key in ("contract", "policy", "template")}
+    from . import flexible
+    docs = {key: clauses(data.get(key) or "", key) for key in ("contract", "policy", "template")}
     additional, coverage = [], []
     for code, (title, pattern) in TOPICS.items():
         match = re.compile(pattern).search
@@ -73,6 +74,9 @@ def supplement(data, findings):
             ban = next(((k, r) for k, r in refs if RENEW_YES.search(r.normalized) and NEGATIVE.search(r.normalized)), None)
             auto = next((r for r in rows if RENEW_YES.search(r.normalized) and not NEGATIVE.search(r.normalized)), None)
             if ban and auto:
+                # Один пункт требует одного решения. Ограничение из источника
+                # точнее общего сигнала об автоматическом продлении.
+                findings[:] = [f for f in findings if f["code"] != "risk_renewal"]
                 key, ref = ban
                 additional.append(finding(code, title, auto, f"{LABELS[key]} · {ref.location}", ref.text,
                     "В договоре упомянуто автоматическое продление, в источнике есть ограничение.",
@@ -82,6 +86,10 @@ def supplement(data, findings):
                                  quote=rows[0].text if rows else "", scope="topic"))
     findings.extend(additional)
     findings.sort(key=classification.priority)
-    for code, title in reversed(tuple(CORE.items())):
-        coverage.insert(0, dict(code=code, title=title, scope="core"))
-    return coverage
+    compared = set(flexible.compared_topics(data, docs)) if flexible.enabled(data) else CORE
+    base = [dict(code=code, title=title, scope="core")
+            for code, title in CORE.items() if code in compared]
+    internal = [dict(code=item["code"], title=item["title"], scope="internal",
+                     quote=item["quote"], location=item["location"])
+                for item in findings if item["code"].startswith(("risk_", "conflict_", "completeness_"))]
+    return base + internal + coverage

@@ -15,7 +15,10 @@ import tempfile
 import zipfile
 
 HERE = Path(__file__).resolve().parent
-PREVIOUS_SHA = "1814d74a200a2edff1db9ec0f232ddce5d636137cc56248d82253286d7388c65"
+PREVIOUS_SHA = {
+    "1814d74a200a2edff1db9ec0f232ddce5d636137cc56248d82253286d7388c65": "1.0.0",
+    "336be2d6c425882d0131f50eef4188eb3f68ae9f378abac19ecae0392c563735": "1.2.0",
+}
 MIGRATION = r"""
 import json, sys
 from pathlib import Path
@@ -135,10 +138,10 @@ static class Qa {
     public static int Main(string[] args) {
         Console.OutputEncoding = new System.Text.UTF8Encoding(false);
         try {
-            if (args.Length == 1 && args[0] == "upgrade") {
+            if (args.Length == 2 && args[0] == "upgrade") {
                 string manifest = Path.Combine(Program, "installed.txt");
                 string prior = File.ReadAllText(Path.Combine(Program, "version.txt")).Trim();
-                Expect(prior == "1.0.0", "Версия прошлой установки");
+                Expect(prior == args[1], "Версия прошлой установки");
                 Store.SetValue("DisplayVersion", prior);
                 Store.SetValue("InstallLocation", Home);
                 using (var stream = File.OpenRead(manifest))
@@ -223,8 +226,9 @@ def isolated_source(name):
 
 
 def upgrade_previous(work, env, previous, version):
-    if hashlib.sha256(previous.read_bytes()).hexdigest() != PREVIOUS_SHA:
-        raise RuntimeError("Для проверки нужен опубликованный EXE 1.0.0 из выпуска v1.1.0.")
+    prior = PREVIOUS_SHA.get(hashlib.sha256(previous.read_bytes()).hexdigest())
+    if not prior:
+        raise RuntimeError("Для проверки нужен опубликованный EXE из выпуска v1.1.0 или v1.2.0.")
     home = work / "Сверка тест"
     if home.exists():
         raise RuntimeError("Для обновления требуется новая временная папка.")
@@ -233,7 +237,7 @@ def upgrade_previous(work, env, previous, version):
     python = home / "program" / "runtime" / "python.exe"
     for moment in ("before", "after"):
         if moment == "after":
-            subprocess.run([work / "Qa.exe", "upgrade"], cwd=work, env=env, check=True, timeout=260)
+            subprocess.run([work / "Qa.exe", "upgrade", prior], cwd=work, env=env, check=True, timeout=260)
         subprocess.run([python, "-I", "-B", "-X", "utf8", "-c", MIGRATION, moment, version],
                        env=dict(env, SVERKA_MODEL="rules"), input=password, cwd=work, check=True, timeout=120)
     print("OK 9. Сохранены вход в старый аккаунт, зашифрованная история и замечания. Выгружен PDF.")
@@ -282,6 +286,6 @@ def verify(out, previous=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path, help="Каталог с payload.zip")
-    parser.add_argument("--previous", type=Path, help="Официальный Windows EXE из выпуска v1.1.0")
+    parser.add_argument("--previous", type=Path, help="Официальный Windows EXE из выпуска v1.1.0 или v1.2.0")
     args = parser.parse_args()
     verify(args.out.resolve(), args.previous.resolve() if args.previous else None)

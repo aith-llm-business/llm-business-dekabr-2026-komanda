@@ -26,7 +26,7 @@ export function DraftList({items,resume}) {
   </section>;
 }
 
-// Отправляем только поля проверки. Файлы, состояние переключателей и разрешение
+// Храним текст и параметры проверки. Исходные файлы и разрешение
 // на внешний запрос остаются за пределами сохраняемого объекта.
 export function useDraftEditor({draft,resuming,original,values,parent,related,paused,canSave}) {
   const initialSlot=useRef(draft);

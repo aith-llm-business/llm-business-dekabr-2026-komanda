@@ -18,10 +18,15 @@ function Highlight({text, item}) {
   return <>{text.slice(0,start)}<mark>{target}</mark>{text.slice(start + target.length)}</>;
 }
 
+export function hasSource(values,key) {
+  return key==="deal" ? Object.values(values.deal).some(v=>v!=null && v!=="") : !!values[key];
+}
+
 export function DealData({data, current, focus, withHeading=true}) {
   return <div className="deal-data">
     {withHeading && <h2>Параметры сделки</h2>}
     {Object.entries(numbers).map(([key,label]) => {
+      if (data[key]==null || data[key]==="") return null;
       const active = current?.source?.startsWith("Параметры сделки") && key.startsWith(current.code);
       return <div key={key} className={active ? "cited" : ""} ref={active ? focus : null}>
         <span>{label}</span><strong>{data[key].toLocaleString("ru-RU")}</strong>
@@ -54,7 +59,7 @@ export default function Document({report, section, selected, jump, navigate, edi
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
   }, [jump, section, report.id]);
   const current = report.findings.find(f => f.code === selected) || report.coverage?.find(row=>row.code===selected && row.quote);
-  const text = report.inputs[section];
+  const text = section==="basis" ? report.inputs.contract : report.inputs[section];
   const lines = section === "deal" ? [] : text.split(/\r?\n/);
   let paragraph = 0;
   function decorate(line, index) {
@@ -65,7 +70,7 @@ export default function Document({report, section, selected, jump, navigate, edi
     const heading = /^\d+[.)]\s+[^\d.!?;]{2,65}$/.test(row);
     const matches = f => f.quote ? row.includes(f.quote) : f.location === "Раздел " + row;
     const issue = section === "contract" ? (current && matches(current) ? current : report.findings.find(matches)) : null;
-    const cited = (section==="template" || section==="policy") && current?.source_quote &&
+    const cited = section==="basis" ? current?.source_quote && row.includes(current.source_quote) : (section==="template" || section==="policy") && current?.source_quote &&
       current.source.startsWith(inputs[section]+" · ") && row.includes(current.source_quote);
     const focused = issue?.code === selected && !!issue || cited;
     const Tag = title ? "h2" : heading ? "h3" : "p";
@@ -87,8 +92,8 @@ export default function Document({report, section, selected, jump, navigate, edi
   }
   return <section className="panel document" tabIndex={-1} aria-label="Исходные материалы">
     <div className="tabs paper-tabs">
-      {Object.entries(inputs).map(([field,label]) =>
-        <button key={field} onClick={() => navigate(field)} aria-pressed={section === field}>{label}</button>)}
+      {Object.entries(inputs).filter(([key])=>hasSource(report.inputs,key)).map(([field,label]) =>
+        <button key={field} onClick={() => navigate(field)} aria-pressed={(section==="basis" ? "contract" : section)===field}>{label}</button>)}
       {edit && <button className="pencil" title="Изменить данные и проверить заново" aria-label="Изменить данные" onClick={edit}><Pencil size={18}/></button>}
     </div>
     {section==="contract" && <div className="contract-comment-toolbar">

@@ -135,7 +135,8 @@ def stage(tools,app):
     node_runtime(tools,app)
     for f in ("run.py","models.json","package.json"):
         copy(ROOT/f,app/f)
-    for pattern in ["review/*.py","review/*.mjs","review/roles.json","examples/*.json","frontend/dist/**/*",
+    for pattern in ["review/*.py","review/*.mjs","review/roles.json", "review/legal_data.json","examples/*.json","frontend/dist/**/*",
+                    "review/tessdata/*.traineddata","review/tessdata/LICENSE","review/tessdata/README.md",
                     "evaluation/*.json","evaluation/v*/**/*.json","evaluation/stage9/current-results.json",
                     "evaluation/defense/combined-z.json","evaluation/defense/metrics.json"]:
         for f in ROOT.glob(pattern):

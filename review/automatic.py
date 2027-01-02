@@ -74,7 +74,7 @@ def check(data):
         note.update(route="blocked", message="Из-за возможных команд в документах модель не запускалась.")
         return initial, {}, "rules", warning, meta
     if not topics:
-        note["message"] = "Все условия проверены по правилам. Дополнительный разбор с ИИ не потребовался."
+        note["message"] = "Выбранные условия проверены по правилам. Дополнительный разбор с ИИ не потребовался."
         return initial, {}, "rules", "", meta
 
     started = perf_counter()

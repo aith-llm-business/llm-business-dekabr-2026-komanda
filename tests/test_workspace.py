@@ -102,7 +102,7 @@ def test_private_library_survives_restart_and_snapshots_preserve_sources(app, ow
 
 
 @pytest.mark.parametrize("changes", [
-    {"kind": "contract"}, {"kind": []}, {"text": "1"}, {"text": "А" * 30001},
+    {"kind": "contract"}, {"kind": []}, {"text": "1"}, {"text": "А" * 500_001},
     {"text": "файл\x00"}, {"title": "   "}, {"title": "Две\nстроки"}, {"owner_id": "любой"},
 ])
 def test_malformed_library_entry_rejected(admin, changes):
@@ -140,7 +140,7 @@ def test_draft_rejects_forbidden_fields_and_non_integer_revision(owner, inputs):
     for changed in (
         {"revision": False}, {"revision": -1}, {"revision": "0"}, {"owner_id": "другой"},
         {"consent": True}, {"mode": "disputa"}, {"inputs": {**inputs, "title": "Я" * 181}},
-        {"inputs": dict(inputs, policy="А" * 30001)}, {"inputs": dict(inputs, contract=False)},
+        {"inputs": dict(inputs, policy="А" * 500_001)}, {"inputs": dict(inputs, contract=False)},
         {"inputs": dict(inputs, deal=dict(inputs["deal"], amount=None))},
         {"inputs": dict(inputs, deal=dict(inputs["deal"], amount="договор"))},
     ):

@@ -20,10 +20,12 @@ export const inputs = {
   contract: "Договор", template: "Шаблон", policy: "Регламент", deal: "Сделка"
 };
 // У textarea с maxLength браузер незаметно отсекает конец вставленного договора.
-export const documentLimit = 30000;
+export const documentLimit = 500_000;
+export const acceptedFiles = ".txt,.docx,.pdf,.png,.jpg,.jpeg";
+export const formatHint = "TXT, DOCX, PDF, PNG, JPG · до 50 МБ";
 export function DocumentLimit({name}) {
   return <p className="message error" role="alert" id="document-limit">
-    В поле «{name}» больше 30 000 символов. Сократите текст, чтобы продолжить.
+    В поле «{name}» больше 500 000 символов. Сократите текст, чтобы продолжить.
   </p>;
 }
 export const numbers = {
@@ -125,12 +127,17 @@ export function formatDate(stamp) {
   return dateFormatter.format(new Date(stamp));
 }
 
-export async function uploadText(file) {
-  if (file.size > 5242880) throw new Error("Выберите файл до 5 МБ.");
+export async function uploadDocument(file) {
+  if (file.size > 50 * 1024 * 1024) throw new Error("Выберите файл до 50 МБ.");
   const form = new FormData();
   form.set("file", file);
-  const result = await api("import","POST",form);
-  return result.text;
+  return api("import","POST",form);
+}
+
+export function ocrNotice(pages) {
+  if (!pages?.length) return "";
+  const where = pages.length > 10 ? pages.slice(0,10).join(", ")+"…" : pages.join(", ");
+  return "Текст распознан со скана (стр. " + where + "). Сверьте текст, суммы и даты с оригиналом.";
 }
 
 export function Brand() {

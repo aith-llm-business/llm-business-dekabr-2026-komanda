@@ -13,12 +13,12 @@ from uuid import uuid4
 from flask import Flask, Request, abort, current_app, g, jsonify, request, send_file, send_from_directory
 from werkzeug.exceptions import HTTPException
 
-from . import accounts, documents, llm, disputa
+from . import accounts, documents, llm, disputa, legal, classification
 from .engine import analyze
 from .retrieval import evidence
 from .run_modes import COURSE_COOKIE, open_store
 from .database import StorageError
-from .isolated_import import read_document
+from .isolated_import import read_with_info
 from .validation import _inputs, _object, _text
 from . import workspace, scope, drafts, policies, redaction, retention, auto_backup, approval, comments, notifications
 
@@ -43,7 +43,7 @@ HTTP_ERRORS = {
     403: "Доступ возможен только из локального приложения.",
     404: "Запрошенная страница или проверка не найдена.",
     405: "Для этого действия нужен другой метод запроса.",
-    413: "Размер запроса слишком велик. Загрузите один файл до 5 МБ.",
+    413: "Размер запроса слишком велик. Загрузите один файл до 50 МБ.",
     415: "Для запроса нужен формат JSON.",
     500: "Не удалось выполнить операцию. Повторите попытку.",
 }
@@ -79,7 +79,7 @@ def _new_report(body: dict) -> dict:
             abort(429, "Запрос к Disputa уже выполняется. Дождитесь его завершения.")
         try:
             remote["requested_model"] = body["model"]
-            hints, remote["usage"] = disputa.extract(data, body["model"])
+            hints, remote["usage"] = disputa.extract({k: v for k, v in data.items() if k != "options"}, body["model"])
         except RuntimeError as error:
             mode = "fallback"
             reason = error.user_message if isinstance(error, disputa.ProviderError) else str(error)
@@ -98,6 +98,12 @@ def _new_report(body: dict) -> dict:
     if body["mode"] != "auto":
         findings = analyze(data, hints)
     coverage = scope.supplement(data, findings)
+    if data.get("options", {}).get("legal"):
+        issues, remote["law"] = legal.inspect(data)
+        findings.extend(issues)
+        findings.sort(key=classification.priority)
+        coverage.extend(dict(code=f["code"], title=f["title"], location=f["location"],
+                             scope="legal", quote=f["quote"]) for f in issues)
     for finding in findings:
         finding.update(status="pending", note="", edited_suggestion="")
     return {
@@ -182,7 +188,13 @@ def create_app(db_path=None, *, allow_course=False, closed_registration=False) -
             if request.headers.get("Sec-Fetch-Mode") == "navigate" and request.path != "/api/status":
                 abort(403)
             if request.path != "/api/import" and not re.fullmatch(r"/api/reports/[\w-]+/preview/\d+", request.path):
-                request.max_content_length = 16_384 if request.path.startswith(("/api/auth/", "/api/account/", "/api/users/")) else 1_200_000
+                if request.path.startswith(("/api/auth/", "/api/account/", "/api/users/")):
+                    request.max_content_length = 16_384
+                elif (request.path in ("/api/reports", "/api/intake-check", "/api/privacy/redact", "/api/draft")
+                      or request.path.startswith(("/api/drafts", "/api/library"))):
+                    request.max_content_length = 10_000_000
+                else:
+                    request.max_content_length = 1_200_000
 
     accounts.install(app, store.path)
     workspace.install(app, store)
@@ -199,6 +211,7 @@ def create_app(db_path=None, *, allow_course=False, closed_registration=False) -
     knowledge.install(app, store)
     insights.install(app, store)
     updates.install(app)
+    legal.install(app, store.path)
 
     @app.before_request
     def same_account():
@@ -339,7 +352,8 @@ def create_app(db_path=None, *, allow_course=False, closed_registration=False) -
         if len(raw) > documents.MAX_BYTES:
             abort(413)
         try:
-            return jsonify(text=read_document(uploaded.filename, raw))
+            text, pages = read_with_info(uploaded.filename, raw)
+            return jsonify(text=text, ocr_pages=pages) if pages else jsonify(text=text)
         except ValueError as error:
             abort(400, str(error))
 

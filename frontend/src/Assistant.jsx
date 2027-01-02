@@ -30,7 +30,7 @@ export default function Assistant({report}){
     {open&&<Dialog title="Вопросы по договору" onClose={close}>
       <div className="modal-body sw-answers">
         <p className="subtle">{report.title} · Версия {report.version}. Ответы формируются на этом компьютере. Сверяйте выводы с цитатами.</p>
-        {!messages.length&&!busy&&["Какие риски требуют внимания?","В какой срок оплачивают услуги?","Можно ли изменить цену?"].map(q=>
+        {!messages.length&&!busy&&["Какие риски требуют внимания?",...(report.law ? ["Какие правовые риски есть в договоре?"] : []),"Какие обязательства есть у сторон?"].map(q=>
           <button key={q} className="btn" onClick={()=>ask(q)}>{q}</button>)}
         {messages.map((m,i)=><section key={i}>
           <div className="sw-question">{m.question}</div>
@@ -39,6 +39,7 @@ export default function Assistant({report}){
           {m.sources.map((row,j)=><details key={j} open={j===0}>
             <summary><BookOpen size={14}/> {row.source} · {row.location}</summary>
             <blockquote>{row.quote}</blockquote>
+            {row.url && <a target="_blank" rel="noopener noreferrer" href={row.url}>Открыть текст нормы ↗</a>}
           </details>)}
         </section>)}
         {busy&&<Busy>Проверяем основания…</Busy>}

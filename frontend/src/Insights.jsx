@@ -239,6 +239,13 @@ function Analytics({data}) {
   const reviewed=findings.accepted+findings.dismissed;
   return <>
     <Summary data={data}/>
+    {data.sources && <section className="panel insight-overview">
+      <h2>Состав проверок</h2>
+      <span>Только договор <b>{data.sources.single}</b></span>
+      <span>Часть материалов <b>{data.sources.partial}</b></span>
+      <span>Полный комплект <b>{data.sources.full}</b></span>
+      <span>Из них с правовыми подсказками <b>{data.sources.legal}</b></span>
+    </section>}
     <section className="panel insight-overview">
       <h2>Замечания</h2>
       <span>Принято <b>{findings.accepted}</b></span>

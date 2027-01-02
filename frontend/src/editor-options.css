@@ -1,0 +1,62 @@
+/* Основной договор и параметры видны одновременно на широких экранах. */
+dialog.wide:has(> .contract-form) {width:min(1020px,95vw);scroll-padding-block:82px 100px}
+.editor-heading {display:flex;align-items:end;gap:14px 28px;flex-wrap:wrap}
+.editor-heading .label {flex:1 1 270px;min-width:0}
+.editor-heading .privacy-toggle {min-height:44px}
+.editor-columns {display:grid;grid-template-columns:minmax(0,1fr) 286px;align-items:start;gap:24px}
+.editor-materials,.editor-options,.attached-documents {display:flex;flex-direction:column;gap:12px;min-width:0}
+.editor-options {border:1px solid var(--border);background:var(--raised);border-radius:14px;padding:18px 20px;gap:16px}
+.editor-options h3 {display:flex;gap:9px;align-items:center;font-size:16px;letter-spacing:-.02em}
+.editor-options h3 svg {color:var(--blue)}
+.editor-options .label {min-width:0}
+.editor-options .label select {font-weight:450;background-color:var(--surface)}
+.editor-options .check-directions {border:none;padding:0;display:grid;gap:6px;min-width:0}
+.editor-options .check-directions legend {padding:0 0 7px;font-size:14px;font-weight:600}
+.check-directions label {font-size:14px;cursor:pointer;min-height:25px;display:flex;align-items:center;gap:10px}
+.check-directions input {width:17px;height:17px;flex:none;margin:0;accent-color:var(--blue);cursor:pointer}
+.editor-columns .editor-tabs {padding-inline:0;gap:4px;justify-content:space-between}
+.editor-columns .editor-tabs button {padding:0 8px;min-width:0}
+.editor-materials .editor-text {height:clamp(170px,30dvh,350px);resize:vertical;min-width:0;width:100%}
+.editor-materials .editor-imports {gap:4px 18px}
+.editor-imports .text-button {padding:4px 0}
+.editor-imports .subtle {margin-left:auto;font-variant-numeric:tabular-nums}
+.editor-materials .file-hint {margin-top:-7px;overflow-wrap:anywhere}
+.editor-materials .editor-safety {max-width:65ch}
+.editor-materials .ocr-note {padding:10px 12px;border-radius:9px;background:var(--soft);font-size:13px}
+.attachment-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;border:1px solid var(--border);border-radius:10px;background:var(--raised);padding:4px 6px 4px 12px}
+.attachment-row > p {grid-column:1/-1}
+.attachment-row summary {display:flex;align-items:center;cursor:pointer;min-height:40px;list-style:none;font-size:14px;gap:8px}
+.attachment-row summary::-webkit-details-marker {display:none}
+.attachment-row summary svg,.attachment-row summary small {flex:none;color:var(--muted)}
+.attachment-row summary span {flex:auto;overflow-wrap:anywhere}
+.attachment-body {padding:10px 12px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;max-height:180px;overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:9px}
+@media(min-width:851px) and (max-width:938px) {
+  .editor-columns {gap:18px;grid-template-columns:minmax(0,1fr) 253px}
+  .editor-options {padding:16px}
+  .editor-columns .editor-tabs button {padding:0 4px;font-size:13px;gap:5px}
+}
+@media(max-width:850px) {
+  .editor-columns {grid-template-columns:minmax(0,1fr);gap:14px}
+  .editor-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+  .editor-options :is(h3,.check-directions,p) {grid-column:1/-1}
+  .editor-options .check-directions {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+}
+@media(max-width:620px) {
+  .editor-heading {display:grid;align-items:center;gap:8px;grid-template-columns:minmax(0,1fr)}
+  .editor-heading .privacy-toggle {min-height:30px}
+  .editor-columns .editor-tabs {height:54px}
+  .editor-columns .editor-tabs button {flex-direction:column;gap:4px;padding:0 3px;font-size:13px}
+  .editor-options {padding:14px}
+  .editor-materials .editor-imports {gap:6px 14px}
+  .editor-options .check-directions label {min-height:32px}
+}
+@media(max-width:475px) {
+  .editor-options,.editor-options .check-directions {grid-template-columns:minmax(0,1fr)}
+  .editor-imports .subtle {margin-left:0}
+  .editor-columns .editor-tabs button {font-size:12px}
+  dialog.wide:has(> .contract-form) {scroll-padding-bottom:140px}
+}
+@media(max-width:354px) {
+  .editor-columns .editor-tabs {gap:2px}
+  .editor-columns .editor-tabs button {padding:0 1px;font-size:11px}
+}

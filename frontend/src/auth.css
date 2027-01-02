@@ -28,6 +28,8 @@
 .auth-field label {font-size:14px;font-weight:570;display:block;margin-bottom:8px}
 .auth-field > div {position:relative;display:flex;align-items:center;color:var(--muted)}
 .auth-field input {width:100%;height:48px;color:var(--text);padding:11px 43px;border-radius:9px}
+/* В форме входа и регистрации уже есть управляемая кнопка показа пароля. */
+.auth-field input[type="password"]::-ms-reveal {display:none}
 .auth-field input:focus {border-color:var(--blue);outline:3px solid #4d86ff29;outline-offset:0}
 .auth-field svg {pointer-events:none}
 .auth-field div>svg {position:absolute;left:14px}

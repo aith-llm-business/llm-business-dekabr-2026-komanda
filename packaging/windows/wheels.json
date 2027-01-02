@@ -18,6 +18,7 @@
   "qrcode-8.3.1-py3-none-any.whl": "2676ce398e63997f1b56398940dd7371188de4953c6443f42f4d039f17a0f905",
   "reportlab-5.1.0-py3-none-any.whl": "59fdbaec5efe437095ad1d7292ec9a271c8ca2d3ec75e889c6e61400929b90df",
   "sqlcipher3-0.6.5-cp314-cp314-win_amd64.whl": "3e59cf9a4b197e82e96de0f88ae402e9c19c61f649d2f581eb8fbbb42e08a9ef",
+  "tesserocr-2.13.0-cp314-cp314-win_amd64.whl": "385820149f88e1a423a0109b6ccd5b0025400f2a3ec30e4de5bdf5a5b06d2442",
   "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
   "waitress-3.0.2-py3-none-any.whl": "c56d67fd6e87c2ee598b76abdd4e96cfad1f24cacdea5078d382b1f9d7b5ed2e",
   "werkzeug-3.1.9-py3-none-any.whl": "6392e50c78460ba618e5b21f08a71f59c99ce99cdc6cf6e3dd7e6ccca8754fab"

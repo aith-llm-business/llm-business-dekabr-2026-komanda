@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {ChartNoAxesColumn, Columns2, FileSearch, ArrowRight, ChevronLeft, ChevronRight, Link2, Link2Off} from "lucide-react";
 import {Dialog, conditions, inputs, requestApi, Busy} from "./common";
-import {DealData} from "./Document";
+import {DealData, hasSource} from "./Document";
 import FindingLabels from "./FindingLabels";
 import {findingRisk} from "./findings.mjs";
 import "./inspector.css";
@@ -9,6 +9,7 @@ import "./inspector.css";
 function Coverage({report, visit}) {
   const rows = report.coverage || Object.entries(conditions).map(([code,title])=>({code,title}));
   return <div className="modal-body">
+    {!rows.length && <p>Нет отмеченных условий. Раскройте состав проверки в отчёте.</p>}
     <p>Тип замечания описывает проблему. Уровень риска зависит от темы договора и показывает, что проверить в первую очередь.</p>
     <p className="subtle">Отсутствие замечания не гарантирует соответствие. Упоминания дополнительных тем требуют ручной проверки.</p>
     <div className="risk-list">{rows.map(row=>{
@@ -28,16 +29,19 @@ function Coverage({report, visit}) {
   </div>;
 }
 
-function comparisonSource(issue) {
+function comparisonSource(issue,report) {
+  if (issue?.law_url) return "law";
+  if (issue?.source?.startsWith("Договор")) return "basis";
+  if (issue?.source.startsWith("Регламент")) return "policy";
   if (issue?.source.startsWith("Шаблон")) return "template";
   if (issue?.source.startsWith("Параметры сделки")) return "deal";
   if (issue?.source.startsWith("Правила компании")) return "company";
-  return "policy";
+  return ["policy","template","deal"].find(key=>hasSource(report.inputs,key)) || "basis";
 }
 
 function Parallel({report, selected}) {
-  const current=report.findings.find(f=>f.code===selected);
-  const [source,setSource]=useState(comparisonSource(current));
+  const current=report.findings.find(f=>f.code===selected) || report.findings[0];
+  const [source,setSource]=useState(comparisonSource(current,report));
   const [sync,setSync]=useState(true);
   const left=useRef(null), right=useRef(null), driven=useRef(null);
   const [focus,setFocus]=useState(current?.code);
@@ -63,16 +67,16 @@ function Parallel({report, selected}) {
         <DealData data={report.inputs.deal} current={item} withHeading={false}/>
       </div>
     </section>;
-    if (key==="company") return <section><strong>{item.source}</strong>
-      <div className="parallel-text" tabIndex={0} ref={ref} aria-label="Правила компании">
+    if (key==="company" || key==="law") return <section><strong>{item.source}</strong>
+      <div className="parallel-text" tabIndex={0} ref={ref} aria-label={key==="law"?"Правовое основание":"Правила компании"}>
         <mark>{item.source_quote}</mark>
       </div>
     </section>;
-    const quote=key==="contract"?item?.quote:item?.source.startsWith(inputs[key])?item.source_quote:"";
-    const text=report.inputs[key];
+    const quote=key==="basis"?item?.source_quote:key==="contract"?item?.quote:item?.source.startsWith(inputs[key])?item.source_quote:"";
+    const text=report.inputs[key==="basis"?"contract":key];
     const start=quote ? text.indexOf(quote) : -1;
-    return <section><strong>{inputs[key]}</strong>
-      <div className="parallel-text" tabIndex={0} ref={ref} aria-label={inputs[key]}
+    return <section><strong>{key==="basis"?"Сопоставляемый пункт":inputs[key]}</strong>
+      <div className="parallel-text" tabIndex={0} ref={ref} aria-label={key==="basis"?"Сопоставляемый пункт":inputs[key]}
         onPointerEnter={()=>driven.current=key} onFocus={()=>driven.current=key} onTouchStart={()=>driven.current=key}
         onScroll={e=>{
           if (!canSync || !sync || driven.current!==key) return;
@@ -86,19 +90,20 @@ function Parallel({report, selected}) {
   return <div className="modal-body">
     <div className="flex wrap parallel-options">
       <select aria-label="С чем сравнить" value={source} onChange={e=>setSource(e.target.value)}>
-        <option value="policy">Регламент</option><option value="template">Шаблон</option>
-        <option value="deal">Сделка</option>
-        {comparisonSource(item)==="company" && <option value="company">Правила компании</option>}
+        {["policy","template","deal"].filter(key=>hasSource(report.inputs,key)).map(k=><option key={k} value={k}>{inputs[k]}</option>)}
+        {comparisonSource(item,report)==="basis" && <option value="basis">Пункт договора</option>}
+        {comparisonSource(item,report)==="law" && <option value="law">Правовое основание</option>}
+        {comparisonSource(item,report)==="company" && <option value="company">Правила компании</option>}
       </select>
       {!!report.findings.length && <select aria-label="Перейти к замечанию" value={focus||""} onChange={e=>{
         const f=report.findings.find(x=>x.code===e.target.value);
         setFocus(f?.code);
-        setSource(comparisonSource(f));
+        setSource(comparisonSource(f,report));
       }}><option value="">Весь текст</option>{report.findings.map(f=><option key={f.code} value={f.code}>{f.title}</option>)}</select>}
       {canSync && <button className="btn" aria-pressed={sync} onClick={()=>setSync(!sync)}>{sync?<Link2/>:<Link2Off/>}Прокрутка вместе</button>}
     </div>
     {item && <p className="comparison-note"><FindingLabels item={item}/>{item.reason}
-      {source!==comparisonSource(item) || ["template","policy"].includes(source) ? <b> {item.source}</b> : null}
+      {source!==comparisonSource(item,report) || ["template","policy"].includes(source) ? <b> {item.source}</b> : null}
     </p>}
     <div className="parallel">{column("contract",left,right)}{column(source,right,left)}</div>
   </div>;
@@ -112,7 +117,7 @@ function Original({report, original}) {
   useEffect(()=>{
     setResult(null);setError("");
     if(!file) return;
-    if(file.size>5*1024*1024){setError("Выберите PDF размером до 5 МБ.");return;}
+    if(file.size>50*1024*1024){setError("Выберите PDF размером до 50 МБ.");return;}
     const controller=new AbortController();
     const reader=new FileReader();
     async function read(){
@@ -157,7 +162,7 @@ export default function Inspector({report,original,selected,visit,children}){
   const [tool,setTool]=useState("");
   const tools={map:["Карта рисков",ChartNoAxesColumn],pair:["Сверить документы",Columns2],pdf:["Исходный PDF",FileSearch]};
   return <>
-    <div className="inspection-tools">{Object.entries(tools).map(([id,[label,Icon]])=>
+    <div className="inspection-tools">{Object.entries(tools).filter(([id])=>id!=="pair" || report.findings.length || ["policy","template","deal"].some(k=>hasSource(report.inputs,k))).map(([id,[label,Icon]])=>
       <button key={id} onClick={()=>setTool(id)}><Icon size={17}/>{label}</button>)}{children}</div>
     {tool&&<Dialog title={tools[tool][0]} wide={tool!=="map"} onClose={()=>setTool("")}>
       {tool==="map"?<Coverage report={report} visit={row=>{setTool("");visit(row);}}/>:

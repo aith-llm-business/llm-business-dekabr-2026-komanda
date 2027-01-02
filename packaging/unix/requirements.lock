@@ -86,6 +86,10 @@ SecretStorage==3.5.0 ; sys_platform == 'linux' \
     --hash=sha256:0ce65888c0725fcb2c5bc0fdb8e5438eece02c523557ea40ce0703c266248137
 jeepney==0.9.0 ; sys_platform == 'linux' \
     --hash=sha256:97e5714520c16fc0a45695e5365a2e11b81ea79bba796e26f9f1d178cb182683
+tesserocr==2.13.0 ; sys_platform != 'darwin' or platform_release >= '24' \
+    --hash=sha256:093cb92ad8afa5f4475a278d9ac06b38dccb457c86e94aad5aced251c5dc79bb \
+    --hash=sha256:d5f1c8d0ff747b2f7aec280d1218e87174efb786fd3e924d9ea2e0c4afa1ee9b \
+    --hash=sha256:cf93b4f914985a7d1b559a9036795f3c98a4a46b2b454b83c1ffdadfe2463080
 psutil==7.2.2 ; sys_platform == 'darwin' \
     --hash=sha256:076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9 \
     --hash=sha256:1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979 \

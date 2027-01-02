@@ -191,7 +191,7 @@ def test_file_import_limits(client):
 
 @pytest.mark.parametrize("key,value", [
     ("title", ""), ("contract", "   "), ("template", "1"), ("policy", []),
-    ("contract", "а" * 30001), ("contract", "текст\x00"), ("title", "\ud800"),
+    ("contract", "а" * 500_001), ("contract", "текст\x00"), ("title", "\ud800"),
     ("payment_days", 0), ("amount", True), ("amount", 1.5), ("acceptance_days", 3651),
 ])
 def test_invalid_inputs_not_saved(client, payload, key, value):

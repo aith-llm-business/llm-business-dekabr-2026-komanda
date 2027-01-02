@@ -53,7 +53,7 @@ function Result({data,name,label,icon:Icon}) {
 
 function textOf(values,key) {
   if (key!=="deal") return values[key];
-  return Object.entries(numbers).map(([field,label])=>label + " — " + values.deal[field].toLocaleString("ru-RU")).join("\n");
+  return Object.entries(numbers).filter(([key])=>values.deal[key]!=null && values.deal[key]!=="").map(([field,label])=>label + " — " + values.deal[field].toLocaleString("ru-RU")).join("\n");
 }
 
 function Diff({data,report,close}) {

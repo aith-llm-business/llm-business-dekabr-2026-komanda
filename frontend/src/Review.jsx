@@ -91,7 +91,7 @@ function sourceEvidence(item) {
 function Finding({item, active, expand, showEvidence, edit, change, locked, busy}) {
   const {status, code} = item;
   const StatusIcon = status === "accepted" ? CircleCheck : status === "dismissed" ? CircleX : findingKind(item) === "clarify" ? CircleHelp : CircleAlert;
-  const sourceTab = item.source.startsWith("Шаблон") ? "template" : item.source.startsWith("Регламент") ? "policy" : "deal";
+  const sourceTab = item.source.startsWith("Договор") ? "basis" : item.source.startsWith("Шаблон") ? "template" : item.source.startsWith("Регламент") ? "policy" : "deal";
   const sourceLabel = sourceTab === "deal" && item.source.startsWith("Параметры сделки") ? "Параметры сделки" : item.source;
   const evidence = sourceEvidence(item);
   return <article className={["issue","risk-"+findingRisk(item),status,active && "expanded"].filter(Boolean).join(" ")} data-code={code}>
@@ -107,7 +107,8 @@ function Finding({item, active, expand, showEvidence, edit, change, locked, busy
       <div className="refs">
         <div><button onClick={()=>showEvidence("contract")}>{item.location.startsWith("п.") ? "В договоре · " : ""}{item.location}</button>
           <p>{item.quote || "Подходящий пункт не найден"}</p></div>
-        <div>{evidence && !item.source.startsWith("Правила компании") ? <button onClick={()=>showEvidence(sourceTab)}>{sourceLabel}</button> :
+        <div>{item.law_url ? <><a href={item.law_url} target="_blank" rel="noopener noreferrer">{item.source} ↗</a>
+          <small className="subtle"> · ред. {item.law_version}</small></> : evidence && !item.source.startsWith("Правила компании") ? <button onClick={()=>showEvidence(sourceTab)}>{sourceLabel}</button> :
           <strong>{item.source}</strong>}
           {evidence && <p>{evidence}</p>}</div>
       </div>
@@ -399,6 +400,7 @@ export default function Review({user,report, setReport, onNew, detail, original,
         {report.automatic.route === "local" && <> · Изменено замечаний по результатам проверки с ИИ — {report.automatic.changed.length}</>}
       </p>
     </details>}
+    <ReportScope report={report}/>
     <KnowledgeSnapshot report={report}/>
     {delegated && !routed && <div className="panel assignment">
       <span>{owner ? <>Проверка передана сотруднику <b>{report.assignee_name}</b>. Доступен просмотр.</> :
@@ -437,7 +439,7 @@ export default function Review({user,report, setReport, onNew, detail, original,
             change={item => save(item)} locked={finalized || readOnly} busy={busy}/>)}
           {!total && <div className="clean">
             <FileCheck2 size={32}/><h3>Отклонений не найдено</h3>
-            <p>Перед решением сверьте сумму прописью, вид акта и обязательства сторон.</p>
+            <p>По выбранным условиям. Проверьте обязательства сторон и полноту материалов перед решением.</p>
           </div>}
         </div>
         {!!error && !dialog && <p role="alert" className="message error">{error}</p>}
@@ -518,4 +520,25 @@ export default function Review({user,report, setReport, onNew, detail, original,
     dialog?.kind === "export" ? <ExportDialog report={report} close={() => setDialog(null)}/> : dialog &&
       <ChangeDialog {...dialog} closeGuard={closeGuard} busy={busy} error={error} close={() => {setError("");setDialog(null);}} save={save}/>}
   </>;
+}
+
+
+function ReportScope({report}) {
+  const {options,policy,template,deal}=report.inputs;
+  if (!options) return null;
+  const labels={amount:"стоимость",payment_days:"срок оплаты",acceptance_days:"срок приёмки"};
+  const docs=[template && "шаблон",policy && "регламент",...Object.keys(labels).filter(k=>deal[k]!=null).map(k=>labels[k])].filter(Boolean);
+  const scope=docs.length===5?"Полный комплект":docs.length?"Договор и дополнительные условия":"Только договор";
+  const checks=Object.entries({contradictions:"противоречия",completeness:"полнота условий",risks:"риски",legal:"правовые риски РФ"})
+    .filter(([key])=>options[key]).map(([,label])=>label);
+  const side={both:"обе стороны",customer:"заказчик",provider:"исполнитель"}[options.side];
+  const skipped=[!template && "шаблон",!policy && "регламент",...Object.keys(labels).filter(k=>deal[k]==null).map(k=>labels[k])].filter(Boolean);
+  return <details className="auto-path panel">
+    <summary>{scope} · {side}{report.law?" · правовые риски РФ":""}</summary>
+    <p>Проверка по тексту договора{checks.length?" · "+checks.join(", "):" · сравнение с источниками"}</p>
+    {!!docs.length && <p>Сравнение с материалами · {docs.join(", ")}</p>}
+    {!!skipped.length && <p>Не сравнивались · {skipped.join(", ")}</p>}
+    {report.law && <p className="subtle">Подборка норм РФ от {report.law.edition.split("-").reverse().join(".")}. {report.law.services ?
+      "Включены правила для возмездных услуг." : "Правила для возмездных услуг не применялись."} Проверяются отдельные признаки риска. Сверьте применимость и редакцию на дату сделки.</p>}
+  </details>;
 }

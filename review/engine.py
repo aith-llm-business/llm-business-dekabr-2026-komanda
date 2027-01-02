@@ -314,11 +314,12 @@ def numeric_hint_allowed(code: str, text: str) -> bool:
     return not unrelated and bool(re.search(pattern, text))
 
 
-def _numeric_finding(data, code, rows, references, hint):
+def _numeric_finding(data, code, rows, references, hint, *, candidates=None):
     field, title = _NUMERIC[code]
     target = data["deal"].get(field)
     source = _deal_label(code)
-    candidates = [(row, part) for row in rows for part in _numeric_parts(code, row.normalized)]
+    if candidates is None:
+        candidates = [(row, part) for row in rows for part in _numeric_parts(code, row.normalized)]
     if not candidates and hint and numeric_hint_allowed(code, hint.normalized):
         candidates.append((hint, hint.normalized))
     row = candidates[0][0] if candidates else None
@@ -599,6 +600,11 @@ def _stance(code: str, text: str, hinted: bool = False) -> str:
             return "absent"
         if _sharing_exception(text):
             return "waived"
+        # Разрешение только после согласия совместимо с общим запретом.
+        if (re.search(r"\b(?:разглаш\w*|раскры\w*|переда\w*)[^.;!?]{0,80}\b(?:с|по|при) "
+                      r"(?:наличии |получении )?(?:предварительн\w* |письменн\w* ){0,2}согласи[яию]\b", text)
+                and not re.search(r"\bбез\b|не требу|независимо от|не нужд", text)):
+            return "required"
         # Прямое разрешение раскрыть сведения одной стороне сохраняет силу,
         # даже если в предыдущем предложении другая обязана хранить тайну.
         if re.search(r"не нес\w* (?:никаких )?обязанност\w* (?:по|в части)|"
@@ -911,6 +917,9 @@ def clarify_candidate(data, issue, hints):
 
 def analyze(data: dict, hints: dict | None = None) -> list[dict]:
     """По одному замечанию на условие. Результат всегда требует решения сотрудника."""
+    from . import flexible
+    if flexible.enabled(data):
+        return flexible.analyze(data, hints)
     retrieval = Retriever(data)
     hints = hints if isinstance(hints, dict) else {}
     findings = []

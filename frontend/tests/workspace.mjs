@@ -15,7 +15,7 @@ export async function exerciseWorkspace({browser,base,page,click,link,wait,captu
   await click("Новая проверка");
   await page.getByLabel("Название проверки").fill("Проверка из черновика");
   await page.locator(".editor-text").fill(sample.contract);
-  await click("Далее");
+  await click("Шаблон");
   await page.getByLabel("Выбрать из библиотеки").selectOption({label:"Оказание услуг"});
   assert.equal(await page.locator(".editor-text").inputValue(),sample.template);
   await click("Сохранить черновик");

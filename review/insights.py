@@ -7,7 +7,7 @@ from statistics import median
 
 from flask import abort, jsonify, request
 
-from . import accounts, classification, policies, scope
+from . import accounts, classification, policies, scope, risks, legal
 from .validation import _object
 
 
@@ -20,6 +20,7 @@ REASONS = {
     "other": "Другая причина",
 }
 TOPICS = {
+    **risks.TITLES, **legal.TITLES,
     **scope.CORE, **{key: value[0] for key, value in scope.TOPICS.items()},
     **{key: value[0] for key, value in policies.LIMITS.items()},
 }
@@ -162,11 +163,17 @@ def _analytics(db, user, team, days, now):
     statuses = Counter(accepted=0, dismissed=0, pending=0)
     routes = Counter(approved=0, returned=0, active=0, cancelled=0)
     modes, topics, reasons = Counter(), Counter(), Counter()
+    sources = Counter(single=0, partial=0, full=0, legal=0)
     automatic = Counter(total=0, local=0, changed=0, blocked=0, fallback=0, rules=0)
     durations, decisions, approvals, candidates = [], [], [], []
     mode_times = defaultdict(list)
     for row in rows:
         report = json.loads(row["snapshot"])
+        inputs = report.get("inputs", {})
+        supplied = (inputs.get("template"), inputs.get("policy"),
+                    *((inputs.get("deal") or {}).get(k) for k in ("amount", "payment_days", "acceptance_days")))
+        sources["full" if all(supplied) else "partial" if any(supplied) else "single"] += 1
+        sources["legal"] += int(bool(report.get("law")))
         state = row["decision"]
         if state == "pending" and row["superseded"]:
             state = "superseded"
@@ -208,7 +215,7 @@ def _analytics(db, user, team, days, now):
                 candidates.append(dict(report_id=row["id"], revision=row["revision"], code=item["code"],
                                        topic=topic, reason=reason, created_at=row["created_at"]))
     return dict(team=team, days=days, as_of=now.isoformat(), count=sum(cases.values()),
-                cases=cases, findings=statuses, routes=routes, automatic=automatic, topics=_counts(topics),
+                sources=sources, cases=cases, findings=statuses, routes=routes, automatic=automatic, topics=_counts(topics),
                 reasons=_counts(reasons), candidates=candidates,
                 calculation=_summary(durations), decision=_summary(decisions),
                 approval=_summary(approvals), stages=_stage_stats(db, where, args, now),

@@ -180,6 +180,8 @@ def main():
     sys.path.insert(0, str(program))
     import desktop
     require(desktop.APP == program, "Подключена другая копия программы.")
+    import runpy
+    runpy.run_path(str(ROOT / "packaging/check_ocr.py"))["check"]()
     weights = args.weights.resolve(strict=True) if args.weights else None
     with tempfile.TemporaryDirectory(prefix="sverka-verification-") as folder:
         data_dir = Path(folder).resolve()

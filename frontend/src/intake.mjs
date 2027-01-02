@@ -1,6 +1,39 @@
 // Границы полей совпадают с проверкой на сервере в review/validation.py.
 export const dealLimits = {amount: 9_999_999_999_999, payment_days: 3650, acceptance_days: 3650};
 
+export const defaultOptions = {
+  side:"both", kind:"unknown", legal:true, risks:true, completeness:true, contradictions:true,
+};
+
+// Сохранённые до появления параметров проверки версии остаются доступными.
+export function editorInputs(input) {
+  return {
+    ...input, template:input.template??"", policy:input.policy??"",
+    options:{...defaultOptions,...input.options},
+    deal:Object.fromEntries(Object.keys(dealLimits).map(key=>[key,String(input.deal?.[key]??"")])),
+  };
+}
+
+// Храним приложения в самом тексте, чтобы сохранить разметку при открытии
+// черновика или новой версии без отдельного хранилища исходных файлов.
+// Не переносим имя файла в договор — оно может содержать персональные данные.
+export function attachmentText(index, text, scanned) {
+  return "\n\n── Вложение " + index + (scanned ? " · скан" : "") + " ──\n" + text;
+}
+
+export function contractParts(text) {
+  const starts=Array.from(text.matchAll(/\n\n── Вложение (\d{1,6})( · скан)? ──\n/g));
+  const main=text.slice(0,starts[0]?.index??text.length);
+  const attachments=starts.map((match, i)=>{
+    const end=starts[i+1]?.index??text.length;
+    return {
+      index:Number(match[1]), scanned:!!match[2], start:match.index, end,
+      content:text.slice(match.index+match[0].length,end),
+    };
+  });
+  return {main, attachments};
+}
+
 // Черновик допускает незаполненные поля и ведущие нули. Перед самой
 // проверкой действуют более строгие пределы validTerm.
 export function invalidDraftTerm(deal) {
@@ -19,7 +52,9 @@ export function validTerm(key, raw) {
 export function matchesDraft(row, values, parent) {
   return row.parent_id === (parent ?? null) &&
     ["title", "contract", "template", "policy"].every(key => values[key] === row.inputs[key]) &&
-    Object.keys(dealLimits).every(key => String(values.deal[key]) === String(row.inputs.deal[key]));
+    Object.keys(defaultOptions).every(key =>
+      (row.inputs.options?.[key]??defaultOptions[key]) === (values.options?.[key]??defaultOptions[key])) &&
+    Object.keys(dealLimits).every(key => String(values.deal[key]??"") === String(row.inputs.deal[key]??""));
 }
 
 export function currentDraftError(failed, values, related) {

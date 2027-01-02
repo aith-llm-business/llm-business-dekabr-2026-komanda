@@ -100,5 +100,5 @@ def test_timeout_stops_process_and_next_import_succeeds(monkeypatch):
 def test_plain_text_and_early_size_limit(monkeypatch):
     monkeypatch.setattr(worker, "_run", lambda *args: pytest.fail("Лишний процесс"))
     assert worker.read_document("номер.txt", "Договор".encode()) == "Договор"
-    with pytest.raises(ValueError, match="5 МБ"):
+    with pytest.raises(ValueError, match="50 МБ"):
         worker.read_document("номер.pdf", bytes(documents.MAX_BYTES + 1))
